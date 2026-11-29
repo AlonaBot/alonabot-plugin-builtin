@@ -29,7 +29,7 @@ git push origin v0.1.0
 
 ## Automated publishing
 
-Pushing a `v*` tag triggers [.github/workflows/release.yml](../.github/workflows/release.yml). It obtains the SDK with the existing `go get ...@latest` command, builds a matching CLI, runs tests, vet and `alonabot check .`, then calls [scripts/release.sh](../scripts/release.sh):
+Pushing a `v*` tag triggers [.github/workflows/release.yml](../.github/workflows/release.yml). It uses the SDK version pinned in `go.mod` (upgraded by Dependabot), builds a matching CLI, runs tests, vet and `alonabot check .`, then calls [scripts/release.sh](../scripts/release.sh):
 
 ```fish
 bash scripts/release.sh v0.1.0 AlonaBot/alonabot-plugin-builtin
@@ -37,6 +37,6 @@ bash scripts/release.sh v0.1.0 AlonaBot/alonabot-plugin-builtin
 
 The script checks the tag/version, source/repository and both changelog files, rebuilds `dist/`, packages all five targets, and verifies each archive's `LICENSE`. It writes `dist/notes.md` under `## English` and `## 简体中文`, removes the first version heading, normalizes category headings to `###` and preserves fenced code. The workflow publishes the archives and notes as a GitHub Release. Source downloads are supplied by GitHub.
 
-Before retrying a failed release, read the first error and correct its cause. SDK `latest` is resolved anew by each workflow run; record the resolved version when diagnosing release behavior. This template keeps the organization template's SDK retrieval policy.
+Before retrying a failed release, read the first error and correct its cause. The release builds with the SDK version pinned in `go.mod`, the same version CI tested.
 
 General installation and component development are documented on the [documentation site](https://alonabot.github.io/). Cross-component changes should be coordinated with Core maintainers and included in their integration validation.
