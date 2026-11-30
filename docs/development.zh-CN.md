@@ -4,15 +4,9 @@
 
 在仓库根目录运行 `go build ./...`，即可编译纯 Go 图片帮助、身份命令与 Agent 工具。Go 版本由 [go.mod](../go.mod) 指定，本机使用 asdf 管理。
 
-## 本地 SDK 前置条件
+## SDK 版本
 
-`go.mod` 保持 `github.com/AlonaBot/AlonaBot v0.3.3`。当前实现依赖 Core [PR #344](https://github.com/AlonaBot/AlonaBot/pull/344) 中的 `sdk.PackageDir`、`sdk/packages`、命令插件元数据及服务会话继承，这些 API 尚未随该 SDK 版本发布。开发环境用被忽略的 `go.work` 同时引用本仓与本地 Core 分支：
-
-```fish
-go work init . /path/to/alonabot/.worktrees/builtin-core
-```
-
-已有 `go.work` 时用 `go work use` 添加目录。维护者提供的环境已配置工作区，直接复用。依赖使用已批准的 `golang.org/x/image v0.48.0`，无需浏览器或额外运行时。
+`go.mod` 固定 Core v0.5.0 发布提交 `5aa79c654fe7` 对应的 SDK，直接运行 Go 命令即可下载依赖并构建。依赖使用已批准的 `golang.org/x/image v0.48.0`，无需浏览器或额外运行时。
 
 ## 源码职责
 

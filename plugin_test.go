@@ -27,9 +27,9 @@ func TestCommands(t *testing.T) {
 	} {
 		t.Run(scenario.name, func(t *testing.T) {
 			p := New()
-			p.Command("sample").Description("Sample command").Handle(func(*sdk.Context) error { return nil })
-			p.Command("sample-extra").Description("Another sample").Handle(func(*sdk.Context) error { return nil })
-			p.Command("test-commands").Handle(func(c *sdk.Context) error {
+			p.Command("sample").Description("Sample command").Handle(func(*sdk.CommandContext) error { return nil })
+			p.Command("sample-extra").Description("Another sample").Handle(func(*sdk.CommandContext) error { return nil })
+			p.Command("test-commands").Handle(func(c *sdk.CommandContext) error {
 				result, err := tool.Invoke(c, "alonabot-plugin-builtin-official/commands_list", json.RawMessage(`{}`))
 				if err != nil {
 					return err

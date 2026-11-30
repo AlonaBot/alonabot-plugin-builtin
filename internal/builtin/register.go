@@ -15,7 +15,7 @@ import (
 // Register 在同一个根插件登记全部命令、服务和工具。
 func Register(p *sdk.Plugin) {
 	fonts := &menu.FontCache{}
-	p.Command("help").Alias("菜单").Menu().Description("Show the image help menu").Handle(func(c *sdk.Context, arguments handler.HelpArguments) error {
+	p.Command("help").Alias("菜单").Menu().Description("Show the image help menu").Handle(func(c *sdk.CommandContext, arguments handler.HelpArguments) error {
 		return handler.Help(c, arguments, fonts, c.Config().Bool("dark"))
 	})
 	p.Command("whoami").Menu().Description("Show your user ID and instance").Handle(handler.Whoami)
@@ -23,7 +23,7 @@ func Register(p *sdk.Plugin) {
 
 	service.Serve(p, service.JSON[tools.SearchRequest, tools.SearchResponse]("/store_search")).Access(service.AccessPublic).
 		Tool("Search the component store by an optional case-insensitive keyword q and role (plugin, adapter, agent or webui). Matches repository, ID, name, description and tags. Returns repository and component metadata for installation.", tool.DefaultAllow).
-		Effect(tool.ReadOnly).Handle(func(c *sdk.Context, request tools.SearchRequest) (tools.SearchResponse, error) {
+		Effect(tool.ReadOnly).Handle(func(c *sdk.ServiceContext, request tools.SearchRequest) (tools.SearchResponse, error) {
 		return tools.Search(c, c.Config().String("store_source"), request)
 	})
 	service.Serve(p, service.JSON[tools.ListRequest, tools.PackagesResponse]("/packages_list")).Access(service.AccessPublic).Permission(sdk.Admin).

@@ -6,7 +6,7 @@ import (
 )
 
 // SID 回复管理员配置白名单时需要复制的会话身份。
-func SID(c *sdk.Context) error {
+func SID(c *sdk.CommandContext) error {
 	chatKey := "sid.unknown"
 	switch c.ChatType() {
 	case message.ChatPrivate:
