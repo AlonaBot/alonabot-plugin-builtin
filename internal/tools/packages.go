@@ -14,7 +14,7 @@ type PackagesResponse struct {
 }
 
 // PackagesList 使用原始父事件的管理员身份查询组件。
-func PackagesList(c *sdk.Context, _ ListRequest) (PackagesResponse, error) {
+func PackagesList(c *sdk.ServiceContext, _ ListRequest) (PackagesResponse, error) {
 	items, err := packages.List(c)
 	return PackagesResponse{Items: items}, err
 }
@@ -31,7 +31,7 @@ type InstallResponse struct {
 }
 
 // PackagesInstall 把来源交由 Core 校验并执行安装，原样保留部分结果。
-func PackagesInstall(c *sdk.Context, request InstallRequest) (InstallResponse, error) {
+func PackagesInstall(c *sdk.ServiceContext, request InstallRequest) (InstallResponse, error) {
 	installed, affected, err := packages.Install(c, request.Source)
 	return InstallResponse{Package: installed, Affected: affected}, err
 }

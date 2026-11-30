@@ -21,7 +21,7 @@ type HelpArguments struct {
 }
 
 // Help 查询当前会话可用命令，选择菜单层级并在图片链路失败时回复同层文本。
-func Help(c *sdk.Context, arguments HelpArguments, cache *menu.FontCache, dark bool) error {
+func Help(c *sdk.CommandContext, arguments HelpArguments, cache *menu.FontCache, dark bool) error {
 	// 1. 只使用 Core 已完成会话准入、权限筛选和本地化的命令。
 	entries, err := command.List(c)
 	if err != nil {
@@ -126,14 +126,14 @@ func Help(c *sdk.Context, arguments HelpArguments, cache *menu.FontCache, dark b
 	return c.Reply(text)
 }
 
-func helpLine(c *sdk.Context, name, description string) string {
+func helpLine(c *sdk.CommandContext, name, description string) string {
 	if description == "" {
 		return c.T("help.line", "names", name)
 	}
 	return c.T("help.line.description", "names", name, "description", description)
 }
 
-func helpMatches(c *sdk.Context, query string, matches []int, labels []string) error {
+func helpMatches(c *sdk.CommandContext, query string, matches []int, labels []string) error {
 	if len(matches) == 0 {
 		return c.Reply(c.T("help.not_found", "query", query))
 	}

@@ -4,15 +4,9 @@
 
 Run `go build ./...` from the repository root to compile the pure Go image menu, identity commands and Agent tools. Use the Go version declared in [go.mod](../go.mod), managed locally by asdf.
 
-## Local SDK prerequisite
+## SDK version
 
-`go.mod` retains `github.com/AlonaBot/AlonaBot v0.3.3`. The implementation currently uses `sdk.PackageDir`, `sdk/packages`, command plugin metadata and inherited service conversation context from Core [PR #344](https://github.com/AlonaBot/AlonaBot/pull/344). These APIs have not shipped in that SDK version. An ignored `go.work` references both this repository and the local Core branch:
-
-```fish
-go work init . /path/to/alonabot/.worktrees/builtin-core
-```
-
-Use `go work use` to add directories to an existing workspace. The maintainer's supplied environment already has this workspace configured. The approved `golang.org/x/image v0.48.0` dependency provides drawing support without a browser or extra runtime.
+`go.mod` pins the SDK to Core v0.5.0 release commit `5aa79c654fe7`. Run Go commands directly to download dependencies and build. The approved `golang.org/x/image v0.48.0` dependency provides drawing support without a browser or extra runtime.
 
 ## Source ownership
 
