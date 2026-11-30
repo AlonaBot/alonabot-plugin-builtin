@@ -2,6 +2,10 @@
   <strong>English</strong> · <a href="README.zh-CN.md">简体中文</a>
 </p>
 
+<p align="center">
+  <img src="assets/icons/builtin.svg" alt="AlonaBot Builtin plugin icon" width="96">
+</p>
+
 <h1 align="center">AlonaBot Official Builtin Plugin</h1>
 
 <p align="center">Browse image help menus, check identities, and let AI Agents find and manage components from chat.</p>

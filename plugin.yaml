@@ -6,3 +6,4 @@ version: 0.1.0
 author: AlonaBot
 source: github.com/AlonaBot/alonabot-plugin-builtin
 role: plugin
+icon: assets/icons/builtin.svg

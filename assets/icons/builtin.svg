@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <defs>
+    <!-- 与 Core 标志相同的品牌渐变 -->
+    <linearGradient id="builtinGradient" x1="0" y1="0" x2="128" y2="128" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#22B8CF"/>
+      <stop offset="1" stop-color="#1F2A44"/>
+    </linearGradient>
+  </defs>
+  <rect x="1.5" y="1.5" width="125" height="125" rx="23" fill="#F5F9FC" stroke="#DCE6EE" stroke-width="3"/>
+  <!-- 按键外框 -->
+  <rect x="30" y="30" width="68" height="68" rx="16" stroke="url(#builtinGradient)" stroke-width="7"/>
+  <!-- 斜杠命令 -->
+  <path d="M71 46L57 82" stroke="url(#builtinGradient)" stroke-width="8" stroke-linecap="round"/>
+</svg>
