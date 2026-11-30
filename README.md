@@ -31,8 +31,8 @@
 | Command | Alias | Purpose |
 | --- | --- | --- |
 | `/help [plugin] [command]` | `/菜单` | Overview → plugin details → command details |
-| `/whoami` | — | Show user ID and instance |
-| `/sid` | — | Show session ID, instance, user ID, and chat type |
+| `/whoami` | — | Show copyable user UID, usage hint, and permission details |
+| `/sid` | — | Show copyable session SID, usage hint, and chat details |
 
 For example, send `/help Builtin` to list this plugin's commands, then `/help Builtin whoami` to see usage. The official Agent provides `/new` to start a new conversation. See the [usage guide](docs/usage.md) for more ways to select commands.
 

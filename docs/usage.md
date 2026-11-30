@@ -12,7 +12,7 @@ A unique match displays an image. Multiple matches return candidates with their 
 
 ## Copy identity details
 
-`/whoami` shows user ID and instance, retaining the old help wording. `/sid` lists session, instance, user and chat type (private, group, channel or unknown) on separate lines. Administrators can copy the session ID into an allowlist. Use the official Agent's `/new` to start a new conversation.
+`/sid` focuses on the current conversation: it places the copyable `SID` (plus `Chat SID` without the topic suffix in threaded chats) inside `「...」` with a usage hint, followed by Adapter, instance, chat type, `Chat ID`, and optional `Thread ID`. `/whoami` focuses on the sender: it places `UID` with a usage hint at the top, followed by Adapter, instance, `User ID`, and resolved permission roles. On adapters that support inline code entities (such as Telegram), the raw values are marked as inline code for tap-to-copy; adapters that reject rich text (such as OneBot 11) fall back to plain text automatically. Use the official Agent's `/new` to start a new conversation.
 
 ## Configure theme and store
 

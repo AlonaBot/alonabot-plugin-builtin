@@ -31,8 +31,8 @@
 | 命令 | 别名 | 用途 |
 | --- | --- | --- |
 | `/help [plugin] [command]` | `/菜单` | 总览 → 插件详情 → 命令详情 |
-| `/whoami` | — | 显示用户 ID 与实例 |
-| `/sid` | — | 显示会话 ID、实例、用户 ID 与会话类型 |
+| `/whoami` | — | 显示可直接复制的用户 UID、用途说明与权限详情 |
+| `/sid` | — | 显示可直接复制的会话 SID、用途说明与会话详情 |
 
 例如，发送 `/help Builtin` 查看本插件命令，再发送 `/help Builtin whoami` 查看用法。开始新对话的 `/new` 由官方 Agent 提供。更多选择方式见[使用指南](docs/usage.zh-CN.md)。
 

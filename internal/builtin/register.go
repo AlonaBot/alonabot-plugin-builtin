@@ -18,8 +18,8 @@ func Register(p *sdk.Plugin) {
 	p.Command("help").Alias("菜单").Menu().Description("Show the image help menu").Handle(func(c *sdk.CommandContext, arguments handler.HelpArguments) error {
 		return handler.Help(c, arguments, fonts, c.Config().Bool("dark"))
 	})
-	p.Command("whoami").Menu().Description("Show your user ID and instance").Handle(handler.Whoami)
-	p.Command("sid").Menu().Description("Show session, instance, user and chat type").Handle(handler.SID)
+	p.Command("whoami").Menu().Description("Show your user ID and permissions").Handle(handler.Whoami)
+	p.Command("sid").Menu().Description("Show session ID and chat details").Handle(handler.SID)
 
 	service.Serve(p, service.JSON[tools.SearchRequest, tools.SearchResponse]("/store_search")).Access(service.AccessPublic).
 		Tool("Search the component store by an optional case-insensitive keyword q and role (plugin, adapter, agent or webui). Matches repository, ID, name, description and tags. Returns repository and component metadata for installation.", tool.DefaultAllow).
