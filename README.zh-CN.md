@@ -2,6 +2,10 @@
   <a href="README.md">English</a> · <strong>简体中文</strong>
 </p>
 
+<p align="center">
+  <img src="assets/icons/builtin.svg" alt="AlonaBot 内置插件图标" width="96">
+</p>
+
 <h1 align="center">AlonaBot 官方 Builtin 插件</h1>
 
 <p align="center">在聊天中浏览图片帮助菜单、查询身份，并让 AI Agent 搜索与管理组件。</p>
