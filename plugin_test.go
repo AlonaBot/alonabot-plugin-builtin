@@ -6,6 +6,7 @@ import (
 	"fmt"
 	"strings"
 	"testing"
+	"unicode/utf16"
 
 	"github.com/AlonaBot/AlonaBot/plugintest"
 	"github.com/AlonaBot/AlonaBot/sdk"
@@ -36,12 +37,15 @@ func TestCommands(t *testing.T) {
 				}
 				return c.Reply(string(result))
 			})
-			options := []plugintest.Option{plugintest.Plugin(p), plugintest.Config(p, scenario.config)}
+			options := []plugintest.Option{plugintest.Plugin(p), plugintest.Config(p, scenario.config), plugintest.Admin("admin-user")}
 			if scenario.textFallback {
 				options = append(options, plugintest.Operations(plugintest.Behavior{Send: func(_ context.Context, call plugintest.Call) (*message.SendResult, *errcode.Error) {
 					for _, segment := range call.Chain {
 						if _, ok := segment.(message.ImageSegment); ok {
 							return nil, errcode.Unsupported.New("test adapter rejects images")
+						}
+						if text, ok := segment.(message.TextSegment); ok && len(text.Entities) > 0 {
+							return nil, errcode.Unsupported.New("test adapter rejects rich text")
 						}
 					}
 					return call.SendResult, nil
@@ -49,10 +53,28 @@ func TestCommands(t *testing.T) {
 			}
 			h := plugintest.Start(t, options...)
 			user := plugintest.User{ID: "example-user"}
+			admin := plugintest.User{ID: "admin-user"}
 			chat := plugintest.Private(user.ID)
-			h.Text(chat, user, "/whoami").RequireReply(t, "User: "+message.UID(plugintest.AdapterID, user.ID)+"\nInstance: "+plugintest.InstanceID)
-			h.Text(chat, user, "/sid").RequireReply(t, fmt.Sprintf("Session: %s\nInstance: %s\nUser: %s\nChat type: Private", message.SID(plugintest.AdapterID, "private:"+user.ID, ""), plugintest.InstanceID, message.UID(plugintest.AdapterID, user.ID)))
-			h.Text(plugintest.Group("room"), user, "/sid").RequireReply(t, fmt.Sprintf("Session: %s\nInstance: %s\nUser: %s\nChat type: Group", message.SID(plugintest.AdapterID, "group:room", ""), plugintest.InstanceID, message.UID(plugintest.AdapterID, user.ID)))
+			wantWhoami := fmt.Sprintf("UID: 「%s」\n* Use UID to configure Core administrators and user permissions\n\nUser details:\nAdapter: 「%s」\nInstance: 「%s」\nUser ID: 「%s」\nPermissions: 「User」",
+				message.UID(plugintest.AdapterID, user.ID), plugintest.AdapterID, plugintest.InstanceID, user.ID)
+			verifyIdentitySend(t, h.Text(chat, user, "/whoami"), wantWhoami, scenario.textFallback, []string{
+				message.UID(plugintest.AdapterID, user.ID), plugintest.AdapterID, plugintest.InstanceID, user.ID,
+			})
+			wantAdminWhoami := fmt.Sprintf("UID: 「%s」\n* Use UID to configure Core administrators and user permissions\n\nUser details:\nAdapter: 「%s」\nInstance: 「%s」\nUser ID: 「%s」\nPermissions: 「Core admin」",
+				message.UID(plugintest.AdapterID, admin.ID), plugintest.AdapterID, plugintest.InstanceID, admin.ID)
+			verifyIdentitySend(t, h.Text(chat, admin, "/whoami"), wantAdminWhoami, scenario.textFallback, []string{
+				message.UID(plugintest.AdapterID, admin.ID), plugintest.AdapterID, plugintest.InstanceID, admin.ID,
+			})
+			wantPrivateSID := fmt.Sprintf("SID: 「%s」\n* Use SID for session settings, allowlists, and plugin targets\n\nSession details:\nAdapter: 「%s」\nInstance: 「%s」\nChat type: 「Private」\nChat ID: 「%s」",
+				message.SID(plugintest.AdapterID, "private:"+user.ID, ""), plugintest.AdapterID, plugintest.InstanceID, "private:"+user.ID)
+			verifyIdentitySend(t, h.Text(chat, user, "/sid"), wantPrivateSID, scenario.textFallback, []string{
+				message.SID(plugintest.AdapterID, "private:"+user.ID, ""), plugintest.AdapterID, plugintest.InstanceID, "private:" + user.ID,
+			})
+			wantGroupSID := fmt.Sprintf("SID: 「%s」\n* Use SID for session settings, allowlists, and plugin targets\n\nSession details:\nAdapter: 「%s」\nInstance: 「%s」\nChat type: 「Group」\nChat ID: 「%s」",
+				message.SID(plugintest.AdapterID, "group:room", ""), plugintest.AdapterID, plugintest.InstanceID, "group:room")
+			verifyIdentitySend(t, h.Text(plugintest.Group("room"), user, "/sid"), wantGroupSID, scenario.textFallback, []string{
+				message.SID(plugintest.AdapterID, "group:room", ""), plugintest.AdapterID, plugintest.InstanceID, "group:room",
+			})
 			for _, test := range []struct{ command, contains string }{
 				{"/help", "Help Menu"}, {"/菜单", "Help Menu"}, {"/help 1", "Builtin"}, {"/help BUILTIN", "Builtin"},
 				{"/help alonabot-plugin-builtin-official", "Builtin"}, {"/help buil", "Builtin"}, {"/help uiltin", "Builtin"},
@@ -139,5 +161,50 @@ func TestCommands(t *testing.T) {
 				t.Fatalf("help missing from commands tool: %+v", response)
 			}
 		})
+	}
+}
+
+func verifyIdentitySend(t *testing.T, result plugintest.Result, wantText string, textFallback bool, wantCodes []string) {
+	t.Helper()
+	for _, outcome := range result.Outcomes {
+		if outcome.Err != nil {
+			t.Fatalf("handler failed: %v", outcome.Err)
+		}
+	}
+	sends := result.Sends
+	if textFallback {
+		if len(sends) != 2 || sends[0].Err == nil || sends[0].Err.Code != errcode.Unsupported {
+			t.Fatalf("sends = %+v, want rejected rich text followed by plain text", sends)
+		}
+		sends = sends[1:]
+	}
+	if len(sends) != 1 || sends[0].Err != nil {
+		t.Fatalf("sends = %+v, want one successful reply", result.Sends)
+	}
+	if got := sends[0].Text(); got != wantText {
+		t.Fatalf("reply =\n%s\nwant:\n%s", got, wantText)
+	}
+	textSegment, ok := sends[0].Chain[0].(message.TextSegment)
+	if !ok {
+		t.Fatalf("segment = %#v, want TextSegment", sends[0].Chain[0])
+	}
+	if textFallback {
+		if len(textSegment.Entities) != 0 {
+			t.Fatalf("fallback entities = %+v, want none", textSegment.Entities)
+		}
+		return
+	}
+	encoded := utf16.Encode([]rune(textSegment.Text))
+	if len(textSegment.Entities) != len(wantCodes) {
+		t.Fatalf("entities = %+v, want %d code entities", textSegment.Entities, len(wantCodes))
+	}
+	for i, entity := range textSegment.Entities {
+		if entity.Type != message.EntityCode {
+			t.Fatalf("entity[%d].Type = %v, want EntityCode", i, entity.Type)
+		}
+		got := string(utf16.Decode(encoded[entity.OffsetUTF16 : entity.OffsetUTF16+entity.LengthUTF16]))
+		if got != wantCodes[i] {
+			t.Fatalf("entity[%d] = %q, want %q", i, got, wantCodes[i])
+		}
 	}
 }

@@ -1,12 +1,66 @@
 // Package handler 处理内置命令的输入与本地化回复，每个命令单独登记处理函数。
 package handler
 
-import "github.com/AlonaBot/AlonaBot/sdk"
+import (
+	"slices"
+	"strings"
 
-// Whoami 回复触发者的用户 ID 与实例，保留旧 help 的文案。
+	"github.com/AlonaBot/AlonaBot/sdk"
+	"github.com/AlonaBot/AlonaBot/sdk/message"
+)
+
+// Whoami 回复可直接复制的用户标识、用途说明与当前权限详情。
 func Whoami(c *sdk.CommandContext) error {
-	if c.User() == "" {
+	user := c.User()
+	if user == "" {
 		return c.Reply(c.T("help.whoami.no_actor"))
 	}
-	return c.Reply(c.T("help.whoami", "user", c.User(), "instance", c.Instance()))
+	adapterID, externalUserID, parseErr := message.ParseUID(user)
+
+	var out identityBuilder
+	out.writeField(c.T("whoami.label.uid"), user, true)
+	out.writeLine(c.T("whoami.hint"))
+
+	out.writeBlankLine()
+	out.writeLine(c.T("whoami.details"))
+	if parseErr == nil {
+		out.writeField(c.T("identity.label.adapter"), adapterID, true)
+	}
+	if instance := c.Instance(); instance != "" {
+		out.writeField(c.T("identity.label.instance"), instance, true)
+	}
+	if parseErr == nil {
+		out.writeField(c.T("whoami.label.user_id"), externalUserID, true)
+	}
+	out.writeField(c.T("whoami.label.permissions"), actorPermissions(c), false)
+	return replyIdentity(c, out.segment())
+}
+
+func actorPermissions(c *sdk.CommandContext) string {
+	var labels []string
+	if c.Has(sdk.Admin) {
+		labels = append(labels, c.T("whoami.role.admin"))
+	}
+	if c.Has(sdk.ChatAdmin) {
+		labels = append(labels, c.T("whoami.role.chat_admin"))
+	}
+	if event := c.Event(); event != nil && event.Actor != nil {
+		var custom []string
+		for _, permission := range event.Actor.Permissions {
+			switch permission {
+			case "admin", "chat_admin", "user":
+			default:
+				custom = append(custom, permission)
+			}
+		}
+		slices.Sort(custom)
+		labels = append(labels, slices.Compact(custom)...)
+	}
+	if len(labels) == 0 {
+		if c.Has(sdk.User) {
+			return c.T("whoami.role.user")
+		}
+		return c.T("sid.unknown")
+	}
+	return strings.Join(labels, " / ")
 }

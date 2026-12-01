@@ -17,17 +17,33 @@
     "help.description_label": "说明",
     "help.plugin_label": "所属插件",
     "help.field": "{label}：{value}",
-    "help.whoami": "用户：{user}\n实例：{instance}",
     "help.whoami.no_actor": "这条消息没有用户身份。",
-    "sid.identity": "会话：{session}\n实例：{instance}\n用户：{user}\n会话类型：{chat}",
+    "identity.label.adapter": "Adapter",
+    "identity.label.instance": "实例",
+    "sid.label.sid": "SID",
+    "sid.label.chat_sid": "Chat SID",
+    "sid.label.chat_type": "会话类型",
+    "sid.label.chat_id": "Chat ID",
+    "sid.label.thread_id": "Thread ID",
+    "sid.hint": "* SID 可用于会话配置、白名单与插件目标",
+    "sid.hint.thread": "* SID 用于当前话题，Chat SID 用于整群会话与白名单",
+    "sid.details": "会话详情：",
     "sid.unknown": "未知",
     "sid.private": "私聊",
     "sid.group": "群聊",
-    "sid.channel": "频道"
+    "sid.channel": "频道",
+    "whoami.label.uid": "UID",
+    "whoami.label.user_id": "User ID",
+    "whoami.label.permissions": "权限",
+    "whoami.hint": "* UID 可用于设置 Core 管理员与用户权限",
+    "whoami.details": "用户详情：",
+    "whoami.role.admin": "Core 管理员",
+    "whoami.role.chat_admin": "会话管理员",
+    "whoami.role.user": "普通用户"
   },
   "commands": {
     "help": { "description": "查看图片帮助菜单" },
-    "whoami": { "description": "显示你的用户 ID 与实例名" },
-    "sid": { "description": "显示会话、实例、用户与会话类型" }
+    "whoami": { "description": "显示你的用户 UID 与权限详情" },
+    "sid": { "description": "显示当前会话 SID 与会话详情" }
   }
 }
