@@ -42,7 +42,7 @@ func (b *identityBuilder) writeBlankLine() {
 	}
 }
 
-// writeField 写入 “label: 「value」”，copyable 为 true 时仅为纯值附加 EntityCode。
+// writeField 在已有内容后换行，再写入 “label: 「value」”；copyable 为 true 且 value 非空时，只为 value 本身（不含括号）附加 EntityCode。
 func (b *identityBuilder) writeField(label, value string, copyable bool) {
 	if b.text.Len() > 0 {
 		b.writePlain("\n")
