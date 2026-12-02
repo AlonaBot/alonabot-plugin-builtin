@@ -50,6 +50,7 @@ func (b *identityBuilder) writeField(label, value string, copyable bool) {
 	b.writePlain(label)
 	b.writePlain(fieldGlue)
 	b.writePlain(quoteOpen)
+
 	start := b.utf16Pos
 	b.writePlain(value)
 	length := b.utf16Pos - start
@@ -60,6 +61,7 @@ func (b *identityBuilder) writeField(label, value string, copyable bool) {
 			LengthUTF16: length,
 		})
 	}
+
 	b.writePlain(quoteClose)
 }
 
@@ -90,5 +92,6 @@ func replyIdentity(c *sdk.CommandContext, segment message.TextSegment) error {
 		}
 		return err
 	}
+
 	return nil
 }

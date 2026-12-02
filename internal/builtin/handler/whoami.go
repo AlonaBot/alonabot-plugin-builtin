@@ -33,6 +33,7 @@ func Whoami(c *sdk.CommandContext) error {
 		out.writeField(c.T("whoami.label.user_id"), externalUserID, true)
 	}
 	out.writeField(c.T("whoami.label.permissions"), actorPermissions(c), false)
+
 	return replyIdentity(c, out.segment())
 }
 
@@ -47,6 +48,7 @@ func actorPermissions(c *sdk.CommandContext) string {
 	if c.Has(sdk.ChatAdmin) {
 		labels = append(labels, c.T("whoami.role.chat_admin"))
 	}
+
 	if event := c.Event(); event != nil && event.Actor != nil {
 		var custom []string
 		for _, permission := range event.Actor.Permissions {
@@ -59,6 +61,7 @@ func actorPermissions(c *sdk.CommandContext) string {
 		slices.Sort(custom)
 		labels = append(labels, slices.Compact(custom)...)
 	}
+
 	if len(labels) == 0 {
 		if c.Has(sdk.User) {
 			return c.T("whoami.role.user")
