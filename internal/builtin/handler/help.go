@@ -102,6 +102,7 @@ func Help(c *sdk.CommandContext, arguments HelpArguments, cache *menu.FontCache,
 			draw = func(f *render.Fonts, t render.Theme) ([]byte, error) { return render.Command(f, t, data) }
 		}
 	}
+
 	// 2. 字体首次失败由缓存记录警告；绘制、上传与发图失败保留对应原因并回复文本。
 	fonts, err := cache.Load(c)
 	if err != nil {

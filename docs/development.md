@@ -36,6 +36,8 @@ JSON inputs and outputs must be package-level named, non-generic types. Schema I
 
 ## Verify changes
 
+The root [`.pre-commit-config.yaml`](../.pre-commit-config.yaml) runs `gofmt -w` and Core's [comment check](https://github.com/AlonaBot/AlonaBot/blob/main/scripts/commentcheck/main.go) on staged Go files at commit time (`-fix` corrects blank lines around step comments and reports numbering and doc-comment wording problems), then `golangci-lint run`. After installing [pre-commit](https://pre-commit.com/) and golangci-lint, run `pre-commit install` once in the repository root. When a hook modifies files the commit stops; review the changes, stage them and commit again. CI runs the same checks.
+
 ```fish
 gofmt -w plugin.go plugin_test.go internal cmd
 gofmt -l .
