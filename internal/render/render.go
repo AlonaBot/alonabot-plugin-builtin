@@ -249,6 +249,7 @@ func Index(f *Fonts, theme Theme, data IndexData) ([]byte, error) {
 		return nil, err
 	}
 	defer c.close()
+
 	// 1. 按实际字宽计算卡片和各行高度。
 	const cardWidth = (imageWidth - 2*margin - (columns-1)*gap) / columns
 	const contentWidth = cardWidth - 2*padding
@@ -270,6 +271,7 @@ func Index(f *Fonts, theme Theme, data IndexData) ([]byte, error) {
 	}
 	c.start(height)
 	c.header(data.Title, data.Subtitle, true)
+
 	// 2. 同行卡片等高，命令数量固定在卡片底部。
 	y := start
 	for i, p := range data.Plugins {
@@ -297,6 +299,7 @@ func Detail(f *Fonts, theme Theme, data DetailData) ([]byte, error) {
 		return nil, err
 	}
 	defer c.close()
+
 	// 1. 计算头部、说明及每条命令的实际高度。
 	const contentWidth = imageWidth - 2*margin - 2*padding - badgeWidth - gap
 	start := c.header(data.Title, data.Description, false)
@@ -323,6 +326,7 @@ func Detail(f *Fonts, theme Theme, data DetailData) ([]byte, error) {
 	if data.Subtitle != "" {
 		c.text(c.body, wrap(c.body, data.Subtitle, imageWidth-2*margin), margin, y, lineHeight, c.theme.Muted)
 	}
+
 	// 2. 左侧序号与右侧用法分栏，长参数、别名与说明独立换行。
 	y = start
 	for i, row := range data.Commands {

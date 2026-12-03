@@ -54,6 +54,7 @@ func Search(ctx context.Context, source string, request SearchRequest) (SearchRe
 	default:
 		return SearchResponse{}, errcode.InvalidArgument.New("role must be plugin, adapter, agent or webui")
 	}
+
 	// 2. 每个请求向缓冲 channel 交付一次结果，取消后交付也不会留下阻塞的 goroutine。
 	ctx, cancel := context.WithCancel(ctx)
 	defer cancel()
