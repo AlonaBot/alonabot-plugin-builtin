@@ -14,17 +14,20 @@ const (
 	fieldGlue  = ": "
 )
 
+// identityBuilder 逐行拼接 /sid 与 /whoami 的回复文本，并为可复制的值记录行内代码实体；零值可直接使用。
 type identityBuilder struct {
 	text     strings.Builder
-	utf16Pos uint32
-	entities []message.TextEntity
+	utf16Pos uint32               // text 当前的 UTF-16 码元长度，即下一个实体的起始偏移
+	entities []message.TextEntity // 只含 writeField 为可复制值记录的 EntityCode，偏移相对整段 text
 }
 
+// writePlain 追加 s 并同步推进 utf16Pos，不记录实体；所有写入都经过它，以保持偏移与文本一致。
 func (b *identityBuilder) writePlain(s string) {
 	b.text.WriteString(s)
 	b.utf16Pos += utf16Units(s)
 }
 
+// writeLine 在已有内容后换行再写入 s，不记录实体。
 func (b *identityBuilder) writeLine(s string) {
 	if b.text.Len() > 0 {
 		b.writePlain("\n")
@@ -32,13 +35,14 @@ func (b *identityBuilder) writeLine(s string) {
 	b.writePlain(s)
 }
 
+// writeBlankLine 在已有内容后只写入一个换行，与随后 writeLine 或 writeField 自带的换行合成一个空行；文本为空时不写入。
 func (b *identityBuilder) writeBlankLine() {
 	if b.text.Len() > 0 {
 		b.writePlain("\n")
 	}
 }
 
-// writeField 写入 “label: 「value」”，copyable 为 true 时仅为纯值附加 EntityCode。
+// writeField 在已有内容后换行，再写入 “label: 「value」”；copyable 为 true 且 value 非空时，只为 value 本身（不含括号）附加 EntityCode。
 func (b *identityBuilder) writeField(label, value string, copyable bool) {
 	if b.text.Len() > 0 {
 		b.writePlain("\n")
@@ -46,6 +50,7 @@ func (b *identityBuilder) writeField(label, value string, copyable bool) {
 	b.writePlain(label)
 	b.writePlain(fieldGlue)
 	b.writePlain(quoteOpen)
+
 	start := b.utf16Pos
 	b.writePlain(value)
 	length := b.utf16Pos - start
@@ -56,13 +61,17 @@ func (b *identityBuilder) writeField(label, value string, copyable bool) {
 			LengthUTF16: length,
 		})
 	}
+
 	b.writePlain(quoteClose)
 }
 
+// segment 返回已写入的文本及其实体；没有可复制值时 Entities 为 nil。
 func (b *identityBuilder) segment() message.TextSegment {
 	return message.TextSegment{Text: b.text.String(), Entities: b.entities}
 }
 
+// utf16Units 返回 s 的 UTF-16 码元数：协议 TextEntity 的偏移和长度按 UTF-16 码元计（见 Core 的 message.proto），
+// 不能直接用 Go 字符串的 UTF-8 字节下标；BMP 以外的字符占两个码元。
 func utf16Units(s string) uint32 {
 	var total uint32
 	for _, r := range s {
@@ -83,5 +92,6 @@ func replyIdentity(c *sdk.CommandContext, segment message.TextSegment) error {
 		}
 		return err
 	}
+
 	return nil
 }
