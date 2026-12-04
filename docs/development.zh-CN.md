@@ -6,7 +6,7 @@
 
 ## SDK 版本
 
-`go.mod` 固定 Core v0.5.0 发布提交 `5aa79c654fe7` 对应的 SDK，直接运行 Go 命令即可下载依赖并构建。依赖使用已批准的 `golang.org/x/image v0.48.0`，无需浏览器或额外运行时。
+`go.mod` 固定 Core 提交 `eb43c618edc2` 对应的 SDK，直接运行 Go 命令即可下载依赖并构建。依赖使用已批准的 `golang.org/x/image v0.48.0`，无需浏览器或额外运行时。
 
 ## 源码职责
 
@@ -22,7 +22,7 @@
 | `cmd/alonabot-plugin-builtin/main.go` | `sdk.Run` 进程入口 |
 | `plugin_test.go` | 通过公开 `New()` 与 plugintest 驱动真实 Core 和测试 Adapter |
 
-全部业务登记在一个根插件。字体解析后按插件实例缓存；每次渲染创建独立 `font.Face`。字体失败也缓存。包目录为空或资源缺失会记录一次英文 warn，并使用文本菜单。`render.ParseFonts` 接受调用方的字体字节，测试也可以直接传入字体；运行时由 `sdk.PackageDir(ctx)` 定位 `assets/fonts/`，字体随资源分发。
+全部业务登记在一个根插件。字体解析后按插件实例缓存；每次渲染创建独立 `font.Face`。字体失败也缓存。包目录为空或资源缺失会记录一次英文 warn，并使用文本菜单。`render.ParseFonts` 接受调用方的字体字节，测试也可以直接传入字体；运行时由 `component.PackageDir(ctx)` 定位 `assets/fonts/`，字体随资源分发。
 
 ## SDK 调用契约
 
@@ -30,7 +30,7 @@
 
 SDK 当前提供的 HTTP 能力为入站路由。商店使用 `http.DefaultClient` 和继承父请求的 context，同时请求 GitHub Raw 与 jsDelivr，首个成功索引取消另一请求；两端均失败时保留全部错误。请求沿用调用期限。
 
-四个工具使用 `service.JSON[In, Out]("/<名称>")` 与 `service.Serve` 注册，声明公开访问、默认允许及 ReadOnly/Write 副作用。组件列表和安装额外声明 `sdk.Admin`，Core 根据原消息 Actor 执行权限检查。组件安装保留部分结果、affected 和完整错误。
+四个工具使用 `service.JSON[In, Out]("/<名称>")` 与 `service.Serve` 注册，声明公开访问、默认允许及 ReadOnly/Write 副作用。组件列表和安装额外声明 `permission.Admin`，Core 根据原消息 Actor 执行权限检查。组件安装保留部分结果、affected 和完整错误。
 
 JSON 输入输出必须是包级具名非泛型类型。schema ID 来自完整包路径与类型名；请求与响应同时校验 ID 和版本，同形结构体也各有身份。Agent 工具使用 `tool.Invoke`，由 Core 根据已登记的服务 schema 转发参数。Builtin 的业务代码无需导入 Agent 契约。开始新对话的命令归官方 Agent。
 

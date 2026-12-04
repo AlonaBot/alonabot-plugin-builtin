@@ -3,7 +3,7 @@ module github.com/AlonaBot/alonabot-plugin-builtin
 go 1.27.3
 
 require (
-	github.com/AlonaBot/AlonaBot v0.5.0
+	github.com/AlonaBot/AlonaBot v0.5.1-0.20261204175643-eb43c618edc2
 	golang.org/x/image v0.48.0
 )
 

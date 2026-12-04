@@ -13,8 +13,8 @@ import (
 	"strings"
 	"sync"
 
-	"github.com/AlonaBot/AlonaBot/sdk"
 	"github.com/AlonaBot/AlonaBot/sdk/command"
+	componentapi "github.com/AlonaBot/AlonaBot/sdk/component"
 	"github.com/AlonaBot/alonabot-plugin-builtin/internal/render"
 )
 
@@ -119,7 +119,7 @@ type FontCache struct {
 // Load 首次从 PackageDir 读取字体，加载失败仅记录一次警告。
 func (f *FontCache) Load(ctx context.Context) (*render.Fonts, error) {
 	f.once.Do(func() { // 同一插件的并发命令共用一次加载结果，失败也缓存。
-		dir := sdk.PackageDir(ctx)
+		dir := componentapi.PackageDir(ctx)
 		if dir == "" {
 			f.err = fmt.Errorf("plugin package directory is empty")
 		} else {
