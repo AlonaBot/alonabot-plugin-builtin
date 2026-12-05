@@ -7,6 +7,7 @@ import (
 
 	"github.com/AlonaBot/AlonaBot/sdk"
 	"github.com/AlonaBot/AlonaBot/sdk/message"
+	permissionapi "github.com/AlonaBot/AlonaBot/sdk/permission"
 )
 
 // Whoami 回复触发者可复制的完整 UID 与用途说明，再列出适配器、实例、外部用户 ID 和权限；没有触发者时只回复提示。
@@ -39,13 +40,13 @@ func Whoami(c *sdk.CommandContext) error {
 
 // actorPermissions 返回触发者权限的本地化描述，多项以 " / " 连接：先列管理员和会话管理员，
 // 再列 Actor 携带的自定义权限（排序去重，跳过内置的 admin、chat_admin、user）；
-// 没有以上任何一项时，持有 sdk.User 返回普通用户，否则返回未知。
+// 没有以上任何一项时，持有 permission.User 返回普通用户，否则返回未知。
 func actorPermissions(c *sdk.CommandContext) string {
 	var labels []string
-	if c.Has(sdk.Admin) {
+	if c.Has(permissionapi.Admin) {
 		labels = append(labels, c.T("whoami.role.admin"))
 	}
-	if c.Has(sdk.ChatAdmin) {
+	if c.Has(permissionapi.ChatAdmin) {
 		labels = append(labels, c.T("whoami.role.chat_admin"))
 	}
 
@@ -63,7 +64,7 @@ func actorPermissions(c *sdk.CommandContext) string {
 	}
 
 	if len(labels) == 0 {
-		if c.Has(sdk.User) {
+		if c.Has(permissionapi.User) {
 			return c.T("whoami.role.user")
 		}
 		return c.T("sid.unknown")

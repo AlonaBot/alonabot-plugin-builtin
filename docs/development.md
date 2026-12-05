@@ -6,7 +6,7 @@ Run `go build ./...` from the repository root to compile the pure Go image menu,
 
 ## SDK version
 
-`go.mod` pins the SDK to Core v0.5.0 release commit `5aa79c654fe7`. Run Go commands directly to download dependencies and build. The approved `golang.org/x/image v0.48.0` dependency provides drawing support without a browser or extra runtime.
+`go.mod` declares the minimum SDK version; Dependabot checks for Core updates daily and opens upgrade PRs. Run Go commands directly to download dependencies and build. The approved `golang.org/x/image v0.48.0` dependency provides drawing support without a browser or extra runtime.
 
 ## Source ownership
 
@@ -22,7 +22,7 @@ Run `go build ./...` from the repository root to compile the pure Go image menu,
 | `cmd/alonabot-plugin-builtin/main.go` | `sdk.Run` process entry |
 | `plugin_test.go` | Real Core and test Adapter through public `New()` and plugintest |
 
-All business routes use one root plugin. Parsed fonts are cached per plugin instance; each render owns its `font.Face` values. Failed loads are cached as well. A missing package directory or font logs one English warning and uses text menus. `render.ParseFonts` accepts caller-provided font bytes for direct tests. Runtime loading resolves `assets/fonts/` through `sdk.PackageDir(ctx)`; font files ship as resources.
+All business routes use one root plugin. Parsed fonts are cached per plugin instance; each render owns its `font.Face` values. Failed loads are cached as well. A missing package directory or font logs one English warning and uses text menus. `render.ParseFonts` accepts caller-provided font bytes for direct tests. Runtime loading resolves `assets/fonts/` through `component.PackageDir(ctx)`; font files ship as resources.
 
 ## SDK contracts
 
@@ -30,7 +30,7 @@ Help uses `command.List(c)` with Core admission, permission filtering and locali
 
 The SDK currently exposes inbound HTTP routes. Store requests use `http.DefaultClient` and the parent's context, race GitHub Raw against jsDelivr, and cancel the other request when the first valid index arrives. If both fail, all errors are retained. Requests inherit the call deadline.
 
-Each tool registers with `service.JSON[In, Out]("/<name>")` and `service.Serve`, with public access, a default allow policy and ReadOnly/Write effects. Component listing and installation additionally require `sdk.Admin`; Core checks the original message actor. Installation preserves partial results, affected components and the full error.
+Each tool registers with `service.JSON[In, Out]("/<name>")` and `service.Serve`, with public access, a default allow policy and ReadOnly/Write effects. Component listing and installation additionally require `permission.Admin`; Core checks the original message actor. Installation preserves partial results, affected components and the full error.
 
 JSON inputs and outputs must be package-level named, non-generic types. Schema IDs include the full package path and type name. Requests and responses check IDs and versions; structurally identical types still have separate identities. Agents call tools with `tool.Invoke`, letting Core forward arguments using the registered schema. Builtin business code needs no Agent contract import. The official Agent owns new-conversation commands.
 
