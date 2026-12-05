@@ -6,7 +6,7 @@
 
 ## SDK 版本
 
-`go.mod` 固定 Core 提交 `eb43c618edc2` 对应的 SDK，直接运行 Go 命令即可下载依赖并构建。依赖使用已批准的 `golang.org/x/image v0.48.0`，无需浏览器或额外运行时。
+`go.mod` 声明 SDK 最低版本，Dependabot 每天检查 Core 更新并创建升级 PR，直接运行 Go 命令即可下载依赖并构建。依赖使用已批准的 `golang.org/x/image v0.48.0`，无需浏览器或额外运行时。
 
 ## 源码职责
 

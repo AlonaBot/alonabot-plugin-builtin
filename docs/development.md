@@ -6,7 +6,7 @@ Run `go build ./...` from the repository root to compile the pure Go image menu,
 
 ## SDK version
 
-`go.mod` pins the SDK to Core commit `eb43c618edc2`. Run Go commands directly to download dependencies and build. The approved `golang.org/x/image v0.48.0` dependency provides drawing support without a browser or extra runtime.
+`go.mod` declares the minimum SDK version; Dependabot checks for Core updates daily and opens upgrade PRs. Run Go commands directly to download dependencies and build. The approved `golang.org/x/image v0.48.0` dependency provides drawing support without a browser or extra runtime.
 
 ## Source ownership
 
