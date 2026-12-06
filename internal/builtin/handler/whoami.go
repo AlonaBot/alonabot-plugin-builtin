@@ -38,10 +38,10 @@ func Whoami(c *sdk.CommandContext) error {
 	return replyIdentity(c, out.segment())
 }
 
-// actorPermissions 返回触发者权限的本地化描述，多项以 " / " 连接：先列管理员和会话管理员，
-// 再列 Actor 携带的自定义权限（排序去重，跳过内置的 admin、chat_admin、user）；
-// 没有以上任何一项时，持有 permission.User 返回普通用户，否则返回未知。
+// actorPermissions 按管理员、会话管理员、自定义权限的顺序返回权限说明，项间以 " / " 连接。
+// 自定义权限跳过内置权限名后排序去重；没有这些权限时，普通用户返回本地化用户说明，其余返回未知。
 func actorPermissions(c *sdk.CommandContext) string {
+	// 1. 按固定顺序追加本地化的内置管理权限。
 	var labels []string
 	if c.Has(permissionapi.Admin) {
 		labels = append(labels, c.T("whoami.role.admin"))
@@ -50,6 +50,7 @@ func actorPermissions(c *sdk.CommandContext) string {
 		labels = append(labels, c.T("whoami.role.chat_admin"))
 	}
 
+	// 2. 从触发者权限中筛出自定义名称，排序去重后追加。
 	if event := c.Event(); event != nil && event.Actor != nil {
 		var custom []string
 		for _, permission := range event.Actor.Permissions {
@@ -59,15 +60,19 @@ func actorPermissions(c *sdk.CommandContext) string {
 				custom = append(custom, permission)
 			}
 		}
+
 		slices.Sort(custom)
 		labels = append(labels, slices.Compact(custom)...)
 	}
 
+	// 3. 列表为空时返回普通用户或未知说明，否则连接全部权限。
 	if len(labels) == 0 {
 		if c.Has(permissionapi.User) {
 			return c.T("whoami.role.user")
 		}
+
 		return c.T("sid.unknown")
 	}
+
 	return strings.Join(labels, " / ")
 }
