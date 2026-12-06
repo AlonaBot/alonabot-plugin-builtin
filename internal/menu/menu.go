@@ -13,8 +13,8 @@ import (
 	"strings"
 	"sync"
 
-	"github.com/AlonaBot/AlonaBot/sdk"
 	"github.com/AlonaBot/AlonaBot/sdk/command"
+	componentapi "github.com/AlonaBot/AlonaBot/sdk/component"
 	"github.com/AlonaBot/alonabot-plugin-builtin/internal/render"
 )
 
@@ -116,18 +116,20 @@ type FontCache struct {
 	err   error
 }
 
-// Load 首次从 PackageDir 读取字体，加载失败仅记录一次警告。
+// Load 首次从插件包目录加载并缓存字体及错误；失败时记录一次警告，后续调用复用首次结果。
 func (f *FontCache) Load(ctx context.Context) (*render.Fonts, error) {
 	f.once.Do(func() { // 同一插件的并发命令共用一次加载结果，失败也缓存。
-		dir := sdk.PackageDir(ctx)
+		dir := componentapi.PackageDir(ctx)
 		if dir == "" {
 			f.err = fmt.Errorf("plugin package directory is empty")
 		} else {
 			f.fonts, f.err = render.LoadFonts(filepath.Join(dir, "assets", "fonts"))
 		}
+
 		if f.err != nil {
 			slog.WarnContext(ctx, fmt.Sprintf("Builtin help could not load fonts; using text menus: %v", f.err))
 		}
 	})
+
 	return f.fonts, f.err
 }

@@ -6,14 +6,14 @@
 
 ## SDK 版本
 
-`go.mod` 固定 Core v0.5.0 发布提交 `5aa79c654fe7` 对应的 SDK，直接运行 Go 命令即可下载依赖并构建。依赖使用已批准的 `golang.org/x/image v0.48.0`，无需浏览器或额外运行时。
+`go.mod` 声明 SDK 最低版本，Dependabot 每天检查 Core 更新并创建升级 PR，直接运行 Go 命令即可下载依赖并构建。依赖使用已批准的 `golang.org/x/image v0.48.0`，无需浏览器或额外运行时。
 
 ## 源码职责
 
 | 入口 | 职责 |
 | --- | --- |
 | `plugin.go` | `New()` 创建根插件，只调用 `internal/builtin.Register(p)` 登记业务 |
-| `internal/builtin/register.go` | 集中登记三个命令、四个 JSON 服务与工具权限 |
+| `internal/builtin/register.go` | 集中登记三个命令、四个 JSON RPC 与四个 Agent 工具 |
 | `internal/builtin/handler/` | 每命令一文件，处理参数与 `c.T` 回复 |
 | `internal/menu/` | 按插件分组、匹配、参数提示及字体懒加载缓存 |
 | `internal/render/` | 1080 px 宽度的 PNG，向量圆角卡片与 OpenType 文本排版 |
@@ -22,7 +22,7 @@
 | `cmd/alonabot-plugin-builtin/main.go` | `sdk.Run` 进程入口 |
 | `plugin_test.go` | 通过公开 `New()` 与 plugintest 驱动真实 Core 和测试 Adapter |
 
-全部业务登记在一个根插件。字体解析后按插件实例缓存；每次渲染创建独立 `font.Face`。字体失败也缓存。包目录为空或资源缺失会记录一次英文 warn，并使用文本菜单。`render.ParseFonts` 接受调用方的字体字节，测试也可以直接传入字体；运行时由 `sdk.PackageDir(ctx)` 定位 `assets/fonts/`，字体随资源分发。
+全部业务登记在一个根插件。字体解析后按插件实例缓存；每次渲染创建独立 `font.Face`。字体失败也缓存。包目录为空或资源缺失会记录一次英文 warn，并使用文本菜单。`render.ParseFonts` 接受调用方的字体字节，测试也可以直接传入字体；运行时由 `component.PackageDir(ctx)` 定位 `assets/fonts/`，字体随资源分发。
 
 ## SDK 调用契约
 
@@ -30,9 +30,9 @@
 
 SDK 当前提供的 HTTP 能力为入站路由。商店使用 `http.DefaultClient` 和继承父请求的 context，同时请求 GitHub Raw 与 jsDelivr，首个成功索引取消另一请求；两端均失败时保留全部错误。请求沿用调用期限。
 
-四个工具使用 `service.JSON[In, Out]("/<名称>")` 与 `service.Serve` 注册，声明公开访问、默认允许及 ReadOnly/Write 副作用。组件列表和安装额外声明 `sdk.Admin`，Core 根据原消息 Actor 执行权限检查。组件安装保留部分结果、affected 和完整错误。
+四个 Agent 工具通过 `tool.Register` 登记，使用 `*sdk.ToolContext`，声明公开访问、默认允许及 ReadOnly/Write 副作用。相同能力通过 `rpc.Register` 和 `rpc.JSON[In, Out]("/<名称>")` 保留公开 JSON RPC，使用 `*sdk.RPCContext`。组件列表和安装在两类入口均声明 `permission.Admin`，Core 根据原消息 Actor 执行权限检查。组件安装保留部分结果、affected 和完整错误。
 
-JSON 输入输出必须是包级具名非泛型类型。schema ID 来自完整包路径与类型名；请求与响应同时校验 ID 和版本，同形结构体也各有身份。Agent 工具使用 `tool.Invoke`，由 Core 根据已登记的服务 schema 转发参数。Builtin 的业务代码无需导入 Agent 契约。开始新对话的命令归官方 Agent。
+JSON 输入输出必须是包级具名非泛型类型。schema ID 来自完整包路径与类型名；RPC 请求与响应同时校验 ID 和版本，同形结构体也各有身份。Agent 通过 `tool.Invoke` 调用工具，由 Core 派发到独立工具路由。使用与 SDK 配套的 `alonabot` CLI 生成构建所需资源。开始新对话的命令归官方 Agent。
 
 ## 验证改动
 

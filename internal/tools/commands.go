@@ -1,7 +1,8 @@
 package tools
 
 import (
-	"github.com/AlonaBot/AlonaBot/sdk"
+	"context"
+
 	"github.com/AlonaBot/AlonaBot/sdk/command"
 )
 
@@ -11,7 +12,7 @@ type CommandsResponse struct {
 }
 
 // CommandsList 保留 Core 提供的路径、参数、全部别名和本地化说明。
-func CommandsList(c *sdk.ServiceContext, _ ListRequest) (CommandsResponse, error) {
+func CommandsList(c context.Context, _ ListRequest) (CommandsResponse, error) {
 	commands, err := command.List(c)
 	return CommandsResponse{Commands: commands}, err
 }
