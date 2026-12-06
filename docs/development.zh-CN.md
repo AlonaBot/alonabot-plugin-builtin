@@ -13,7 +13,7 @@
 | 入口 | 职责 |
 | --- | --- |
 | `plugin.go` | `New()` 创建根插件，只调用 `internal/builtin.Register(p)` 登记业务 |
-| `internal/builtin/register.go` | 集中登记三个命令、四个 JSON 服务与工具权限 |
+| `internal/builtin/register.go` | 集中登记三个命令、四个 JSON RPC 与四个 Agent 工具 |
 | `internal/builtin/handler/` | 每命令一文件，处理参数与 `c.T` 回复 |
 | `internal/menu/` | 按插件分组、匹配、参数提示及字体懒加载缓存 |
 | `internal/render/` | 1080 px 宽度的 PNG，向量圆角卡片与 OpenType 文本排版 |
@@ -30,9 +30,9 @@
 
 SDK 当前提供的 HTTP 能力为入站路由。商店使用 `http.DefaultClient` 和继承父请求的 context，同时请求 GitHub Raw 与 jsDelivr，首个成功索引取消另一请求；两端均失败时保留全部错误。请求沿用调用期限。
 
-四个工具使用 `service.JSON[In, Out]("/<名称>")` 与 `service.Serve` 注册，声明公开访问、默认允许及 ReadOnly/Write 副作用。组件列表和安装额外声明 `permission.Admin`，Core 根据原消息 Actor 执行权限检查。组件安装保留部分结果、affected 和完整错误。
+四个 Agent 工具通过 `tool.Register` 登记，使用 `*sdk.ToolContext`，声明公开访问、默认允许及 ReadOnly/Write 副作用。相同能力通过 `rpc.Register` 和 `rpc.JSON[In, Out]("/<名称>")` 保留公开 JSON RPC，使用 `*sdk.RPCContext`。组件列表和安装在两类入口均声明 `permission.Admin`，Core 根据原消息 Actor 执行权限检查。组件安装保留部分结果、affected 和完整错误。
 
-JSON 输入输出必须是包级具名非泛型类型。schema ID 来自完整包路径与类型名；请求与响应同时校验 ID 和版本，同形结构体也各有身份。Agent 工具使用 `tool.Invoke`，由 Core 根据已登记的服务 schema 转发参数。Builtin 的业务代码无需导入 Agent 契约。开始新对话的命令归官方 Agent。
+JSON 输入输出必须是包级具名非泛型类型。schema ID 来自完整包路径与类型名；RPC 请求与响应同时校验 ID 和版本，同形结构体也各有身份。Agent 通过 `tool.Invoke` 调用工具，由 Core 派发到独立工具路由。使用与 SDK 配套的 `alonabot` CLI 生成构建所需资源。开始新对话的命令归官方 Agent。
 
 ## 验证改动
 

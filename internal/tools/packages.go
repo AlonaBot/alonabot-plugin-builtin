@@ -1,11 +1,12 @@
 package tools
 
 import (
-	"github.com/AlonaBot/AlonaBot/sdk"
+	"context"
+
 	"github.com/AlonaBot/AlonaBot/sdk/packages"
 )
 
-// ListRequest 提供无参数查询服务的具名 JSON 输入。
+// ListRequest 提供无参数查询 RPC 和工具的具名 JSON 输入。
 type ListRequest struct{}
 
 // PackagesResponse 返回 Core 报告的已装组件身份和启用状态。
@@ -14,7 +15,7 @@ type PackagesResponse struct {
 }
 
 // PackagesList 使用原始父事件的管理员身份查询组件。
-func PackagesList(c *sdk.ServiceContext, _ ListRequest) (PackagesResponse, error) {
+func PackagesList(c context.Context, _ ListRequest) (PackagesResponse, error) {
 	items, err := packages.List(c)
 	return PackagesResponse{Items: items}, err
 }
@@ -31,7 +32,7 @@ type InstallResponse struct {
 }
 
 // PackagesInstall 把来源交由 Core 校验并执行安装，原样保留部分结果。
-func PackagesInstall(c *sdk.ServiceContext, request InstallRequest) (InstallResponse, error) {
+func PackagesInstall(c context.Context, request InstallRequest) (InstallResponse, error) {
 	installed, affected, err := packages.Install(c, request.Source)
 	return InstallResponse{Package: installed, Affected: affected}, err
 }

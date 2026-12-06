@@ -13,7 +13,7 @@ Run `go build ./...` from the repository root to compile the pure Go image menu,
 | Entry | Responsibility |
 | --- | --- |
 | `plugin.go` | `New()` creates the root plugin and delegates business registration to `internal/builtin.Register(p)` |
-| `internal/builtin/register.go` | Register three commands and four JSON services, tools and permissions |
+| `internal/builtin/register.go` | Register three commands, four JSON RPCs and four Agent tools |
 | `internal/builtin/handler/` | One file per command; arguments and `c.T` replies |
 | `internal/menu/` | Grouping, matching, parameter hints and lazy font caching |
 | `internal/render/` | 1080 px PNGs, vector rounded cards and OpenType text layout |
@@ -30,9 +30,9 @@ Help uses `command.List(c)` with Core admission, permission filtering and locali
 
 The SDK currently exposes inbound HTTP routes. Store requests use `http.DefaultClient` and the parent's context, race GitHub Raw against jsDelivr, and cancel the other request when the first valid index arrives. If both fail, all errors are retained. Requests inherit the call deadline.
 
-Each tool registers with `service.JSON[In, Out]("/<name>")` and `service.Serve`, with public access, a default allow policy and ReadOnly/Write effects. Component listing and installation additionally require `permission.Admin`; Core checks the original message actor. Installation preserves partial results, affected components and the full error.
+The four Agent tools use `tool.Register` with `*sdk.ToolContext`, public access, a default allow policy and ReadOnly/Write effects. The same operations remain available as public JSON RPCs through `rpc.Register` and `rpc.JSON[In, Out]("/<name>")`, with `*sdk.RPCContext`. Both entry points for component listing and installation require `permission.Admin`. Core checks the original message actor. Installation preserves partial results, affected components and the full error.
 
-JSON inputs and outputs must be package-level named, non-generic types. Schema IDs include the full package path and type name. Requests and responses check IDs and versions; structurally identical types still have separate identities. Agents call tools with `tool.Invoke`, letting Core forward arguments using the registered schema. Builtin business code needs no Agent contract import. The official Agent owns new-conversation commands.
+JSON inputs and outputs must be package-level named, non-generic types. Schema IDs include the full package path and type name. RPC requests and responses check IDs and versions. Structurally identical types still have separate identities. Agents call tools with `tool.Invoke`, and Core dispatches calls to dedicated tool routes. Use the `alonabot` CLI that matches the SDK to generate build resources. The official Agent owns new-conversation commands.
 
 ## Verify changes
 
