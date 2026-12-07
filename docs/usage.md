@@ -12,7 +12,9 @@ A unique match displays an image. Multiple matches return candidates with their 
 
 ## Copy identity details
 
-`/sid` focuses on the current conversation: it places the copyable `SID` (plus `Chat SID` without the topic suffix in threaded chats) inside `「...」` with a usage hint, followed by Adapter, instance, chat type, `Chat ID`, and optional `Thread ID`. `/whoami` focuses on the sender: it places `UID` with a usage hint at the top, followed by Adapter, instance, `User ID`, and resolved permission roles. On adapters that support inline code entities (such as Telegram), the raw values are marked as inline code for tap-to-copy; adapters that reject rich text (such as OneBot 11) fall back to plain text automatically. Use the official Agent's `/new` to start a new conversation.
+Send `/sid` to copy the current conversation ID. Core 0.6 uses `instance:type:chatID[#topic]`. A group topic on instance `tg1` might have SID `tg1:group:-100123#45` and Chat SID `tg1:group:-100123`. To replace an old value such as `telegram:-100123#45`, run `/sid` again in the original topic. The details show the adapter, instance, chat type, `Chat ID`, and optional `Thread ID`. The `Chat ID` is the adapter-defined conversation ID decoded from the SID. QQ channel direct messages retain the `dm:` prefix.
+
+Send `/whoami` to get your `UID` in `platform:userID` format, followed by the adapter, instance, `User ID`, and permission roles. On adapters that support inline code entities, such as Telegram, tap a raw value to copy it. The plugin replies in plain text if the platform rejects rich text. Use the official Agent's `/new` to start a new conversation.
 
 ## Configure theme and store
 
@@ -31,7 +33,7 @@ Tool names start with `alonabot-plugin-builtin-official/`:
 - `store_search` accepts optional `q` and `role`, and returns `items` with repo, role, id, name, version, description, author, stars and tags. Optional metadata absent from the index may be omitted.
 - `packages_list` accepts `{}` and returns `items`, using the SDK's `ID`, `Name`, `Version`, `Role`, `Source` and `Enabled` fields.
 - `packages_install` accepts `{"source":"owner/repo"}` and returns `package` and `affected`, preserving Core's partial results and errors. Invocation authorizes initial source trust and same-role replacement. An administrator may need to enable the component in WebUI after installation.
-- `commands_list` accepts `{}` and returns `commands`, using the SDK's `PluginID`, `PluginName`, `PluginDescription`, `RouteID`, `Path`, `Params`, `Aliases` and `Description` fields. Parameters contain `Name`, `Optional` and `Variadic`.
+- `commands_list` accepts `{}` and returns `commands`, using the SDK's `PluginID`, `PluginName`, `PluginDescription`, `RouteID`, `Path`, `Params`, `Aliases` and `Description` fields. Parameters contain `Name`, `Optional` and `RawTail`. `RawTail` replaces `Variadic` and marks the parameter that receives the remaining text.
 
 Component listing and installation require the parent event's user to be a Core administrator. Tools allow invocation by default; administrators can change policies.
 

@@ -6,6 +6,7 @@ import (
 	"github.com/AlonaBot/AlonaBot/sdk"
 	"github.com/AlonaBot/AlonaBot/sdk/errcode"
 	"github.com/AlonaBot/AlonaBot/sdk/message"
+	"github.com/AlonaBot/AlonaBot/sdk/send"
 )
 
 const (
@@ -86,7 +87,7 @@ func utf16Units(s string) uint32 {
 
 // replyIdentity 优先发送带行内代码实体的文本，目标适配器不支持富文本时回退纯文本。
 func replyIdentity(c *sdk.CommandContext, segment message.TextSegment) error {
-	if _, err := c.Send(segment); err != nil {
+	if _, err := c.Send(segment, send.Options{ReplyConfig: true}); err != nil {
 		if len(segment.Entities) > 0 && errcode.Of(err) == errcode.Unsupported {
 			return c.Reply(segment.Text)
 		}

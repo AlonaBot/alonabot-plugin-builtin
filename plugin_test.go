@@ -65,15 +65,18 @@ func TestCommands(t *testing.T) {
 			verifyIdentitySend(t, h.Text(chat, admin, "/whoami"), wantAdminWhoami, scenario.textFallback, []string{
 				message.UID(plugintest.AdapterID, admin.ID), plugintest.AdapterID, plugintest.InstanceID, admin.ID,
 			})
+			privateSID := plugintest.InstanceID + ":private:" + user.ID
 			wantPrivateSID := fmt.Sprintf("SID: 「%s」\n* Use SID for session settings, allowlists, and plugin targets\n\nSession details:\nAdapter: 「%s」\nInstance: 「%s」\nChat type: 「Private」\nChat ID: 「%s」",
-				message.SID(plugintest.AdapterID, "private:"+user.ID, ""), plugintest.AdapterID, plugintest.InstanceID, "private:"+user.ID)
+				privateSID, plugintest.AdapterID, plugintest.InstanceID, user.ID)
 			verifyIdentitySend(t, h.Text(chat, user, "/sid"), wantPrivateSID, scenario.textFallback, []string{
-				message.SID(plugintest.AdapterID, "private:"+user.ID, ""), plugintest.AdapterID, plugintest.InstanceID, "private:" + user.ID,
+				privateSID, plugintest.AdapterID, plugintest.InstanceID, user.ID,
 			})
+			const groupID = "room"
+			groupSID := plugintest.InstanceID + ":group:" + groupID
 			wantGroupSID := fmt.Sprintf("SID: 「%s」\n* Use SID for session settings, allowlists, and plugin targets\n\nSession details:\nAdapter: 「%s」\nInstance: 「%s」\nChat type: 「Group」\nChat ID: 「%s」",
-				message.SID(plugintest.AdapterID, "group:room", ""), plugintest.AdapterID, plugintest.InstanceID, "group:room")
-			verifyIdentitySend(t, h.Text(plugintest.Group("room"), user, "/sid"), wantGroupSID, scenario.textFallback, []string{
-				message.SID(plugintest.AdapterID, "group:room", ""), plugintest.AdapterID, plugintest.InstanceID, "group:room",
+				groupSID, plugintest.AdapterID, plugintest.InstanceID, groupID)
+			verifyIdentitySend(t, h.Text(plugintest.Group(groupID), user, "/sid"), wantGroupSID, scenario.textFallback, []string{
+				groupSID, plugintest.AdapterID, plugintest.InstanceID, groupID,
 			})
 			for _, test := range []struct{ command, contains string }{
 				{"/help", "Help Menu"}, {"/菜单", "Help Menu"}, {"/help 1", "Builtin"}, {"/help BUILTIN", "Builtin"},
