@@ -12,17 +12,29 @@ Run `go build ./...` from the repository root to compile the pure Go image menu,
 
 | Entry | Responsibility |
 | --- | --- |
-| `plugin.go` | `New()` creates the root plugin and delegates business registration to `internal/builtin.Register(p)` |
+| `plugin.go` | `New()` creates the root plugin with resources from `component.FromFS` and delegates business registration to `internal/builtin.Register(p)` |
 | `internal/builtin/register.go` | Register three commands, four JSON RPCs and four Agent tools |
 | `internal/builtin/handler/` | One file per command; arguments and `c.T` replies |
 | `internal/menu/` | Grouping, matching, parameter hints and lazy font caching |
 | `internal/render/` | 1080 px PNGs, vector rounded cards and OpenType text layout |
 | `internal/tools/` | Store mirror race, package operations and available-command queries |
 | `assets/fonts/` | OFL fonts and license, copied into the installation package |
-| `cmd/alonabot-plugin-builtin/main.go` | `sdk.Run` process entry |
+| `cmd/alonabot-plugin-builtin/main.go` | `embedded.New().Plugin(builtin.New()).Console().Run()` console entry |
 | `plugin_test.go` | Real Core and test Adapter through public `New()` and plugintest |
 
 All business routes use one root plugin. Parsed fonts are cached per plugin instance; each render owns its `font.Face` values. Failed loads are cached as well. A missing package directory or font logs one English warning and uses text menus. `render.ParseFonts` accepts caller-provided font bytes for direct tests. Runtime loading resolves `assets/fonts/` through `component.PackageDir(ctx)`; font files ship as resources.
+
+## Run directly and embed in a host
+
+From the repository root, run:
+
+```fish
+go run ./cmd/alonabot-plugin-builtin
+```
+
+Enter `/whoami` or `/help` in the terminal and press Ctrl-C to stop. Core stores runtime data in `data/` by default. Host applications can import `github.com/AlonaBot/alonabot-plugin-builtin` and start with `embedded.New().Plugin(builtin.New()).Start(ctx)`. Cancel the context and call `Wait()` on the returned Core to stop.
+
+`New()` loads the embedded `plugin.yaml`, configuration schema, `i18n/` and `assets/icons/` through `component.FromFS`. Plain Go builds and embedded hosts omit fonts, so help uses the existing text fallback. Use `alonabot run .` to develop image menus. `alonabot pack` generates its own component process entry and injects the full project resources. CLI-injected resources take precedence, and installed packages retain the original fonts.
 
 ## SDK contracts
 
@@ -30,7 +42,7 @@ Help uses `command.List(c)` with Core admission, permission filtering and locali
 
 The SDK currently exposes inbound HTTP routes. Store requests use `http.DefaultClient` and the parent's context, race GitHub Raw against jsDelivr, and cancel the other request when the first valid index arrives. If both fail, all errors are retained. Requests inherit the call deadline.
 
-The four Agent tools migrate from `tool.Register(p, tool.Tool[In, Out]{…})` to `p.Tool(tool.Descriptor{…}).Handle(fn)`, with `*sdk.ToolContext`, public access, a default allow policy and ReadOnly/Write effects. Public JSON RPCs migrate from `rpc.Register(p, method)` to `p.RPC(rpc.JSON[In, Out]("/<name>")).Handle(fn)`, with `*sdk.RPCContext`. Both entry points for component listing and installation require `permission.Admin`. Core checks the original message actor. Installation preserves partial results, affected components and the full error.
+Register the four Agent tools with `p.Tool(name).Description(text).Access(tool.AccessPublic).DefaultPolicy(tool.DefaultAllow).Effect(effect).Handle(fn)`, with `*sdk.ToolContext`, public access, a default allow policy and ReadOnly/Write effects. Register public JSON RPCs with `p.RPC(rpc.JSON[In, Out]("/<name>")).Handle(fn)`, with `*sdk.RPCContext`. Both entry points for component listing and installation require `permission.Admin`. Core checks the original message actor. Installation preserves partial results, affected components and the full error.
 
 JSON inputs and outputs must be package-level named, non-generic types. Schema IDs include the full package path and type name. RPC requests and responses check IDs and versions. Structurally identical types still have separate identities. Agents call tools with `tool.Invoke`, and Core dispatches calls to dedicated tool routes. Use the `alonabot` CLI that matches the SDK to generate build resources. The official Agent owns new-conversation commands.
 
@@ -50,7 +62,7 @@ alonabot check .
 alonabot test .
 ```
 
-Integration tests cover `/whoami`, private/group `/sid`, all three menu levels, numeric/name matching, ambiguous and missing matches, text fallback after image rejection, and `commands_list` through the real tool invocation chain. The test Adapter replaces the external platform while Core and SDK remain real. If sandbox permissions prohibit loopback listeners, record the exact error and rerun on a local machine with port access.
+Integration tests start with `plugintest.New(t).Plugin(p).Config(p, config).Start()` and cover `/whoami`, private/group `/sid`, all three menu levels, numeric/name matching, ambiguous and missing matches, text fallback after image rejection, and `commands_list` through the real tool invocation chain. The test Adapter replaces the external platform while Core and SDK remain real. If sandbox permissions prohibit loopback listeners, record the exact error and rerun on a local machine with port access.
 
 The ignored `internal/render/render_local_test.go` loads real fonts and generates six PNGs: light/dark overview, plugin and command menus. It checks 1080 px width, character wrapping and ellipsis. Run it alone with:
 

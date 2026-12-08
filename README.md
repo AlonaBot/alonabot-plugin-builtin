@@ -85,6 +85,8 @@ The configuration is defined in [plugin_config_schema.json](plugin_config_schema
 
 The Go module is `github.com/AlonaBot/alonabot-plugin-builtin`; [go.mod](go.mod) specifies the toolchain version. Fonts ship in `assets/fonts/`, are read from the package directory at runtime, and use the [SIL Open Font License](assets/fonts/OFL.txt).
 
+Run `go run ./cmd/alonabot-plugin-builtin` from the repository root, enter `/whoami` or `/help`, and press Ctrl-C to stop. Plain Go builds and embedded hosts use text help menus; CLI development runs and installed packages retain fonts and image help.
+
 - [Development guide](docs/development.md): source layout, local runs, and validation.
 - [Contributing](CONTRIBUTING.md) and [coding standards](docs/coding-standards.md): contribution workflow and conventions.
 - [Release guide](docs/releasing.md): packaging and releases.

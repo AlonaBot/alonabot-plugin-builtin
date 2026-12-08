@@ -85,6 +85,8 @@ alonabot install alonabot-plugin-builtin-official
 
 Go 模块为 `github.com/AlonaBot/alonabot-plugin-builtin`，工具链版本由 [go.mod](go.mod) 指定。字体随 `assets/fonts/` 分发，运行时从包目录读取，遵循 [SIL Open Font License](assets/fonts/OFL.txt)。
 
+在仓库根目录执行 `go run ./cmd/alonabot-plugin-builtin`，输入 `/whoami` 或 `/help`，按 Ctrl-C 停止。普通 Go 构建与嵌入宿主使用文本帮助菜单，CLI 开发运行和安装包仍包含字体并支持图片帮助。
+
 - [开发指南](docs/development.zh-CN.md)：源码结构、本地运行与验证。
 - [贡献指南](CONTRIBUTING.zh-CN.md)与[编码规范](docs/coding-standards.zh-CN.md)：贡献流程和编码约定。
 - [发布指南](docs/releasing.zh-CN.md)：打包与发布流程。
