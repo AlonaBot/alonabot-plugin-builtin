@@ -127,7 +127,7 @@ func (f *FontCache) Load(ctx context.Context) (*render.Fonts, error) {
 		}
 
 		if f.err != nil {
-			slog.WarnContext(ctx, fmt.Sprintf("Builtin help could not load fonts; using text menus: %v", f.err))
+			slog.Warn(fmt.Sprintf("Builtin help could not load fonts; using text menus: %v", f.err))
 		}
 	})
 
