@@ -83,12 +83,12 @@ func Match(query string, names [][]string) []int {
 // Path 把命令 token 路径写成以斜杠开头的可发送文本。
 func Path(tokens []string) string { return "/" + strings.Join(tokens, " ") }
 
-// Usage 拼接命令路径与必填、可选、可变参数提示。
+// Usage 拼接命令路径与必填、可选、原文尾参提示。
 func Usage(entry command.Entry) string {
 	parts := []string{Path(entry.Path)}
 	for _, param := range entry.Params {
 		name := param.Name
-		if param.Variadic {
+		if param.RawTail {
 			name += "..."
 		}
 		if param.Optional {

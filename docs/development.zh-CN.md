@@ -6,7 +6,7 @@
 
 ## SDK 版本
 
-`go.mod` 声明 SDK 最低版本，Dependabot 每天检查 Core 更新并创建升级 PR，直接运行 Go 命令即可下载依赖并构建。依赖使用已批准的 `golang.org/x/image v0.48.0`，无需浏览器或额外运行时。
+`go.mod` 声明 SDK 最低版本，Dependabot 每天检查 Core 更新并创建升级 PR，直接运行 Go 命令即可下载依赖并构建。使用 Go 1.27 或更新版本构建的 `gopls`，旧版工具链构建的 `gopls` 会对 SDK 泛型方法误报 `method must have no type parameters`。依赖使用已批准的 `golang.org/x/image v0.48.0`，无需浏览器或额外运行时。
 
 ## 源码职责
 
@@ -26,11 +26,11 @@
 
 ## SDK 调用契约
 
-帮助数据来自 `command.List(c)`，保留 Core 的准入、权限和本地化结果。图片通过 `media.Upload(c, bytes.NewReader(png), "image/png")` 上传，再发送 `message.Image(ref.Source())`。渲染、上传或发送失败记录原因并回复同层文本。
+帮助数据来自 `command.List(c)`，保留 Core 的准入、权限和本地化结果。图片通过 `media.Upload(c, bytes.NewReader(png), "image/png")` 上传，再发送 `message.Image(ref.Source())`。图片与身份富文本回复通过 `c.Send(content, send.Options{ReplyConfig: true})` 套用 Core 回复配置。SDK 0.6 中，省略选项的 `c.Send(content)` 会直接发送。渲染、上传或发送失败记录原因并回复同层文本。
 
 SDK 当前提供的 HTTP 能力为入站路由。商店使用 `http.DefaultClient` 和继承父请求的 context，同时请求 GitHub Raw 与 jsDelivr，首个成功索引取消另一请求；两端均失败时保留全部错误。请求沿用调用期限。
 
-四个 Agent 工具通过 `tool.Register` 登记，使用 `*sdk.ToolContext`，声明公开访问、默认允许及 ReadOnly/Write 副作用。相同能力通过 `rpc.Register` 和 `rpc.JSON[In, Out]("/<名称>")` 保留公开 JSON RPC，使用 `*sdk.RPCContext`。组件列表和安装在两类入口均声明 `permission.Admin`，Core 根据原消息 Actor 执行权限检查。组件安装保留部分结果、affected 和完整错误。
+四个 Agent 工具从 `tool.Register(p, tool.Tool[In, Out]{…})` 迁到 `p.Tool(tool.Descriptor{…}).Handle(fn)`，使用 `*sdk.ToolContext`，声明公开访问、默认允许及 ReadOnly/Write 副作用。公开 JSON RPC 从 `rpc.Register(p, method)` 迁到 `p.RPC(rpc.JSON[In, Out]("/<名称>")).Handle(fn)`，使用 `*sdk.RPCContext`。组件列表和安装在两类入口均声明 `permission.Admin`，Core 根据原消息 Actor 执行权限检查。组件安装保留部分结果、affected 和完整错误。
 
 JSON 输入输出必须是包级具名非泛型类型。schema ID 来自完整包路径与类型名；RPC 请求与响应同时校验 ID 和版本，同形结构体也各有身份。Agent 通过 `tool.Invoke` 调用工具，由 Core 派发到独立工具路由。使用与 SDK 配套的 `alonabot` CLI 生成构建所需资源。开始新对话的命令归官方 Agent。
 

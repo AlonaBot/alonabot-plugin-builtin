@@ -6,7 +6,7 @@ Run `go build ./...` from the repository root to compile the pure Go image menu,
 
 ## SDK version
 
-`go.mod` declares the minimum SDK version; Dependabot checks for Core updates daily and opens upgrade PRs. Run Go commands directly to download dependencies and build. The approved `golang.org/x/image v0.48.0` dependency provides drawing support without a browser or extra runtime.
+`go.mod` declares the minimum SDK version. Dependabot checks for Core updates daily and opens upgrade PRs. Run Go commands directly to download dependencies and build. Use `gopls` built with Go 1.27 or later. Builds made with older Go toolchains incorrectly report `method must have no type parameters` for generic SDK methods. The approved `golang.org/x/image v0.48.0` dependency provides drawing support without a browser or extra runtime.
 
 ## Source ownership
 
@@ -26,11 +26,11 @@ All business routes use one root plugin. Parsed fonts are cached per plugin inst
 
 ## SDK contracts
 
-Help uses `command.List(c)` with Core admission, permission filtering and localization. Upload PNGs with `media.Upload(c, bytes.NewReader(png), "image/png")`, then send `message.Image(ref.Source())`. Rendering, upload or delivery errors log the cause and produce the same menu level as text.
+Help uses `command.List(c)` with Core admission, permission filtering and localization. Upload PNGs with `media.Upload(c, bytes.NewReader(png), "image/png")`, then send `message.Image(ref.Source())`. Image menus and rich identity replies apply Core reply settings with `c.Send(content, send.Options{ReplyConfig: true})`. In SDK 0.6, `c.Send(content)` delivers content directly by default. Rendering, upload or delivery errors log the cause and produce the same menu level as text.
 
 The SDK currently exposes inbound HTTP routes. Store requests use `http.DefaultClient` and the parent's context, race GitHub Raw against jsDelivr, and cancel the other request when the first valid index arrives. If both fail, all errors are retained. Requests inherit the call deadline.
 
-The four Agent tools use `tool.Register` with `*sdk.ToolContext`, public access, a default allow policy and ReadOnly/Write effects. The same operations remain available as public JSON RPCs through `rpc.Register` and `rpc.JSON[In, Out]("/<name>")`, with `*sdk.RPCContext`. Both entry points for component listing and installation require `permission.Admin`. Core checks the original message actor. Installation preserves partial results, affected components and the full error.
+The four Agent tools migrate from `tool.Register(p, tool.Tool[In, Out]{…})` to `p.Tool(tool.Descriptor{…}).Handle(fn)`, with `*sdk.ToolContext`, public access, a default allow policy and ReadOnly/Write effects. Public JSON RPCs migrate from `rpc.Register(p, method)` to `p.RPC(rpc.JSON[In, Out]("/<name>")).Handle(fn)`, with `*sdk.RPCContext`. Both entry points for component listing and installation require `permission.Admin`. Core checks the original message actor. Installation preserves partial results, affected components and the full error.
 
 JSON inputs and outputs must be package-level named, non-generic types. Schema IDs include the full package path and type name. RPC requests and responses check IDs and versions. Structurally identical types still have separate identities. Agents call tools with `tool.Invoke`, and Core dispatches calls to dedicated tool routes. Use the `alonabot` CLI that matches the SDK to generate build resources. The official Agent owns new-conversation commands.
 

@@ -10,6 +10,7 @@ import (
 	"github.com/AlonaBot/AlonaBot/sdk/command"
 	"github.com/AlonaBot/AlonaBot/sdk/media"
 	"github.com/AlonaBot/AlonaBot/sdk/message"
+	"github.com/AlonaBot/AlonaBot/sdk/send"
 	"github.com/AlonaBot/alonabot-plugin-builtin/internal/menu"
 	"github.com/AlonaBot/alonabot-plugin-builtin/internal/render"
 )
@@ -117,7 +118,7 @@ func Help(c *sdk.CommandContext, arguments HelpArguments, cache *menu.FontCache,
 		var ref *message.MediaRef
 		ref, err = media.Upload(c, bytes.NewReader(data), "image/png")
 		if err == nil {
-			_, err = c.Send(message.Image(ref.Source()))
+			_, err = c.Send(message.Image(ref.Source()), send.Options{ReplyConfig: true})
 		}
 	}
 	if err == nil {

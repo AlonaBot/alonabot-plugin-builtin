@@ -12,7 +12,9 @@
 
 ## 复制身份信息
 
-`/sid` 聚焦当前会话：顶部以 `「...」` 定界输出可直接复制的 `SID`（话题群额外给出不含话题的 `Chat SID`）和用途说明，下方拆解 Adapter、实例、会话类型与 `Chat ID`（及 `Thread ID`）。`/whoami` 聚焦当前用户：顶部输出 `UID` 与用途说明，下方拆解 Adapter、实例、`User ID` 与当前权限角色。在支持行内代码的平台（如 Telegram），纯值还会附带行内代码样式便于单击复制；不支持富文本的平台（如 OneBot 11）自动回退为纯文本。开始新对话请使用官方 Agent 的 `/new`。
+发送 `/sid` 获取可直接复制的会话标识。Core 0.6 的 SID 采用 `实例:类型:会话ID[#话题]`，例如实例 `tg1` 上的群话题为 `tg1:group:-100123#45`，对应的 `Chat SID` 为 `tg1:group:-100123`。旧值 `telegram:-100123#45` 可以通过在原话题中重发 `/sid` 换成新值。明细列出 Adapter、实例、会话类型、`Chat ID` 和可选的 `Thread ID`。`Chat ID` 是从 SID 解码的会话 ID，由 Adapter 定义。QQ 频道私信的会话 ID 会保留 `dm:` 前缀。
+
+发送 `/whoami` 获取 `平台:用户ID` 格式的 `UID`，下方列出 Adapter、实例、`User ID` 与当前权限角色。在支持行内代码的平台（如 Telegram），可单击复制原值。平台拒绝富文本时，插件自动回复纯文本。开始新对话请使用官方 Agent 的 `/new`。
 
 ## 配置主题与商店
 
@@ -31,7 +33,7 @@
 - `store_search` 接收可选 `q` 与 `role`，返回 `items`，包含 repo、role、id、name、version、description、author、stars、tags；索引缺省的可选字段可省略。
 - `packages_list` 接收 `{}`，返回 `items`。每项采用 SDK 的 `ID`、`Name`、`Version`、`Role`、`Source`、`Enabled` 字段。
 - `packages_install` 接收 `{"source":"owner/repo"}`，返回 `package` 与 `affected`，保留 Core 的部分成功结果和错误。调用授权首次来源信任及同类替换，安装后可能需要管理员在 WebUI 启用。
-- `commands_list` 接收 `{}`，返回 `commands`。每项采用 SDK 的 `PluginID`、`PluginName`、`PluginDescription`、`RouteID`、`Path`、`Params`、`Aliases`、`Description`；参数含 `Name`、`Optional`、`Variadic`。
+- `commands_list` 接收 `{}`，返回 `commands`。每项采用 SDK 的 `PluginID`、`PluginName`、`PluginDescription`、`RouteID`、`Path`、`Params`、`Aliases`、`Description`。参数含 `Name`、`Optional` 和 `RawTail`，其中 `RawTail` 取代 `Variadic`，表示接收剩余原文。
 
 组件列表和安装要求父事件的用户具有 Core 管理员身份。工具默认允许，管理端仍可调整调用策略。
 
