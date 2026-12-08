@@ -41,7 +41,13 @@ Component listing and installation require the parent event's user to be a Core 
 
 Replies and image text use `c.T`, choosing the actor locale, Core default, then English. The English catalog contains messages only; the Chinese catalog also translates command descriptions. Fonts load at runtime from `assets/fonts/`; see [OFL.txt](../assets/fonts/OFL.txt).
 
-Run locally:
+Run directly with text menus:
+
+```fish
+go run ./cmd/alonabot-plugin-builtin
+```
+
+Run locally with image menus:
 
 ```fish
 alonabot run . --data-dir ./data

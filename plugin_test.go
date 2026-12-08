@@ -37,9 +37,9 @@ func TestCommands(t *testing.T) {
 				}
 				return c.Reply(string(result))
 			})
-			options := []plugintest.Option{plugintest.Plugin(p), plugintest.Config(p, scenario.config), plugintest.Admin("admin-user")}
+			suite := plugintest.New(t).Plugin(p).Config(p, scenario.config).Admin("admin-user")
 			if scenario.textFallback {
-				options = append(options, plugintest.Operations(plugintest.Behavior{Send: func(_ context.Context, call plugintest.Call) (*message.SendResult, *errcode.Error) {
+				suite.Operations(plugintest.Behavior{Send: func(_ context.Context, call plugintest.Call) (*message.SendResult, *errcode.Error) {
 					for _, segment := range call.Chain {
 						if _, ok := segment.(message.ImageSegment); ok {
 							return nil, errcode.Unsupported.New("test adapter rejects images")
@@ -49,9 +49,9 @@ func TestCommands(t *testing.T) {
 						}
 					}
 					return call.SendResult, nil
-				}}))
+				}})
 			}
-			h := plugintest.Start(t, options...)
+			h := suite.Start()
 			user := plugintest.User{ID: "example-user"}
 			admin := plugintest.User{ID: "admin-user"}
 			chat := plugintest.Private(user.ID)

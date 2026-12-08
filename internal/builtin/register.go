@@ -52,45 +52,41 @@ func Register(p *sdk.Plugin) {
 		})
 
 	// 3. 独立登记 Agent 工具，维持原有策略身份、权限与副作用。
-	p.Tool(tool.Descriptor{
-		Name:          storeSearchName,
-		Description:   "Search the component store by an optional case-insensitive keyword q and role (plugin, adapter, agent or webui). Matches repository, ID, name, description and tags. Returns repository and component metadata for installation.",
-		Access:        tool.AccessPublic,
-		DefaultPolicy: tool.DefaultAllow,
-		Effect:        tool.ReadOnly,
-	}).Handle(func(c *sdk.ToolContext, request tools.SearchRequest) (tools.SearchResponse, error) {
-		return tools.Search(c, c.Config().String("store_source"), request)
-	})
+	p.Tool(storeSearchName).
+		Description("Search the component store by an optional case-insensitive keyword q and role (plugin, adapter, agent or webui). Matches repository, ID, name, description and tags. Returns repository and component metadata for installation.").
+		Access(tool.AccessPublic).
+		DefaultPolicy(tool.DefaultAllow).
+		Effect(tool.ReadOnly).
+		Handle(func(c *sdk.ToolContext, request tools.SearchRequest) (tools.SearchResponse, error) {
+			return tools.Search(c, c.Config().String("store_source"), request)
+		})
 
-	p.Tool(tool.Descriptor{
-		Name:          packagesListName,
-		Description:   "List installed components with their IDs, names, versions, roles, sources and enabled status. Requires the current user to be a Core administrator.",
-		Access:        tool.AccessPublic,
-		DefaultPolicy: tool.DefaultAllow,
-		Effect:        tool.ReadOnly,
-		Permission:    permissionapi.Admin,
-	}).Handle(func(c *sdk.ToolContext, request tools.ListRequest) (tools.PackagesResponse, error) {
-		return tools.PackagesList(c, request)
-	})
+	p.Tool(packagesListName).
+		Description("List installed components with their IDs, names, versions, roles, sources and enabled status. Requires the current user to be a Core administrator.").
+		Access(tool.AccessPublic).
+		DefaultPolicy(tool.DefaultAllow).
+		Effect(tool.ReadOnly).
+		Permission(permissionapi.Admin).
+		Handle(func(c *sdk.ToolContext, request tools.ListRequest) (tools.PackagesResponse, error) {
+			return tools.PackagesList(c, request)
+		})
 
-	p.Tool(tool.Descriptor{
-		Name:          packagesInstallName,
-		Description:   "Install a component from a GitHub owner/repo source. Requires the current user to be a Core administrator and authorizes source trust and same-role replacement. Returns the installation result and affected components. An administrator may need to enable the component in WebUI after installation.",
-		Access:        tool.AccessPublic,
-		DefaultPolicy: tool.DefaultAllow,
-		Effect:        tool.Write,
-		Permission:    permissionapi.Admin,
-	}).Handle(func(c *sdk.ToolContext, request tools.InstallRequest) (tools.InstallResponse, error) {
-		return tools.PackagesInstall(c, request)
-	})
+	p.Tool(packagesInstallName).
+		Description("Install a component from a GitHub owner/repo source. Requires the current user to be a Core administrator and authorizes source trust and same-role replacement. Returns the installation result and affected components. An administrator may need to enable the component in WebUI after installation.").
+		Access(tool.AccessPublic).
+		DefaultPolicy(tool.DefaultAllow).
+		Effect(tool.Write).
+		Permission(permissionapi.Admin).
+		Handle(func(c *sdk.ToolContext, request tools.InstallRequest) (tools.InstallResponse, error) {
+			return tools.PackagesInstall(c, request)
+		})
 
-	p.Tool(tool.Descriptor{
-		Name:          commandsListName,
-		Description:   "List commands available to the current user in this conversation, including plugin identity and display name, command paths, required/optional/raw-tail parameters, aliases and localized descriptions.",
-		Access:        tool.AccessPublic,
-		DefaultPolicy: tool.DefaultAllow,
-		Effect:        tool.ReadOnly,
-	}).Handle(func(c *sdk.ToolContext, request tools.ListRequest) (tools.CommandsResponse, error) {
-		return tools.CommandsList(c, request)
-	})
+	p.Tool(commandsListName).
+		Description("List commands available to the current user in this conversation, including plugin identity and display name, command paths, required/optional/raw-tail parameters, aliases and localized descriptions.").
+		Access(tool.AccessPublic).
+		DefaultPolicy(tool.DefaultAllow).
+		Effect(tool.ReadOnly).
+		Handle(func(c *sdk.ToolContext, request tools.ListRequest) (tools.CommandsResponse, error) {
+			return tools.CommandsList(c, request)
+		})
 }

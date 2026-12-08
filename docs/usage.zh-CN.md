@@ -41,7 +41,13 @@
 
 回复和图片文字通过 `c.T`，按 Actor 语言、Core 默认语言、英文回退选择。英文词典只含 messages；中文词典同时翻译命令说明。字体位于 `assets/fonts/`，运行时加载，详细许可见 [OFL.txt](../assets/fonts/OFL.txt)。
 
-本地运行：
+直接运行（文本菜单）：
+
+```fish
+go run ./cmd/alonabot-plugin-builtin
+```
+
+本地运行图片菜单：
 
 ```fish
 alonabot run . --data-dir ./data
