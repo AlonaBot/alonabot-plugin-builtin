@@ -2,7 +2,7 @@
 id: alonabot-plugin-builtin-official
 name: Builtin
 description: Image help menu, built-in commands and Agent tools
-version: 0.1.2
+version: 0.2.0
 author: AlonaBot
 source: github.com/AlonaBot/alonabot-plugin-builtin
 role: plugin
