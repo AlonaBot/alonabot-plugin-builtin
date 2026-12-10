@@ -13,7 +13,7 @@
 | 入口 | 职责 |
 | --- | --- |
 | `plugin.go` | 绑定嵌入资源，依次登记聊天命令、JSON RPC 和 Agent 工具 |
-| `internal/handler/routes.go` | 按路由表的声明顺序集中登记菜单命令 |
+| `internal/handler/routes.go` | 直接登记 help、whoami 和 sid |
 | `internal/handler/help/`、`internal/handler/identity/` | 处理帮助菜单、用户身份和会话身份 |
 | `internal/rpc/rpc.go`、`internal/tool/tool.go` | 分别登记具名 RPC 和 Agent 工具，保留公开名称与权限 |
 | `internal/menu/` | 按插件分组、匹配、参数提示及字体懒加载缓存 |
