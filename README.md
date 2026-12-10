@@ -17,38 +17,6 @@
   <a href="go.mod"><img src="https://img.shields.io/github/go-mod/go-version/AlonaBot/alonabot-plugin-builtin" alt="Go version from go.mod"></a>
 </p>
 
-## Features
-
-- **Three-level image help**: send `/help` to browse plugins, their commands, and full usage. Select by number, name, alias, or partial match.
-- **Light and dark themes**: images are drawn in pure Go. The overview shows three plugin cards per row; command details include parameters, aliases, and descriptions.
-- **Commands for the current conversation**: use the command list Core has filtered by conversation admission, user permissions, and language.
-- **Text when images fail**: font loading, rendering, upload, or delivery failures produce a text menu for the selected level.
-- **User and session identities**: use `/whoami` and `/sid` to get IDs, the instance, and chat type for access-list configuration.
-- **Agent tools**: search the component store and list available commands. Core administrators can also list installed components and install components.
-
-### Chat commands
-
-| Command | Alias | Purpose |
-| --- | --- | --- |
-| `/help [plugin] [command]` | `/菜单` | Overview → plugin details → command details |
-| `/whoami` | — | Show copyable user UID, usage hint, and permission details |
-| `/sid` | — | Show copyable session SID, usage hint, and chat details |
-
-For example, send `/help Builtin` to list this plugin's commands, then `/help Builtin whoami` to see usage. The official Agent provides `/new` to start a new conversation. See the [usage guide](docs/usage.md) for more ways to select commands.
-
-### Agent tools
-
-Full tool names are `alonabot-plugin-builtin-official/<name>`. The default invocation policy is allow; administrators can adjust tool policies.
-
-| Name | Input | Purpose and permissions |
-| --- | --- | --- |
-| `store_search` | Optional `q`, `role` | Read-only store search; role can be `plugin`, `adapter`, `agent`, or `webui` |
-| `packages_list` | `{}` | Read-only query of installed component identities and enabled status; requires a Core administrator |
-| `packages_install` | `source: "owner/repo"` | Install a component and return the result and affected components; requires a Core administrator |
-| `commands_list` | `{}` | Read-only query of available commands, including plugin, path, parameters, aliases, and descriptions |
-
-An installation call authorizes source trust and same-role replacement. An administrator may need to enable the component in WebUI afterward. See the [usage guide](docs/usage.md#use-the-agent-tools) for input and output details.
-
 ## Installation
 
 **Preinstalled and enabled in the integrated distribution.** Start AlonaBot and send `/help` in a connected chat to open the menu.
@@ -61,7 +29,32 @@ alonabot install alonabot-plugin-builtin-official
 
 Installing by ID reads the matching platform package from `packages/` beside the AlonaBot executable. To install directly from GitHub Releases, use `alonabot install --source AlonaBot/alonabot-plugin-builtin --yes`.
 
-The component ID is declared in [plugin.yaml](plugin.yaml). After installation, confirm that the plugin is enabled in WebUI. When migrating from the old help plugin, disable it to avoid duplicate commands. See [go.mod](go.mod) for the SDK version used by the current source.
+The component ID is declared in [plugin.yaml](plugin.yaml). After installation, confirm that the plugin is enabled in WebUI. When migrating from the old help plugin, disable it to avoid duplicate commands. This source targets [AlonaBot SDK v0.6.0](go.mod).
+
+## Chat commands
+
+The menu lists only commands available to the current user in this conversation. Help is rendered in Go; if the fonts, image generation, upload, or delivery fail, Builtin sends the same menu as text.
+
+| Command | Alias | Purpose |
+| --- | --- | --- |
+| `/help [plugin] [command]` | `/菜单` | Overview → plugin details → command details |
+| `/whoami` | — | Show copyable user UID, usage hint, and permission details |
+| `/sid` | — | Show copyable session SID, usage hint, and chat details |
+
+For example, send `/help Builtin` to list this plugin's commands, then `/help Builtin whoami` to see usage. The official Agent provides `/new` to start a new conversation. See the [usage guide](docs/usage.md) for more ways to select commands.
+
+## Agent tools
+
+Full tool names are `alonabot-plugin-builtin-official/<name>`. The default invocation policy is allow; administrators can adjust tool policies.
+
+| Name | Input | Purpose and permissions |
+| --- | --- | --- |
+| `store_search` | Optional `q`, `role` | Read-only store search; role can be `plugin`, `adapter`, `agent`, or `webui` |
+| `packages_list` | `{}` | Read-only query of installed component identities and enabled status; requires a Core administrator |
+| `packages_install` | `source: "owner/repo"` | Install a component and return the result and affected components; requires a Core administrator |
+| `commands_list` | `{}` | Read-only query of available commands, including plugin, path, parameters, aliases, and descriptions |
+
+An installation call authorizes source trust and same-role replacement. An administrator may need to enable the component in WebUI afterward. See the [usage guide](docs/usage.md#use-the-agent-tools) for input and output details.
 
 ## Configuration
 
@@ -70,7 +63,7 @@ Edit these options in the plugin's WebUI settings:
 | Field | Description | Default |
 | --- | --- | --- |
 | `dark` | Boolean; set to `true` for dark help menus | `false` |
-| `store_source` | GitHub repository containing the store index, in `owner/repo` format | `AlonaBot/plugin-store` |
+| `store_source` | GitHub repository queried by `store_search`, in `owner/repo` format | `AlonaBot/plugin-store` |
 
 The configuration is defined in [plugin_config_schema.json](plugin_config_schema.json). For example, use dark menus with the default store:
 

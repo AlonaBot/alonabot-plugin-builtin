@@ -12,9 +12,10 @@
 
 | 入口 | 职责 |
 | --- | --- |
-| `plugin.go` | `New()` 创建根插件，通过 `component.FromFS` 绑定工程资源，再调用 `internal/builtin.Register(p)` 登记业务 |
-| `internal/builtin/register.go` | 集中登记三个命令、四个 JSON RPC 与四个 Agent 工具 |
-| `internal/builtin/handler/` | 每命令一文件，处理参数与 `c.T` 回复 |
+| `plugin.go` | 绑定嵌入资源，依次登记聊天命令、JSON RPC 和 Agent 工具 |
+| `internal/handler/routes.go` | 按路由表的声明顺序集中登记菜单命令 |
+| `internal/handler/help/`、`internal/handler/identity/` | 处理帮助菜单、用户身份和会话身份 |
+| `internal/tools/rpc.go`、`internal/tools/register.go` | 分别登记具名 RPC 和 Agent 工具，保留公开名称与权限 |
 | `internal/menu/` | 按插件分组、匹配、参数提示及字体懒加载缓存 |
 | `internal/render/` | 1080 px 宽度的 PNG，向量圆角卡片与 OpenType 文本排版 |
 | `internal/tools/` | 商店竞速、组件操作与当前会话命令查询 |

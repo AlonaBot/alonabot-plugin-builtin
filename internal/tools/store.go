@@ -1,6 +1,6 @@
 // Package tools 实现官方内置插件公开给 AI Agent 的商店、组件与命令查询服务。
 //
-// JSON 服务由 builtin.Register 集中登记，权限与父事件身份由 SDK 和 Core 执行。
+// [Register] 登记 Agent 工具，[RegisterRPC] 独立登记 JSON RPC；SDK 和 Core 校验调用权限。
 package tools
 
 import (
