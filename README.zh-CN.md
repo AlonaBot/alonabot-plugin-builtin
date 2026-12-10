@@ -11,10 +11,10 @@
 <p align="center">在聊天中浏览图片帮助菜单、查询身份，并让 AI Agent 搜索与管理组件。</p>
 
 <p align="center">
-  <a href="https://github.com/AlonaBot/alonabot-plugin-builtin/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/AlonaBot/alonabot-plugin-builtin/ci.yml?branch=main&amp;label=CI" alt="CI 状态"></a>
-  <a href="https://github.com/AlonaBot/alonabot-plugin-builtin/releases/latest"><img src="https://img.shields.io/github/v/release/AlonaBot/alonabot-plugin-builtin" alt="最新 Release"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/github/license/AlonaBot/alonabot-plugin-builtin" alt="MIT License"></a>
-  <a href="go.mod"><img src="https://img.shields.io/github/go-mod/go-version/AlonaBot/alonabot-plugin-builtin" alt="go.mod 中的 Go 版本"></a>
+  <a href="https://github.com/AlonaBot/alonabot-plugin-builtin/actions/workflows/ci.yml"><img src="https://github.com/AlonaBot/alonabot-plugin-builtin/actions/workflows/ci.yml/badge.svg?branch=main" alt="Quality gate"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-blue?style=flat-square" alt="MIT"></a>
+  <a href="go.mod"><img src="https://img.shields.io/badge/Go-1.27.3-00ADD8?style=flat-square&amp;logo=go&amp;logoColor=white" alt="Go 1.27.3"></a>
+  <a href="#安装"><img src="https://img.shields.io/badge/AlonaBot-v0.6.0-22B8CF?style=flat-square" alt="AlonaBot Core v0.6.0"></a>
   <a href="https://hits.sh/github.com/AlonaBot/alonabot-plugin-builtin/"><img src="https://hits.sh/github.com/AlonaBot/alonabot-plugin-builtin.svg?style=flat-square&amp;label=Views&amp;color=22B8CF" alt="Views"></a>
 </p>
 
@@ -38,4 +38,4 @@ alonabot install --source AlonaBot/alonabot-plugin-builtin --yes
 
 Agent 可以搜索组件商店、查询可用命令。查询已安装组件或安装新组件需要 Core 管理员权限。
 
-[使用与配置](docs/usage.zh-CN.md) · [开发](docs/development.zh-CN.md) · [发布](docs/releasing.zh-CN.md) · [MIT](LICENSE)
+[使用与配置](docs/agent/usage.md) · [开发](docs/agent/development.md) · [发布](docs/agent/releasing.md) · [MIT](LICENSE)

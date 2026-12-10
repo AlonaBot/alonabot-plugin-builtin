@@ -1,8 +1,6 @@
 # 开发官方 Builtin 插件
 
-[English](development.md)
-
-在仓库根目录运行 `go build ./...`，即可编译纯 Go 图片帮助、身份命令与 Agent 工具。Go 版本由 [go.mod](../go.mod) 指定，本机使用 asdf 管理。
+在仓库根目录运行 `go build ./...`，即可编译纯 Go 图片帮助、身份命令与 Agent 工具。Go 版本由 [go.mod](../../go.mod) 指定，本机使用 asdf 管理。
 
 ## SDK 版本
 
@@ -50,7 +48,7 @@ JSON 输入输出必须是包级具名非泛型类型。schema ID 来自完整�
 
 ## 验证改动
 
-仓库根的 [`.pre-commit-config.yaml`](../.pre-commit-config.yaml) 在提交时对暂存的 Go 文件运行 `gofmt -w` 与 Core 的[注释检查](https://github.com/AlonaBot/AlonaBot/blob/main/scripts/commentcheck/main.go)（`-fix` 自动补正 step 注释的空行，并报告编号与文档注释写法的问题），再运行 `golangci-lint run`。安装 [pre-commit](https://pre-commit.com/) 与 golangci-lint 后在仓库根执行一次 `pre-commit install`；钩子修改了文件时提交会中止，检查改动后重新暂存并提交。CI 运行同样的检查。
+仓库根的 [`.pre-commit-config.yaml`](../../.pre-commit-config.yaml) 在提交时对暂存的 Go 文件运行 `gofmt -w` 与 Core 的[注释检查](https://github.com/AlonaBot/AlonaBot/blob/main/scripts/commentcheck/main.go)（`-fix` 自动补正 step 注释的空行，并报告编号与文档注释写法的问题），再运行 `golangci-lint run`。安装 [pre-commit](https://pre-commit.com/) 与 golangci-lint 后在仓库根执行一次 `pre-commit install`；钩子修改了文件时提交会中止，检查改动后重新暂存并提交。CI 运行同样的检查。
 
 ```fish
 gofmt -w plugin.go plugin_test.go internal cmd
@@ -83,4 +81,4 @@ for target in linux/amd64 linux/arm64 windows/amd64 darwin/amd64 darwin/arm64
 end
 ```
 
-修改中英文文档与词典时保持同步。依赖与字体例外见[编码规范末尾](coding-standards.zh-CN.md#本仓差异)，贡献流程见[贡献指南](../CONTRIBUTING.zh-CN.md)。
+维护文档只保留中文；面向用户的双语 README 和词典随行为改动同步更新。依赖与字体例外见[编码规范末尾](coding-standards.md#本插件的约定)，贡献流程见[贡献指南](../../CONTRIBUTING.zh-CN.md)。

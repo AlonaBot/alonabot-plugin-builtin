@@ -1,7 +1,5 @@
 # 浏览帮助与查询会话
 
-[English](usage.md)
-
 发送 `/help` 或 `/菜单` 查看插件总览，再发送 `/help 1` 打开第一个插件，最后用 `/help 1 1` 查看它的第一个命令。一级菜单每行显示三张插件卡片；二级列出用法、别名与说明；三级展示命令的完整信息。
 
 ## 按名称选择
@@ -39,7 +37,7 @@
 
 ## 语言与资源
 
-回复和图片文字通过 `c.T`，按 Actor 语言、Core 默认语言、英文回退选择。英文词典只含 messages；中文词典同时翻译命令说明。字体位于 `assets/fonts/`，运行时加载，详细许可见 [OFL.txt](../assets/fonts/OFL.txt)。
+回复和图片文字通过 `c.T`，按 Actor 语言、Core 默认语言、英文回退选择。英文词典只含 messages；中文词典同时翻译命令说明。字体位于 `assets/fonts/`，运行时加载，详细许可见 [OFL.txt](../../assets/fonts/OFL.txt)。
 
 直接运行（文本菜单）：
 
@@ -53,4 +51,4 @@ go run ./cmd/alonabot-plugin-builtin
 alonabot run . --data-dir ./data
 ```
 
-安装命令见 [README](../README.zh-CN.md)，源码说明见[开发指南](development.zh-CN.md)。
+安装命令见 [README](../../README.zh-CN.md)，源码说明见[开发指南](development.md)。

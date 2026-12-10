@@ -5,7 +5,7 @@ description: 为插件的变更选择检查、决定哪些测试提交、复现�
 
 # 验证插件的变更
 
-本技能负责选择检查方式、决定测试是否提交，以及如何如实报告结果。提交规则以[编码规范「测试提交规则」](../../../docs/coding-standards.zh-CN.md#测试提交规则)及其[本仓差异](../../../docs/coding-standards.zh-CN.md#本仓差异)为准，命令见[开发指南](../../../docs/development.zh-CN.md#验证改动)。
+本技能负责选择检查方式、决定测试是否提交，以及如何如实报告结果。提交规则以[编码规范「CI 与验证」](../../../docs/agent/coding-standards.md#ci-与验证)及其[本插件的约定](../../../docs/agent/coding-standards.md#本插件的约定)为准，命令见[开发指南](../../../docs/agent/development.md#验证改动)。
 
 ## 从实际风险选择检查
 

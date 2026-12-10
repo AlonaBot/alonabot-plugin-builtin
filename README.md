@@ -11,10 +11,10 @@
 <p align="center">Browse image help menus, check identities, and let AI Agents find and manage components from chat.</p>
 
 <p align="center">
-  <a href="https://github.com/AlonaBot/alonabot-plugin-builtin/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/AlonaBot/alonabot-plugin-builtin/ci.yml?branch=main&amp;label=CI" alt="CI status"></a>
-  <a href="https://github.com/AlonaBot/alonabot-plugin-builtin/releases/latest"><img src="https://img.shields.io/github/v/release/AlonaBot/alonabot-plugin-builtin" alt="Latest release"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/github/license/AlonaBot/alonabot-plugin-builtin" alt="MIT License"></a>
-  <a href="go.mod"><img src="https://img.shields.io/github/go-mod/go-version/AlonaBot/alonabot-plugin-builtin" alt="Go version from go.mod"></a>
+  <a href="https://github.com/AlonaBot/alonabot-plugin-builtin/actions/workflows/ci.yml"><img src="https://github.com/AlonaBot/alonabot-plugin-builtin/actions/workflows/ci.yml/badge.svg?branch=main" alt="Quality gate"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-blue?style=flat-square" alt="MIT"></a>
+  <a href="go.mod"><img src="https://img.shields.io/badge/Go-1.27.3-00ADD8?style=flat-square&amp;logo=go&amp;logoColor=white" alt="Go 1.27.3"></a>
+  <a href="#install"><img src="https://img.shields.io/badge/AlonaBot-v0.6.0-22B8CF?style=flat-square" alt="AlonaBot Core v0.6.0"></a>
   <a href="https://hits.sh/github.com/AlonaBot/alonabot-plugin-builtin/"><img src="https://hits.sh/github.com/AlonaBot/alonabot-plugin-builtin.svg?style=flat-square&amp;label=Views&amp;color=22B8CF" alt="Views"></a>
 </p>
 
@@ -38,4 +38,4 @@ Disable the old help plugin if you're replacing it to avoid duplicate commands.
 
 The Agent can search the component store and list available commands. Listing installed components or installing one requires a Core administrator.
 
-[Usage and configuration](docs/usage.md) · [Development](docs/development.md) · [Releases](docs/releasing.md) · [MIT](LICENSE)
+[Usage and configuration (Chinese)](docs/agent/usage.md) · [Development (Chinese)](docs/agent/development.md) · [Releases (Chinese)](docs/agent/releasing.md) · [MIT](LICENSE)
