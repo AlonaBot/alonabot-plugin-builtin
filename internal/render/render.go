@@ -83,6 +83,7 @@ var (
 	Dark = Theme{Background: hex(0x111927), Card: hex(0x1c283b), Border: hex(0x34435b), Text: hex(0xeff4ff), Muted: hex(0xa6b7d0), Accent: hex(0x8cb4ff), Badge: hex(0x293f63)}
 )
 
+// hex 将 RGB 数值转换为不透明的 NRGBA 颜色。
 func hex(value uint32) color.NRGBA {
 	return color.NRGBA{R: uint8(value >> 16), G: uint8(value >> 8), B: uint8(value), A: 255}
 }
@@ -90,8 +91,8 @@ func hex(value uint32) color.NRGBA {
 // PluginCard 提供一级卡片的完整名称、说明和本地化命令数量。
 type PluginCard struct{ Name, Description, Count string }
 
-// IndexData 提供一级总览文案与已排序的插件。
-type IndexData struct {
+// IndexContent 提供一级总览文案与已排序的插件。
+type IndexContent struct {
 	Title, Subtitle string
 	Plugins         []PluginCard
 }
@@ -99,14 +100,14 @@ type IndexData struct {
 // CommandRow 提供二级命令的用法、别名与说明。
 type CommandRow struct{ Usage, Aliases, Description string }
 
-// DetailData 提供插件头部与其全部命令。
-type DetailData struct {
+// DetailContent 提供插件头部与其全部命令。
+type DetailContent struct {
 	Title, Description, Subtitle string
 	Commands                     []CommandRow
 }
 
-// CommandData 提供三级详情的字段标题与完整内容。
-type CommandData struct {
+// CommandContent 提供三级详情的字段标题与完整内容。
+type CommandContent struct {
 	Title, Usage, Aliases, Description, Plugin              string
 	UsageLabel, AliasesLabel, DescriptionLabel, PluginLabel string
 }
@@ -117,6 +118,7 @@ type canvas struct {
 	image             *image.RGBA
 }
 
+// newCanvas 创建本次绘图独占的字体实例；任一字体失败时释放已创建的实例。
 func newCanvas(f *Fonts, theme Theme) (*canvas, error) {
 	c := &canvas{theme: theme}
 	for _, face := range []struct {
@@ -136,6 +138,7 @@ func newCanvas(f *Fonts, theme Theme) (*canvas, error) {
 	return c, nil
 }
 
+// close 释放画布持有的字体实例，可清理尚未完成初始化的画布。
 func (c *canvas) close() {
 	for _, face := range []font.Face{c.body, c.bold, c.title} {
 		if face != nil {
@@ -145,11 +148,13 @@ func (c *canvas) close() {
 	}
 }
 
+// start 按指定高度重建画布，并填充当前主题背景。
 func (c *canvas) start(height int) {
 	c.image = image.NewRGBA(image.Rect(0, 0, imageWidth, height))
 	draw.Draw(c.image, c.image.Bounds(), image.NewUniform(c.theme.Background), image.Point{}, draw.Src)
 }
 
+// encode 将当前画布编码为 PNG，编码失败时保留原因。
 func (c *canvas) encode() ([]byte, error) {
 	var out bytes.Buffer
 	if err := png.Encode(&out, c.image); err != nil {
@@ -177,6 +182,7 @@ func wrap(face font.Face, text string, width int) []string {
 	return lines
 }
 
+// ellipsis 将行数截到 limit，在最后一行按可用宽度追加省略号。
 func ellipsis(face font.Face, lines []string, width, limit int) []string {
 	if len(lines) <= limit {
 		return lines
@@ -190,6 +196,7 @@ func ellipsis(face font.Face, lines []string, width, limit int) []string {
 	return lines
 }
 
+// text 从指定坐标绘制各行，返回下一行的纵坐标。
 func (c *canvas) text(face font.Face, lines []string, x, y, height int, ink color.NRGBA) int {
 	d := font.Drawer{Dst: c.image, Src: image.NewUniform(ink), Face: face}
 	for _, line := range lines {
@@ -200,6 +207,7 @@ func (c *canvas) text(face font.Face, lines []string, x, y, height int, ink colo
 	return y
 }
 
+// rounded 在当前画布绘制指定颜色与半径的抗锯齿圆角矩形。
 func (c *canvas) rounded(x, y, width, height, radius int, ink color.NRGBA) {
 	// 三次贝塞尔近似四分之一圆，vector 在卡片边缘执行抗锯齿。
 	const circleControl = 0.55228475
@@ -219,11 +227,13 @@ func (c *canvas) rounded(x, y, width, height, radius int, ink color.NRGBA) {
 	v.Draw(c.image, c.image.Bounds(), image.NewUniform(ink), image.Point{})
 }
 
+// card 使用当前主题绘制带边框的圆角卡片。
 func (c *canvas) card(x, y, width, height int) {
 	c.rounded(x, y, width, height, cardRadius, c.theme.Border)
 	c.rounded(x+1, y+1, width-2, height-2, cardRadius-1, c.theme.Card)
 }
 
+// header 测量标题和副标题并返回内容起点；paint 为 true 时同时绘制。
 func (c *canvas) header(title, subtitle string, paint bool) int {
 	titles := wrap(c.title, title, imageWidth-2*margin-gap)
 	subtitles := wrap(c.body, subtitle, imageWidth-2*margin)
@@ -243,7 +253,7 @@ func (c *canvas) header(title, subtitle string, paint bool) int {
 }
 
 // Index 绘制每行三张卡片的总览，说明最多显示两行。
-func Index(f *Fonts, theme Theme, data IndexData) ([]byte, error) {
+func Index(f *Fonts, theme Theme, data IndexContent) ([]byte, error) {
 	c, err := newCanvas(f, theme)
 	if err != nil {
 		return nil, err
@@ -293,7 +303,7 @@ func Index(f *Fonts, theme Theme, data IndexData) ([]byte, error) {
 }
 
 // Detail 绘制插件说明和完整命令列表，所有行随内容增高。
-func Detail(f *Fonts, theme Theme, data DetailData) ([]byte, error) {
+func Detail(f *Fonts, theme Theme, data DetailContent) ([]byte, error) {
 	c, err := newCanvas(f, theme)
 	if err != nil {
 		return nil, err
@@ -345,7 +355,7 @@ func Detail(f *Fonts, theme Theme, data DetailData) ([]byte, error) {
 }
 
 // Command 绘制单个命令的完整用法、别名、说明和所属插件。
-func Command(f *Fonts, theme Theme, data CommandData) ([]byte, error) {
+func Command(f *Fonts, theme Theme, data CommandContent) ([]byte, error) {
 	c, err := newCanvas(f, theme)
 	if err != nil {
 		return nil, err

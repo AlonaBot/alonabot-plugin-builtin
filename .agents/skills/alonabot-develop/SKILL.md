@@ -5,17 +5,19 @@ description: 实现、诊断、重构或设计插件的代码时使用；先确�
 
 # 开发插件
 
-本技能把需求落实到本仓的实现。规则以本仓文档为准：[AGENTS.md](../../../AGENTS.md)、[编码规范](../../../docs/agent/coding-standards.md)、[开发指南](../../../docs/agent/development.md)与[贡献指南](../../../CONTRIBUTING.zh-CN.md)。SDK 用法见 [组件开发文档](https://alonabot.github.io/)，协议字段见 Core [Protobuf 定义](https://github.com/AlonaBot/AlonaBot/blob/main/contracts/proto/alonabot/v1)。
+在当前插件的工作区根目录定位资料，不按 `SKILL.md` 的位置推算。先读该仓的 `AGENTS.md`，再从 `docs/agent/index.md` 找对应说明；旧仓没有该索引时，仅按 `AGENTS.md` 中存在的路径读取。
+
+按当前插件的编码规范、开发指南和贡献流程落实变更。SDK 用法见[组件开发文档](https://alonabot.github.io/)。
 
 ## 确定责任和完成条件
 
-读取需求、受影响实现、调用者、已有测试与当前 diff，确认分支和基线；Git 写操作使用独立 worktree。公开入口是 `plugin.go`，命令由 `internal/handler/root.go` 集中登记，处理函数位于 `internal/handler/`，RPC 在 `internal/rpc/`，Agent 工具登记及共用载荷在 `internal/tool/`，组件商店索引查询在 `internal/store/`，进程入口为 `cmd/alonabot-plugin-builtin/main.go`。
+读取需求、受影响实现、调用者、已有测试与当前 diff，确认分支和基线；Git 写操作使用独立 worktree。从 `plugin.go` 和 `cmd/` 核对公开入口，沿实际注册代码找到处理器，不假定每个插件都有命令或同一套目录。
 
 对 Bug 先追踪输入、责任层和可复现失败；对新行为明确使用者、可观察结果和兼容性影响。需要 Core 或 SDK 配合的改动先在 Core 仓库确认方向，不在本仓绕过 SDK 或复制 Core 的逻辑。
 
 ## 在一个所有者内完成修改
 
-代码风格遵循 Google Go Style Guide（可用时加载 `go-google-style-guide`、`go-google-style-decisions`、`go-google-best-practices`），命名使用[编码规范](../../../docs/agent/coding-standards.md#命名注释与行为)中的术语；只在信任边界做校验，不写防御性的重复检查。优先 SDK 已有能力、具体类型和标准库，类型、方法与常量按职责就近放置。本仓当前没有 `go:generate` 入口，直接维护对应资源。修改内部签名或语义时同步改全部调用方；已发布接口与数据格式按[编码规范](../../../docs/agent/coding-standards.md#命名注释与行为)维护兼容性。
+遵循 Google Go Style Guide 与当前插件的编码规范。只在信任边界校验，优先 SDK 已有能力、具体类型与标准库，声明就近放在所属包。若有生成资产或 `go:generate` 指令，按本仓流程同步；修改内部契约时核对所有调用方和已发布格式。
 
 本次触及的包文档、类型字段和函数阶段按[注释技能](../alonabot-code-commenting/SKILL.md)补齐。新依赖须先说明必要性与替代方案并取得维护者批准；新增限额、重试或降级须有现行行为或可复现故障依据。
 

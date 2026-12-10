@@ -95,6 +95,7 @@ func Search(ctx context.Context, source string, query, role string) ([]StoreEntr
 	return nil, errors.Join(failures...)
 }
 
+// fetchStore 读取一个镜像的完整索引，返回条目并保留请求、响应与解码错误。
 func fetchStore(ctx context.Context, client *http.Client, address string) (items []StoreEntry, err error) {
 	request, err := http.NewRequestWithContext(ctx, http.MethodGet, address, nil)
 	if err != nil {
