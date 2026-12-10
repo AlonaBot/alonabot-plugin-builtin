@@ -13,7 +13,7 @@ Run `go build ./...` from the repository root to compile the pure Go image menu,
 | Entry | Responsibility |
 | --- | --- |
 | `plugin.go` | Bind embedded resources and register commands, JSON RPCs, then Agent tools |
-| `internal/handler/routes.go` | Register help, whoami and sid directly |
+| `internal/handler/root.go` | Register help, whoami and sid directly |
 | `internal/handler/help/`, `internal/handler/identity/` | Handle the help menu, user identity and session identity |
 | `internal/rpc/rpc.go`, `internal/tool/tool.go` | Register typed RPCs and Agent tools separately; preserve their public names and permissions |
 | `internal/menu/` | Grouping, matching, parameter hints and lazy font caching |
