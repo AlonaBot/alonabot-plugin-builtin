@@ -86,3 +86,5 @@ end
 ## SDK 与质量门禁
 
 CI 与发布先执行 `go get github.com/AlonaBot/AlonaBot@latest`，后续使用同一 SDK 和对应 CLI。代码检查包括格式、注释检查、vet、lint、竞态测试、五平台构建及组件声明与离线加载。既有 Dependabot 继续维护依赖更新。
+
+本仓 PR 元数据和标签工作流沿用仓库允许的 `pull_request_target` 事件；校验器从受信 base 读取，PR 内容只作为数据，工作流保持与贡献代码隔离。
