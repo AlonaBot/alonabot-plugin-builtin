@@ -1,4 +1,5 @@
-package handler
+// Package identity 从命令上下文生成可复制的用户与会话标识，并处理富文本降级。
+package identity
 
 import (
 	"strings"

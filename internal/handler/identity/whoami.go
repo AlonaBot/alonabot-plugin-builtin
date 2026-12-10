@@ -1,5 +1,4 @@
-// Package handler 处理内置命令的输入与本地化回复，每个命令单独登记处理函数。
-package handler
+package identity
 
 import (
 	"slices"
@@ -11,6 +10,11 @@ import (
 )
 
 // Whoami 回复触发者可复制的完整 UID 与用途说明，再列出适配器、实例、外部用户 ID 和权限；没有触发者时只回复提示。
+//
+// 参数：
+//   - c：提供当前触发者、适配器及权限的命令上下文。
+//
+// 返回值：回复成功时返回 nil，否则返回发送错误。
 func Whoami(c *sdk.CommandContext) error {
 	user := c.User()
 	if user == "" {

@@ -13,7 +13,7 @@ import (
 	"github.com/AlonaBot/AlonaBot/sdk/errcode"
 	"github.com/AlonaBot/AlonaBot/sdk/message"
 	"github.com/AlonaBot/AlonaBot/sdk/tool"
-	"github.com/AlonaBot/alonabot-plugin-builtin/internal/tools"
+	builtintool "github.com/AlonaBot/alonabot-plugin-builtin/internal/tool"
 )
 
 // TestCommands 经公开 New、真实 Core 与测试 Adapter 验证身份、菜单和工具调用链。
@@ -142,7 +142,7 @@ func TestCommands(t *testing.T) {
 			if len(result.Sends) != 1 {
 				t.Fatalf("tool sends = %+v, want one", result.Sends)
 			}
-			var response tools.CommandsResponse
+			var response builtintool.CommandsResponse
 			if err := json.Unmarshal([]byte(result.Sends[0].Text()), &response); err != nil {
 				t.Fatal(err)
 			}

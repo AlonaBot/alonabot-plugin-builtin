@@ -1,7 +1,5 @@
-// Package tools 实现官方内置插件公开给 AI Agent 的商店、组件与命令查询服务。
-//
-// JSON 服务由 builtin.Register 集中登记，权限与父事件身份由 SDK 和 Core 执行。
-package tools
+// Package store 查询远程组件商店的索引，不持久化数据。
+package store
 
 import (
 	"context"
@@ -16,13 +14,7 @@ import (
 	"github.com/AlonaBot/AlonaBot/sdk/errcode"
 )
 
-// SearchRequest 指定可选的大小写无关关键词与组件角色。
-type SearchRequest struct {
-	Q    string `json:"q,omitempty"`
-	Role string `json:"role,omitempty"` // plugin、adapter、agent 或 webui；空串包含全部角色。
-}
-
-// StoreEntry 保留商店索引向工具公开的字段。
+// StoreEntry 组件商店索引中的一条组件记录。
 type StoreEntry struct {
 	Repo        string   `json:"repo"`
 	Role        string   `json:"role"`
@@ -35,24 +27,27 @@ type StoreEntry struct {
 	Tags        []string `json:"tags"`
 }
 
-// SearchResponse 返回按原索引顺序筛选的组件。
-type SearchResponse struct {
-	Items []StoreEntry `json:"items"`
-}
-
 var repositoryPattern = regexp.MustCompile(`^[A-Za-z0-9][A-Za-z0-9-]*/[A-Za-z0-9_.-]+$`)
 
-// Search 并发读取两个商店镜像，首个成功响应取消另一请求，再筛选完整索引。
-func Search(ctx context.Context, source string, request SearchRequest) (SearchResponse, error) {
+// Search 并发读取两个组件商店镜像，首个成功响应取消另一请求，再筛选完整索引。
+//
+// 参数：
+//   - ctx：控制镜像请求的生命周期。
+//   - source：索引所在的 GitHub owner/repo。
+//   - query：不区分大小写的关键词；空串匹配所有组件。
+//   - role：按组件角色筛选；空串表示不限。
+//
+// 返回匹配的索引条目；失败时返回错误。
+func Search(ctx context.Context, source string, query, role string) ([]StoreEntry, error) {
 	// 1. 校验配置和模型输入，仓库字段只允许 GitHub owner/repo。
 	_, repository, _ := strings.Cut(source, "/")
 	if !repositoryPattern.MatchString(source) || repository == "." || repository == ".." {
-		return SearchResponse{}, errcode.InvalidArgument.New("store_source must be a GitHub owner/repo")
+		return nil, errcode.InvalidArgument.New("store_source must be a GitHub owner/repo")
 	}
-	switch request.Role {
+	switch role {
 	case "", "plugin", "adapter", "agent", "webui":
 	default:
-		return SearchResponse{}, errcode.InvalidArgument.New("role must be plugin, adapter, agent or webui")
+		return nil, errcode.InvalidArgument.New("role must be plugin, adapter, agent or webui")
 	}
 
 	// 2. 每个请求向缓冲 channel 交付一次结果，取消后交付也不会留下阻塞的 goroutine。
@@ -72,7 +67,7 @@ func Search(ctx context.Context, source string, request SearchRequest) (SearchRe
 	for range urls {
 		select { // 父调用取消时立即返回；只有成功解码的索引才赢得镜像竞速。
 		case <-ctx.Done():
-			return SearchResponse{}, errors.Join(append(failures, ctx.Err())...)
+			return nil, errors.Join(append(failures, ctx.Err())...)
 		case result := <-responses:
 			if result.err != nil {
 				failures = append(failures, result.err)
@@ -80,24 +75,24 @@ func Search(ctx context.Context, source string, request SearchRequest) (SearchRe
 			}
 			cancel()
 			items := make([]StoreEntry, 0)
-			query := strings.ToLower(request.Q)
+			needle := strings.ToLower(query)
 			for _, item := range result.items {
-				if request.Role != "" && item.Role != request.Role {
+				if role != "" && item.Role != role {
 					continue
 				}
 				fields := []string{item.Repo, item.ID, item.Name, item.Description}
 				fields = append(fields, item.Tags...)
 				for _, field := range fields {
-					if strings.Contains(strings.ToLower(field), query) {
+					if strings.Contains(strings.ToLower(field), needle) {
 						items = append(items, item)
 						break
 					}
 				}
 			}
-			return SearchResponse{Items: items}, nil
+			return items, nil
 		}
 	}
-	return SearchResponse{}, errors.Join(failures...)
+	return nil, errors.Join(failures...)
 }
 
 func fetchStore(ctx context.Context, client *http.Client, address string) (items []StoreEntry, err error) {

@@ -1,6 +1,6 @@
 # 插件开发约定
 
-本仓是 AlonaBot Go 插件模板；派生仓库维护自己的插件，公开入口是 `plugin.go`，命令集中登记在 `internal/builtin/register.go`，处理函数位于 `internal/builtin/handler/`，业务逻辑归 `internal/builtin/`；进程入口为 `cmd/alonabot-plugin-builtin/main.go`。SDK、协议与 Core 在 [Core 仓库](https://github.com/AlonaBot/AlonaBot)维护，安装与通用使用文档在[文档站](https://alonabot.github.io/)。
+本仓是 AlonaBot Go 插件模板；派生仓库维护自己的插件，公开入口是 `plugin.go`，命令集中登记在 `internal/handler/root.go`，处理函数位于 `internal/handler/`，RPC 在 `internal/rpc/`，Agent 工具登记及共用载荷在 `internal/tool/`，组件商店索引查询在 `internal/store/`；进程入口为 `cmd/alonabot-plugin-builtin/main.go`。SDK、协议与 Core 在 [Core 仓库](https://github.com/AlonaBot/AlonaBot)维护，安装与通用使用文档在[文档站](https://alonabot.github.io/)。
 
 ## 项目背景
 

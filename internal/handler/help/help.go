@@ -1,4 +1,5 @@
-package handler
+// Package help 按当前会话的可用命令绘制帮助菜单，图片无法交付时回复同级文本。
+package help
 
 import (
 	"bytes"
@@ -15,15 +16,32 @@ import (
 	"github.com/AlonaBot/alonabot-plugin-builtin/internal/render"
 )
 
-// HelpArguments 保留两级可选选择器，Core 负责命令参数解析。
-type HelpArguments struct {
+// Handler 为一个插件实例处理 /help；字体的首次加载结果不会跨实例共享。
+type Handler struct {
+	fonts menu.FontCache
+}
+
+// New 创建帮助菜单处理器，不预加载字体。
+//
+// 返回值：在首次收到帮助命令时加载字体的处理器。
+func New() *Handler { return &Handler{} }
+
+// Arguments 保留两级可选选择器，Core 负责命令参数解析。
+type Arguments struct {
 	Plugin  *string `arg:"plugin"`
 	Command *string `arg:"command"`
 }
 
-// Help 查询当前会话可用命令，选择菜单层级并在图片链路失败时回复同层文本。
-func Help(c *sdk.CommandContext, arguments HelpArguments, cache *menu.FontCache, dark bool) error {
+// Show 查询当前会话可用命令，选择菜单层级并在图片链路失败时回复同层文本。
+//
+// 参数：
+//   - c：提供当前会话的配置、命令目录、翻译和回复通道。
+//   - arguments：依次选择插件与命令；省略时显示上一级菜单。
+//
+// 返回值：成功回复时返回 nil，否则返回目录查询或最终发送错误。
+func (h *Handler) Show(c *sdk.CommandContext, arguments Arguments) error {
 	// 1. 只使用 Core 已完成会话准入、权限筛选和本地化的命令。
+	dark := c.Config().Bool("dark")
 	entries, err := command.List(c)
 	if err != nil {
 		return err
@@ -105,7 +123,7 @@ func Help(c *sdk.CommandContext, arguments HelpArguments, cache *menu.FontCache,
 	}
 
 	// 2. 字体首次失败由缓存记录警告；绘制、上传与发图失败保留对应原因并回复文本。
-	fonts, err := cache.Load(c)
+	fonts, err := h.fonts.Load(c)
 	if err != nil {
 		return c.Reply(text)
 	}
@@ -128,6 +146,7 @@ func Help(c *sdk.CommandContext, arguments HelpArguments, cache *menu.FontCache,
 	return c.Reply(text)
 }
 
+// helpLine 将名字与可选说明拼成当前语言的一行菜单文本。
 func helpLine(c *sdk.CommandContext, name, description string) string {
 	if description == "" {
 		return c.T("help.line", "names", name)
@@ -135,6 +154,7 @@ func helpLine(c *sdk.CommandContext, name, description string) string {
 	return c.T("help.line.description", "names", name, "description", description)
 }
 
+// helpMatches 为无匹配或多匹配的查询回复提示，返回发送错误。
 func helpMatches(c *sdk.CommandContext, query string, matches []int, labels []string) error {
 	if len(matches) == 0 {
 		return c.Reply(c.T("help.not_found", "query", query))

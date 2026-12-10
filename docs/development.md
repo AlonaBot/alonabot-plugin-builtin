@@ -12,12 +12,14 @@ Run `go build ./...` from the repository root to compile the pure Go image menu,
 
 | Entry | Responsibility |
 | --- | --- |
-| `plugin.go` | `New()` creates the root plugin with resources from `component.FromFS` and delegates business registration to `internal/builtin.Register(p)` |
-| `internal/builtin/register.go` | Register three commands, four JSON RPCs and four Agent tools |
-| `internal/builtin/handler/` | One file per command; arguments and `c.T` replies |
+| `plugin.go` | Bind embedded resources and register commands, JSON RPCs, then Agent tools |
+| `internal/handler/root.go` | Register help, whoami and sid directly |
+| `internal/handler/help/`, `internal/handler/identity/` | Handle the help menu, user identity and session identity |
+| `internal/rpc/rpc.go`, `internal/tool/tool.go` | Register typed RPCs and Agent tools separately; preserve their public names and permissions |
 | `internal/menu/` | Grouping, matching, parameter hints and lazy font caching |
 | `internal/render/` | 1080 px PNGs, vector rounded cards and OpenType text layout |
-| `internal/tools/` | Store mirror race, package operations and available-command queries |
+| `internal/tool/` | Tool bindings, shared payloads and SDK calls |
+| `internal/store/` | Read and filter the remote component store index |
 | `assets/fonts/` | OFL fonts and license, copied into the installation package |
 | `cmd/alonabot-plugin-builtin/main.go` | `embedded.New().Plugin(builtin.New()).Console().Run()` console entry |
 | `plugin_test.go` | Real Core and test Adapter through public `New()` and plugintest |
@@ -70,7 +72,7 @@ The ignored `internal/render/render_local_test.go` loads real fonts and generate
 go test ./internal/render -run TestRenderMenusLocal -v
 ```
 
-Inspect `tmp/render/{light,dark}-{index,detail,command}.png` for text, borders and layout. Local store tests use an in-memory HTTP Transport to verify mirror cancellation, filtering, invalid input and dual failures; run `go test ./internal/tools`. Local tests use `*_local_test.go`; only integration tests through real entry points are intended for submission.
+Inspect `tmp/render/{light,dark}-{index,detail,command}.png` for text, borders and layout. Local store tests use an in-memory HTTP Transport to verify mirror cancellation, filtering, invalid input and dual failures; run `go test ./internal/store`. Local tests use `*_local_test.go`; only integration tests through real entry points are intended for submission.
 
 CI builds pure Go for five platforms. To run these builds manually:
 

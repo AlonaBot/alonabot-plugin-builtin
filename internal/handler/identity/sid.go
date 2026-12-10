@@ -1,4 +1,4 @@
-package handler
+package identity
 
 import (
 	"github.com/AlonaBot/AlonaBot/sdk"
@@ -6,6 +6,11 @@ import (
 )
 
 // SID 回复可直接复制的会话标识、用途说明与拆解明细。
+//
+// 参数：
+//   - c：提供当前会话及事件来源的命令上下文。
+//
+// 返回值：成功时返回 nil，否则返回 SID 解析或发送错误。
 func SID(c *sdk.CommandContext) error {
 	// 1. 从可信会话解析目标并选取本地化的类型标签。
 	session := c.Session()
