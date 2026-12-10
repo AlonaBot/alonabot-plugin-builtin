@@ -3,8 +3,11 @@ package tool
 
 import (
 	"github.com/AlonaBot/AlonaBot/sdk"
+	"github.com/AlonaBot/AlonaBot/sdk/command"
+	"github.com/AlonaBot/AlonaBot/sdk/packages"
 	permissionapi "github.com/AlonaBot/AlonaBot/sdk/permission"
 	sdktool "github.com/AlonaBot/AlonaBot/sdk/tool"
+	"github.com/AlonaBot/alonabot-plugin-builtin/internal/store"
 )
 
 // RPC 路径与 Agent 工具共用以下名称；变更会影响外部调用方及已有权限策略。
@@ -30,7 +33,8 @@ func Register(p *sdk.Plugin) {
 		DefaultPolicy(sdktool.DefaultAllow).
 		Effect(sdktool.ReadOnly).
 		Handle(func(c *sdk.ToolContext, request SearchRequest) (SearchResponse, error) {
-			return Search(c, c.Config().String("store_source"), request)
+			items, err := store.Search(c, c.Config().String("store_source"), request.Q, request.Role)
+			return SearchResponse{Items: items}, err
 		})
 
 	p.Tool(PackagesListName).
@@ -39,8 +43,9 @@ func Register(p *sdk.Plugin) {
 		DefaultPolicy(sdktool.DefaultAllow).
 		Effect(sdktool.ReadOnly).
 		Permission(permissionapi.Admin).
-		Handle(func(c *sdk.ToolContext, request ListRequest) (PackagesResponse, error) {
-			return PackagesList(c, request)
+		Handle(func(c *sdk.ToolContext, _ ListRequest) (PackagesResponse, error) {
+			items, err := packages.List(c)
+			return PackagesResponse{Items: items}, err
 		})
 
 	p.Tool(PackagesInstallName).
@@ -50,7 +55,8 @@ func Register(p *sdk.Plugin) {
 		Effect(sdktool.Write).
 		Permission(permissionapi.Admin).
 		Handle(func(c *sdk.ToolContext, request InstallRequest) (InstallResponse, error) {
-			return PackagesInstall(c, request)
+			installed, affected, err := packages.Install(c, request.Source)
+			return InstallResponse{Package: installed, Affected: affected}, err
 		})
 
 	p.Tool(CommandsListName).
@@ -58,7 +64,8 @@ func Register(p *sdk.Plugin) {
 		Access(sdktool.AccessPublic).
 		DefaultPolicy(sdktool.DefaultAllow).
 		Effect(sdktool.ReadOnly).
-		Handle(func(c *sdk.ToolContext, request ListRequest) (CommandsResponse, error) {
-			return CommandsList(c, request)
+		Handle(func(c *sdk.ToolContext, _ ListRequest) (CommandsResponse, error) {
+			commands, err := command.List(c)
+			return CommandsResponse{Commands: commands}, err
 		})
 }

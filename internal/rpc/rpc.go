@@ -3,8 +3,11 @@ package rpc
 
 import (
 	"github.com/AlonaBot/AlonaBot/sdk"
+	"github.com/AlonaBot/AlonaBot/sdk/command"
+	"github.com/AlonaBot/AlonaBot/sdk/packages"
 	permissionapi "github.com/AlonaBot/AlonaBot/sdk/permission"
 	sdkrpc "github.com/AlonaBot/AlonaBot/sdk/rpc"
+	"github.com/AlonaBot/alonabot-plugin-builtin/internal/store"
 	"github.com/AlonaBot/alonabot-plugin-builtin/internal/tool"
 )
 
@@ -15,21 +18,25 @@ import (
 func Register(p *sdk.Plugin) {
 	p.RPC(sdkrpc.JSON[tool.SearchRequest, tool.SearchResponse]("/" + tool.StoreSearchName)).Access(sdkrpc.AccessPublic).
 		Handle(func(c *sdk.RPCContext, request tool.SearchRequest) (tool.SearchResponse, error) {
-			return tool.Search(c, c.Config().String("store_source"), request)
+			items, err := store.Search(c, c.Config().String("store_source"), request.Q, request.Role)
+			return tool.SearchResponse{Items: items}, err
 		})
 
 	p.RPC(sdkrpc.JSON[tool.ListRequest, tool.PackagesResponse]("/" + tool.PackagesListName)).Access(sdkrpc.AccessPublic).Permission(permissionapi.Admin).
-		Handle(func(c *sdk.RPCContext, request tool.ListRequest) (tool.PackagesResponse, error) {
-			return tool.PackagesList(c, request)
+		Handle(func(c *sdk.RPCContext, _ tool.ListRequest) (tool.PackagesResponse, error) {
+			items, err := packages.List(c)
+			return tool.PackagesResponse{Items: items}, err
 		})
 
 	p.RPC(sdkrpc.JSON[tool.InstallRequest, tool.InstallResponse]("/" + tool.PackagesInstallName)).Access(sdkrpc.AccessPublic).Permission(permissionapi.Admin).
 		Handle(func(c *sdk.RPCContext, request tool.InstallRequest) (tool.InstallResponse, error) {
-			return tool.PackagesInstall(c, request)
+			installed, affected, err := packages.Install(c, request.Source)
+			return tool.InstallResponse{Package: installed, Affected: affected}, err
 		})
 
 	p.RPC(sdkrpc.JSON[tool.ListRequest, tool.CommandsResponse]("/" + tool.CommandsListName)).Access(sdkrpc.AccessPublic).
-		Handle(func(c *sdk.RPCContext, request tool.ListRequest) (tool.CommandsResponse, error) {
-			return tool.CommandsList(c, request)
+		Handle(func(c *sdk.RPCContext, _ tool.ListRequest) (tool.CommandsResponse, error) {
+			commands, err := command.List(c)
+			return tool.CommandsResponse{Commands: commands}, err
 		})
 }
