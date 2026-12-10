@@ -18,7 +18,7 @@ Run `go build ./...` from the repository root to compile the pure Go image menu,
 | `internal/rpc/register.go`, `internal/tool/register.go` | Register typed RPCs and Agent tools separately; preserve their public names and permissions |
 | `internal/menu/` | Grouping, matching, parameter hints and lazy font caching |
 | `internal/render/` | 1080 px PNGs, vector rounded cards and OpenType text layout |
-| `internal/tools/` | Store mirror race, package operations and available-command queries |
+| `internal/tool/` | Store mirror race, package operations and available-command queries |
 | `assets/fonts/` | OFL fonts and license, copied into the installation package |
 | `cmd/alonabot-plugin-builtin/main.go` | `embedded.New().Plugin(builtin.New()).Console().Run()` console entry |
 | `plugin_test.go` | Real Core and test Adapter through public `New()` and plugintest |
@@ -71,7 +71,7 @@ The ignored `internal/render/render_local_test.go` loads real fonts and generate
 go test ./internal/render -run TestRenderMenusLocal -v
 ```
 
-Inspect `tmp/render/{light,dark}-{index,detail,command}.png` for text, borders and layout. Local store tests use an in-memory HTTP Transport to verify mirror cancellation, filtering, invalid input and dual failures; run `go test ./internal/tools`. Local tests use `*_local_test.go`; only integration tests through real entry points are intended for submission.
+Inspect `tmp/render/{light,dark}-{index,detail,command}.png` for text, borders and layout. Local store tests use an in-memory HTTP Transport to verify mirror cancellation, filtering, invalid input and dual failures; run `go test ./internal/tool`. Local tests use `*_local_test.go`; only integration tests through real entry points are intended for submission.
 
 CI builds pure Go for five platforms. To run these builds manually:
 

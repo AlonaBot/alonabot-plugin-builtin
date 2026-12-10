@@ -1,11 +1,10 @@
-// Package tool 登记 Agent 可发现的 Builtin 工具。
+// Package tool 登记 Agent 可发现的 Builtin 工具，并实现 RPC 共用的商店、组件与命令查询。
 package tool
 
 import (
 	"github.com/AlonaBot/AlonaBot/sdk"
 	permissionapi "github.com/AlonaBot/AlonaBot/sdk/permission"
 	sdktool "github.com/AlonaBot/AlonaBot/sdk/tool"
-	"github.com/AlonaBot/alonabot-plugin-builtin/internal/tools"
 )
 
 // RPC 路径与 Agent 工具共用以下名称；变更会影响外部调用方及已有权限策略。
@@ -30,8 +29,8 @@ func Register(p *sdk.Plugin) {
 		Access(sdktool.AccessPublic).
 		DefaultPolicy(sdktool.DefaultAllow).
 		Effect(sdktool.ReadOnly).
-		Handle(func(c *sdk.ToolContext, request tools.SearchRequest) (tools.SearchResponse, error) {
-			return tools.Search(c, c.Config().String("store_source"), request)
+		Handle(func(c *sdk.ToolContext, request SearchRequest) (SearchResponse, error) {
+			return Search(c, c.Config().String("store_source"), request)
 		})
 
 	p.Tool(PackagesListName).
@@ -40,8 +39,8 @@ func Register(p *sdk.Plugin) {
 		DefaultPolicy(sdktool.DefaultAllow).
 		Effect(sdktool.ReadOnly).
 		Permission(permissionapi.Admin).
-		Handle(func(c *sdk.ToolContext, request tools.ListRequest) (tools.PackagesResponse, error) {
-			return tools.PackagesList(c, request)
+		Handle(func(c *sdk.ToolContext, request ListRequest) (PackagesResponse, error) {
+			return PackagesList(c, request)
 		})
 
 	p.Tool(PackagesInstallName).
@@ -50,8 +49,8 @@ func Register(p *sdk.Plugin) {
 		DefaultPolicy(sdktool.DefaultAllow).
 		Effect(sdktool.Write).
 		Permission(permissionapi.Admin).
-		Handle(func(c *sdk.ToolContext, request tools.InstallRequest) (tools.InstallResponse, error) {
-			return tools.PackagesInstall(c, request)
+		Handle(func(c *sdk.ToolContext, request InstallRequest) (InstallResponse, error) {
+			return PackagesInstall(c, request)
 		})
 
 	p.Tool(CommandsListName).
@@ -59,7 +58,7 @@ func Register(p *sdk.Plugin) {
 		Access(sdktool.AccessPublic).
 		DefaultPolicy(sdktool.DefaultAllow).
 		Effect(sdktool.ReadOnly).
-		Handle(func(c *sdk.ToolContext, request tools.ListRequest) (tools.CommandsResponse, error) {
-			return tools.CommandsList(c, request)
+		Handle(func(c *sdk.ToolContext, request ListRequest) (CommandsResponse, error) {
+			return CommandsList(c, request)
 		})
 }
