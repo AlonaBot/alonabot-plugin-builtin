@@ -15,10 +15,11 @@
 | `plugin.go` | 绑定嵌入资源，依次登记聊天命令、JSON RPC 和 Agent 工具 |
 | `internal/handler/routes.go` | 按路由表的声明顺序集中登记菜单命令 |
 | `internal/handler/help/`、`internal/handler/identity/` | 处理帮助菜单、用户身份和会话身份 |
-| `internal/rpc/register.go`、`internal/tool/register.go` | 分别登记具名 RPC 和 Agent 工具，保留公开名称与权限 |
+| `internal/rpc/rpc.go`、`internal/tool/tool.go` | 分别登记具名 RPC 和 Agent 工具，保留公开名称与权限 |
 | `internal/menu/` | 按插件分组、匹配、参数提示及字体懒加载缓存 |
 | `internal/render/` | 1080 px 宽度的 PNG，向量圆角卡片与 OpenType 文本排版 |
-| `internal/tool/` | 商店竞速、组件操作与当前会话命令查询 |
+| `internal/tool/` | 工具绑定、共用载荷及 SDK 调用 |
+| `internal/store/` | 读取并筛选远程组件商店索引 |
 | `assets/fonts/` | OFL 字体文件及许可，随安装包原样分发 |
 | `cmd/alonabot-plugin-builtin/main.go` | `embedded.New().Plugin(builtin.New()).Console().Run()` 终端运行入口 |
 | `plugin_test.go` | 通过公开 `New()` 与 plugintest 驱动真实 Core 和测试 Adapter |
@@ -71,7 +72,7 @@ alonabot test .
 go test ./internal/render -run TestRenderMenusLocal -v
 ```
 
-图片位于 `tmp/render/{light,dark}-{index,detail,command}.png`，人工检查文字、边框和卡片布局。本地商店测试使用内存 HTTP Transport 验证双源竞速取消、过滤、无效输入和双源失败，运行 `go test ./internal/tool`。本地测试使用 `*_local_test.go`，只保留真实入口集成测试作为提交内容。
+图片位于 `tmp/render/{light,dark}-{index,detail,command}.png`，人工检查文字、边框和卡片布局。本地商店测试使用内存 HTTP Transport 验证双源竞速取消、过滤、无效输入和双源失败，运行 `go test ./internal/store`。本地测试使用 `*_local_test.go`，只保留真实入口集成测试作为提交内容。
 
 CI 使用五平台 pure-Go 构建。手动执行：
 

@@ -1,4 +1,4 @@
-// Package tool 登记 Agent 可发现的 Builtin 工具，并实现 RPC 共用的商店、组件与命令查询。
+// Package tool 登记 Agent 可发现的 Builtin 工具，并提供 RPC 共用的调用载荷。
 package tool
 
 import (
