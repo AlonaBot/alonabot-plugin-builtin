@@ -35,7 +35,7 @@ type InstallRequest struct {
 	Source string `json:"source"`
 }
 
-// InstallResponse 保留安装结果、受影响对象以及可能同时返回的业务错误。
+// InstallResponse 返回安装结果与受影响的组件 ID，供调用方连同业务错误一起交付。
 type InstallResponse struct {
 	Package  packages.Info `json:"package"`
 	Affected []string      `json:"affected"`
