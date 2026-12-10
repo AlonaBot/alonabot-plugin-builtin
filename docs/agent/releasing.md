@@ -27,7 +27,7 @@ git push origin v0.1.0
 
 ## 自动发布
 
-推送 `v*` 标签触发 [.github/workflows/release.yml](../../.github/workflows/release.yml)。工作流使用 `go.mod` 固定的 SDK 版本（由 Dependabot 升级），构建对应 CLI，运行测试、vet 与 `alonabot check .`，再调用 [scripts/release.sh](../../scripts/release.sh)：
+推送 `v*` 标签触发 [.github/workflows/release.yml](../../.github/workflows/release.yml)。工作流先解析一次 SDK `@latest`，构建对应 CLI，运行测试、vet 与 `alonabot check .`，再调用 [scripts/release.sh](../../scripts/release.sh)：
 
 ```fish
 bash scripts/release.sh v0.1.0 AlonaBot/alonabot-plugin-builtin
@@ -35,6 +35,6 @@ bash scripts/release.sh v0.1.0 AlonaBot/alonabot-plugin-builtin
 
 脚本校验标签/版本、source/仓库及两份 changelog，重建 `dist/`，打包五个目标并检查每个归档内的 `LICENSE`。`dist/notes.md` 分为 `## English` 与 `## 简体中文`，跳过首个版本标题，将分类统一为 `###` 并保留 fenced code。工作流将归档和说明发布为 GitHub Release。源码下载由 GitHub 提供。
 
-重试失败发行前，先读取首个错误并解决原因。发行使用 `go.mod` 固定的 SDK 版本，与 CI 测试的版本一致。
+重试失败发行前，先读取首个错误并解决原因。排查发行行为时，从发行工作流日志核对实际解析的 SDK 版本。
 
 通用安装与组件开发见[文档站](https://alonabot.github.io/)。跨组件改动与 Core 维护者协调，并纳入对应整合验证。
