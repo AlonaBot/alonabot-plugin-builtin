@@ -167,6 +167,7 @@ func TestCommands(t *testing.T) {
 	}
 }
 
+// verifyIdentitySend 核对身份回复的正文、富文本标记和显式降级结果。
 func verifyIdentitySend(t *testing.T, result plugintest.Result, wantText string, textFallback bool, wantCodes []string) {
 	t.Helper()
 	for _, outcome := range result.Outcomes {

@@ -53,7 +53,7 @@ func (h *Handler) Show(c *sdk.CommandContext, arguments Arguments) error {
 	var text string
 	var draw func(*render.Fonts, render.Theme) ([]byte, error)
 	if arguments.Plugin == nil {
-		data := render.IndexData{Title: c.T("help.title"), Subtitle: c.T("help.index_hint")}
+		data := render.IndexContent{Title: c.T("help.title"), Subtitle: c.T("help.index_hint")}
 		lines := []string{data.Title, data.Subtitle}
 		for i, p := range plugins {
 			data.Plugins = append(data.Plugins, render.PluginCard{Name: p.Name, Description: p.Description, Count: c.T("help.count", "count", strconv.Itoa(len(p.Commands)))})
@@ -74,7 +74,7 @@ func (h *Handler) Show(c *sdk.CommandContext, arguments Arguments) error {
 		}
 		plugin := plugins[matches[0]]
 		if arguments.Command == nil {
-			data := render.DetailData{Title: plugin.Name, Description: plugin.Description, Subtitle: c.T("help.detail_hint", "plugin", strconv.Itoa(matches[0]+1))}
+			data := render.DetailContent{Title: plugin.Name, Description: plugin.Description, Subtitle: c.T("help.detail_hint", "plugin", strconv.Itoa(matches[0]+1))}
 			lines := []string{helpLine(c, plugin.Name, plugin.Description), data.Subtitle}
 			for i, entry := range plugin.Commands {
 				aliases := menu.Aliases(entry)
@@ -113,7 +113,7 @@ func (h *Handler) Show(c *sdk.CommandContext, arguments Arguments) error {
 			if description == "" {
 				description = c.T("help.no_description")
 			}
-			data := render.CommandData{
+			data := render.CommandContent{
 				Title: menu.Path(entry.Path), Usage: menu.Usage(entry), Aliases: aliases, Description: description, Plugin: plugin.Name + " (" + plugin.ID + ")",
 				UsageLabel: c.T("help.usage_label"), AliasesLabel: c.T("help.aliases_label"), DescriptionLabel: c.T("help.description_label"), PluginLabel: c.T("help.plugin_label"),
 			}

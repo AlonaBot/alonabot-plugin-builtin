@@ -2,7 +2,7 @@
 
 ## Added
 
-- The plugin can run without Core: after `go run ./cmd/alonabot-plugin-builtin`, type commands such as `/whoami` and `/help` in the terminal. Go programs can also embed it with `embedded.New().Plugin(builtin.New())`. Plain builds and embedded hosts show a text `/help` menu, while installed packages still show the image menu. See [Run directly and embed in a host](../../docs/development.md#run-directly-and-embed-in-a-host) ([#13](https://github.com/AlonaBot/alonabot-plugin-builtin/pull/13)).
+- The plugin can run without Core: after `go run ./cmd/alonabot-plugin-builtin`, type commands such as `/whoami` and `/help` in the terminal. Go programs can also embed it with `embedded.New().Plugin(builtin.New())`. Plain builds and embedded hosts show a text `/help` menu, while installed packages still show the image menu. See [Run directly and embed in a host](../../docs/agent/development.md#run-directly-and-embed-in-a-host) ([#13](https://github.com/AlonaBot/alonabot-plugin-builtin/pull/13)).
 - When built with Core 0.6.0, plugin logs are attributed to the matching call and can be viewed per call in management clients ([#14](https://github.com/AlonaBot/alonabot-plugin-builtin/pull/14), [Core #431](https://github.com/AlonaBot/AlonaBot/pull/431)).
 
 ## Changed

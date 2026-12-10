@@ -2,7 +2,7 @@
 
 ## 新增
 
-- 可以脱离 Core 直接运行：`go run ./cmd/alonabot-plugin-builtin` 后在终端输入 `/whoami`、`/help` 等命令；Go 程序也可以用 `embedded.New().Plugin(builtin.New())` 嵌入本插件。普通构建和嵌入时 `/help` 显示文字菜单，安装包仍显示图片菜单。见[直接运行与嵌入](../../docs/development.zh-CN.md#直接运行与嵌入) ([#13](https://github.com/AlonaBot/alonabot-plugin-builtin/pull/13))。
+- 可以脱离 Core 直接运行：`go run ./cmd/alonabot-plugin-builtin` 后在终端输入 `/whoami`、`/help` 等命令；Go 程序也可以用 `embedded.New().Plugin(builtin.New())` 嵌入本插件。普通构建和嵌入时 `/help` 显示文字菜单，安装包仍显示图片菜单。见[直接运行与嵌入](../../docs/agent/development.md#直接运行与嵌入) ([#13](https://github.com/AlonaBot/alonabot-plugin-builtin/pull/13))。
 - 用 Core 0.6.0 构建后，插件的日志自动归到对应的调用，可在管理端按调用查看 ([#14](https://github.com/AlonaBot/alonabot-plugin-builtin/pull/14), [Core #431](https://github.com/AlonaBot/AlonaBot/pull/431))。
 
 ## 变更
