@@ -15,7 +15,7 @@ Run `go build ./...` from the repository root to compile the pure Go image menu,
 | `plugin.go` | Bind embedded resources and register commands, JSON RPCs, then Agent tools |
 | `internal/handler/routes.go` | Register the menu command table in declaration order |
 | `internal/handler/help/`, `internal/handler/identity/` | Handle the help menu, user identity and session identity |
-| `internal/tools/rpc.go`, `internal/tools/register.go` | Register typed RPCs and Agent tools separately; preserve their public names and permissions |
+| `internal/rpc/register.go`, `internal/tool/register.go` | Register typed RPCs and Agent tools separately; preserve their public names and permissions |
 | `internal/menu/` | Grouping, matching, parameter hints and lazy font caching |
 | `internal/render/` | 1080 px PNGs, vector rounded cards and OpenType text layout |
 | `internal/tools/` | Store mirror race, package operations and available-command queries |

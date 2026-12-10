@@ -7,7 +7,8 @@ import (
 	"github.com/AlonaBot/AlonaBot/sdk"
 	"github.com/AlonaBot/AlonaBot/sdk/component"
 	"github.com/AlonaBot/alonabot-plugin-builtin/internal/handler"
-	"github.com/AlonaBot/alonabot-plugin-builtin/internal/tools"
+	"github.com/AlonaBot/alonabot-plugin-builtin/internal/rpc"
+	"github.com/AlonaBot/alonabot-plugin-builtin/internal/tool"
 )
 
 //go:embed plugin.yaml plugin_config_schema.json i18n assets/icons
@@ -19,7 +20,7 @@ var projectFiles embed.FS
 func New() *sdk.Plugin {
 	p := sdk.NewPlugin(component.FromFS(projectFiles))
 	handler.Register(p)
-	tools.RegisterRPC(p)
-	tools.Register(p)
+	rpc.Register(p)
+	tool.Register(p)
 	return p
 }
