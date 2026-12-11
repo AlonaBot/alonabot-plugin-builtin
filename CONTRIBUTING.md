@@ -1,4 +1,4 @@
-# Contribute to GitHub Cards
+# Contribute to the Builtin plugin
 
 English · [简体中文](CONTRIBUTING.zh-CN.md)
 
@@ -8,16 +8,17 @@ Start from the latest `main` in a separate worktree. For larger behavior or data
 
 See [Development](docs/agent/development.md) for tools and verification, and [Coding standards](docs/agent/coding-standards.md) for code and test conventions. Maintainer docs use Simplified Chinese. Preserve other contributors' work.
 
-## Send it for review
+## Submit a PR
 
-Commit messages, PR titles, and squash merge messages follow Conventional Commits.
+Commit messages, PR titles, and final squash messages follow the [Core contribution rules](https://github.com/AlonaBot/AlonaBot/blob/main/CONTRIBUTING.md).
 
-- **Titles:** Use `type(scope): 中文摘要`, such as `fix(config): 修复配置读取`. Use `feat`, `fix`, `docs`, `refactor`, `test`, `ci`, `build`, `chore`, `perf`, `revert`, or `style`. The scope names the affected module and uses lowercase English letters or digits, optionally joined by hyphens. Describe the technical change in Simplified Chinese. Explain the reason in the body when needed, and omit task numbers, model names, and tool attribution.
-- **Breaking changes:** Use `type(scope)!: 中文摘要` and add a separate `BREAKING CHANGE: 具体影响及迁移方式` line to the body explaining the impact and migration. In a PR, put that line under Compatibility and risks.
-- **Open a PR:** Keep each PR focused and target `main`. Use the [PR template](.github/PULL_REQUEST_TEMPLATE.md) to explain why, record the checks you ran and any compatibility impact, and complete the checklist. Use `Closes #number` to link an issue. When behavior changes, update the relevant instructions in both READMEs, the translations, and `changelog/<version>/{en-US,zh-CN}.md`.
-- **Merge:** [PR metadata](.github/workflows/pr-metadata.yml) checks open, non-draft PR titles and bodies and each commit added relative to the base. After checks on the current head and maintainer review pass, validate the final squash message with `go run github.com/AlonaBot/AlonaBot/scripts/commitcheck <message-file>`, then squash-merge and verify the resulting commit on `main`. Commits, pushes, merges, and [releases](docs/agent/releasing.md) follow the maintainer's explicit authorization.
+1. Use `type(scope): 中文摘要`, for example `fix(config): 修复配置读取`. Use a Conventional Commits type supported by Core. Name the actual module with lowercase English letters or digits, optionally joined by hyphens. Describe the technical change in Simplified Chinese and omit task numbers, model names, and tool attribution.
+2. For breaking changes, use `type(scope)!: 中文摘要` and a separate, non-empty `BREAKING CHANGE: impact and migration` line in the commit body, the PR compatibility section, and the final squash body.
+3. Target `main` and complete the [PR template](.github/PULL_REQUEST_TEMPLATE.md) with reasons, actual verification, compatibility, risks, and confirmations. State added committed test lines and local uncommitted test results. Link issues with `Closes #number`.
+4. [PR metadata](.github/workflows/pr-metadata.yml) validates the title, body, and every commit added relative to the base. It reads the trusted base and treats PR content and head Git objects only as data. Maintainers verify that confirmations match the changes.
+5. Validate the final squash message with `go run github.com/AlonaBot/AlonaBot/scripts/commitcheck <message-file>`. Merging to `main` requires current-head checks, an up-to-date branch, and resolved discussions. Squash is the only merge method, and protection also applies to administrators.
 
-To enable local commit message validation, run `git config --local core.hooksPath scripts/hooks` from the repository root. This setting applies to this repository and its linked worktrees and overrides the global `hooksPath`.
+Run `git config --local core.hooksPath scripts/hooks` at the repository root to enable commit message validation for this repository and its linked worktrees. Dependabot continues daily SDK updates; its commits and PRs follow the same rules.
 
 ## Report an issue
 

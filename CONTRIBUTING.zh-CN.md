@@ -8,16 +8,17 @@
 
 工具链与验证命令见[源码开发](docs/agent/development.md)，写法和测试范围见[编码规范](docs/agent/coding-standards.md)。保留其他贡献者的工作。
 
-## 提交审查
+## 提交 PR
 
-提交消息、PR 标题和 squash 合并消息统一采用 Conventional Commits。
+提交消息、PR 标题与最终 squash 消息统一遵循 [Core 贡献规范](https://github.com/AlonaBot/AlonaBot/blob/main/CONTRIBUTING.zh-CN.md)。
 
-- **标题**：`type(scope): 中文摘要`，例如 `fix(config): 修复配置读取`。`type` 使用 `feat`、`fix`、`docs`、`refactor`、`test`、`ci`、`build`、`chore`、`perf`、`revert` 或 `style`。`scope` 为实际模块名，使用小写英文字母或数字，可用连字符连接。摘要用简体中文说明技术变化，必要时在正文解释原因，省略任务编号、模型和工具署名。
-- **破坏性变更**：标题使用 `type(scope)!: 中文摘要`，正文独立写一行 `BREAKING CHANGE: 具体影响及迁移方式`。PR 的说明放在「兼容性与风险」。
-- **提交 PR**：一个 PR 解决一个问题，目标分支为 `main`。按 [PR 模板](.github/PULL_REQUEST_TEMPLATE.md)填写变更原因、实际验证和兼容影响，完成检查清单；关联 Issue 用 `Closes #编号`。行为有变化时，同步两份 README 中受影响的操作说明、翻译和 `changelog/<版本>/{en-US,zh-CN}.md`。
-- **合并**：[PR metadata](.github/workflows/pr-metadata.yml) 校验非草稿 PR 的标题、正文和相对 base 的新增提交。校验只读受信 base 与 Git 对象；路径标签通过本仓允许的受信 `pull_request_target` 事件同步，工作流只读取 PR 文件列表。当前 head 检查和维护者审阅通过后，用 `go run github.com/AlonaBot/AlonaBot/scripts/commitcheck <消息文件>` 校验最终 squash 消息，合并后核对 `main`。提交、推送、合并及[发行](docs/agent/releasing.md)按维护者的明确授权执行。
+1. 使用 `type(scope): 中文摘要`，例如 `fix(config): 修复配置读取`。类型采用 Core 支持的 Conventional Commits 类型；scope 为实际修改的模块名，使用小写英文字母或数字，可用连字符连接。摘要说明技术变化，省略任务编号、模型与执行工具署名。
+2. 破坏性变更使用 `type(scope)!: 中文摘要`，并在提交正文、PR 的兼容性段落及最终 squash 正文中独立写一行 `BREAKING CHANGE: 具体影响及迁移方式`。
+3. PR 指向 `main`，按 [PR 模板](.github/PULL_REQUEST_TEMPLATE.md)填写变更原因、实际验证、兼容性与风险，并完成清单。写明提交的测试新增行数与本地未提交测试结果，关联 Issue 使用 `Closes #编号`。
+4. [PR metadata](.github/workflows/pr-metadata.yml) 校验标题、正文及相对 base 的全部新增提交；工作流读取受信 base，PR 内容与 head Git 对象仅作为数据校验。维护者核对确认项与实际改动。
+5. 合并前用 `go run github.com/AlonaBot/AlonaBot/scripts/commitcheck <消息文件>` 校验最终 squash 消息。`main` 要求当前 head 的必需检查通过、同步主分支并解决讨论；仅开放 squash merge，规则同样约束管理员。
 
-在仓库根目录执行 `git config --local core.hooksPath scripts/hooks` 可启用本地提交消息校验。该设置对本仓库及其关联 worktree 生效，覆盖全局 `hooksPath`。
+在仓库根执行 `git config --local core.hooksPath scripts/hooks` 启用提交消息校验；该设置对本仓库及关联 worktree 生效。Dependabot 保持每日 SDK 升级，生成的提交与 PR 同样遵循上述规范。
 
 ## 报告问题
 

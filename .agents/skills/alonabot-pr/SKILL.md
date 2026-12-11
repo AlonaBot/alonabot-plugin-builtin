@@ -31,3 +31,5 @@ gh run view RUN_ID --log-failed
 先读 workflow 和它执行的命令，定位首个因果错误及 run、attempt 和 SHA。区分代码失败、环境缺失和基础设施故障；只有改动或明确的基础设施问题才值得重跑。不为了通过 CI 放宽依赖或信任边界。
 
 交付 PR URL、当前检查结果和仍影响合并的事项。
+
+合并前使用正式 SDK 的 `go run github.com/AlonaBot/AlonaBot/scripts/commitcheck <消息文件>` 校验最终 squash 消息；PR metadata 从受信 base 校验相对 base 的全部新增提交，当前 head 的必需检查通过后再合并。
