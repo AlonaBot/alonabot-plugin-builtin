@@ -35,6 +35,7 @@ Disable the old help plugin if you're replacing it to avoid duplicate commands.
 | `/help [plugin] [command]` or `/菜单` | Show available commands as an image, with a text fallback. |
 | `/whoami` | Show your user UID and permissions. |
 | `/sid` | Show the session SID and chat details. |
+| `/clear` | Core admins only. Immediately deletes this session's archived messages without confirmation. |
 
 The Agent can search the component store and list available commands. Listing installed components or installing one requires a Core administrator.
 

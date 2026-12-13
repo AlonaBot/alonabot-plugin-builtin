@@ -35,6 +35,7 @@ alonabot install --source AlonaBot/alonabot-plugin-builtin --yes
 | `/help [plugin] [command]` 或 `/菜单` | 查看当前可用命令；图片发送失败时回退到文本。 |
 | `/whoami` | 查看自己的 UID 和权限。 |
 | `/sid` | 查看会话 SID 和聊天详情。 |
+| `/clear` | 仅限 Core 管理员。立即清除当前会话的长期消息归档，无需二次确认。 |
 
 Agent 可以搜索组件商店、查询可用命令。查询已安装组件或安装新组件需要 Core 管理员权限。
 

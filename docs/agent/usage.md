@@ -14,6 +14,10 @@
 
 发送 `/whoami` 获取 `平台:用户ID` 格式的 `UID`，下方列出 Adapter、实例、`User ID` 与当前权限角色。在支持行内代码的平台（如 Telegram），可单击复制原值。平台拒绝富文本时，插件自动回复纯文本。开始新对话请使用官方 Agent 的 `/new`。
 
+## 清除长期消息归档
+
+仅 Core 管理员可执行 `/clear`。请先用 `/sid` 核对当前会话，发送 `/clear` 后即刻删除该会话的长期消息归档，无需二次确认。
+
 ## 配置主题与商店
 
 在 WebUI 编辑插件配置；开发模式可编辑 `data/plugins/alonabot-plugin-builtin-official/config.json`：

@@ -1,5 +1,7 @@
 {
   "messages": {
+    "clear.success": "Cleared this session's archived messages.",
+    "clear.failed": "Could not clear archived messages: {error}",
     "help.title": "Help Menu",
     "help.empty": "No commands are available.",
     "help.index_hint": "Send /help <number or name> to view a plugin.",
