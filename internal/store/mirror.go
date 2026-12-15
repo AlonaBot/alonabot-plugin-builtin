@@ -22,6 +22,7 @@ func firstIndex(ctx context.Context, client *http.Client, urls []string) ([]Stor
 	for _, address := range urls {
 		go func() { items, err := fetchStore(ctx, client, address); responses <- response{items, err} }()
 	}
+
 	// 2. 只接受完整索引，失败时继续等待其他镜像。
 	var failures []error
 	for range urls {
