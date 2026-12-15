@@ -4,6 +4,7 @@ import (
 	"context"
 	"encoding/json"
 	"fmt"
+	"reflect"
 	"strings"
 	"testing"
 	"unicode/utf16"
@@ -12,6 +13,7 @@ import (
 	"github.com/AlonaBot/AlonaBot/sdk"
 	"github.com/AlonaBot/AlonaBot/sdk/errcode"
 	"github.com/AlonaBot/AlonaBot/sdk/message"
+	"github.com/AlonaBot/AlonaBot/sdk/rpc"
 	"github.com/AlonaBot/AlonaBot/sdk/tool"
 	builtintool "github.com/AlonaBot/alonabot-plugin-builtin/internal/tool"
 )
@@ -34,6 +36,18 @@ func TestCommands(t *testing.T) {
 				result, err := tool.Invoke(c, "alonabot-plugin-builtin-official/commands_list", json.RawMessage(`{}`))
 				if err != nil {
 					return err
+				}
+				method := rpc.JSON[builtintool.ListRequest, builtintool.CommandsResponse]("alonabot-plugin-builtin-official/commands_list")
+				response, err := method.Call(c, builtintool.ListRequest{})
+				if err != nil {
+					return err
+				}
+				var invoked builtintool.CommandsResponse
+				if err := json.Unmarshal(result, &invoked); err != nil {
+					return err
+				}
+				if !reflect.DeepEqual(invoked, response) {
+					return fmt.Errorf("commands_list RPC and Tool returned different responses: tool %+v; rpc %+v", invoked, response)
 				}
 				return c.Reply(string(result))
 			})

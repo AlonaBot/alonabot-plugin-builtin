@@ -3,11 +3,8 @@ package tool
 
 import (
 	"github.com/AlonaBot/AlonaBot/sdk"
-	"github.com/AlonaBot/AlonaBot/sdk/command"
-	"github.com/AlonaBot/AlonaBot/sdk/packages"
 	permissionapi "github.com/AlonaBot/AlonaBot/sdk/permission"
 	sdktool "github.com/AlonaBot/AlonaBot/sdk/tool"
-	"github.com/AlonaBot/alonabot-plugin-builtin/internal/store"
 )
 
 // RPC 路径与 Agent 工具共用以下名称；变更会影响外部调用方及已有权限策略。
@@ -37,8 +34,7 @@ Returns matching repositories and component metadata, including IDs, names, vers
 		DefaultPolicy(sdktool.DefaultAllow).
 		Effect(sdktool.ReadOnly).
 		Handle(func(c *sdk.ToolContext, request SearchRequest) (SearchResponse, error) {
-			items, err := store.Search(c, c.Config().String("store_source"), request.Q, request.Role)
-			return SearchResponse{Items: items}, err
+			return Search(c, c.Config().String(StoreSourceKey), request)
 		})
 
 	// 2. 登记仅限 Core 管理员的已安装组件查询入口。
@@ -51,8 +47,7 @@ Takes no parameters. Only Core administrators can use this tool.`).
 		Effect(sdktool.ReadOnly).
 		Permission(permissionapi.Admin).
 		Handle(func(c *sdk.ToolContext, _ ListRequest) (PackagesResponse, error) {
-			items, err := packages.List(c)
-			return PackagesResponse{Items: items}, err
+			return ListPackages(c)
 		})
 
 	// 3. 登记仅限 Core 管理员的安装入口，声明写入副作用。
@@ -66,8 +61,7 @@ Returns the installation result and affected component IDs. An administrator may
 		Effect(sdktool.Write).
 		Permission(permissionapi.Admin).
 		Handle(func(c *sdk.ToolContext, request InstallRequest) (InstallResponse, error) {
-			installed, affected, err := packages.Install(c, request.Source)
-			return InstallResponse{Package: installed, Affected: affected}, err
+			return InstallPackage(c, request)
 		})
 
 	// 4. 登记按当前会话和用户权限筛选的命令查询入口。
@@ -79,7 +73,6 @@ Takes no parameters. Returns plugin IDs and display names, command paths, aliase
 		DefaultPolicy(sdktool.DefaultAllow).
 		Effect(sdktool.ReadOnly).
 		Handle(func(c *sdk.ToolContext, _ ListRequest) (CommandsResponse, error) {
-			commands, err := command.List(c)
-			return CommandsResponse{Commands: commands}, err
+			return ListCommands(c)
 		})
 }

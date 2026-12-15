@@ -41,4 +41,4 @@ alonabot install --source AlonaBot/alonabot-plugin-builtin --yes
 
 Agent 可以搜索组件商店、查询可用命令。查询已安装组件或安装新组件需要 Core 管理员权限。
 
-[使用与配置](docs/agent/usage.md) · [开发](docs/agent/development.md) · [发布](docs/agent/releasing.md) · [MIT](LICENSE)
+[使用与配置](docs/guide/zh-CN/usage.md) · [开发](docs/agent/zh-CN/development.md) · [发布](docs/agent/zh-CN/releasing.md) · [MIT](LICENSE)

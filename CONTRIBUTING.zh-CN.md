@@ -6,7 +6,7 @@
 
 从最新 `main` 创建独立 worktree。较大的行为或数据改动先在 Issue 说明使用场景和预期结果。新增依赖前，说明必要性与替代方案并取得维护者批准。
 
-工具链与验证命令见[源码开发](docs/agent/development.md)，写法和测试范围见[编码规范](docs/agent/coding-standards.md)。保留其他贡献者的工作。
+工具链与验证命令见[源码开发](docs/agent/zh-CN/development.md)，写法和测试范围见[编码规范](docs/agent/zh-CN/standards.md)。保留其他贡献者的工作。
 
 ## 提交 PR
 
@@ -24,4 +24,4 @@
 
 附上插件版本、Core 版本、系统和复现步骤，日志及配置先脱敏。AlonaBot 的安全问题请通过[私密安全报告](https://github.com/AlonaBot/AlonaBot/security/advisories/new)提交。
 
-目录、命名与测试以插件编码规范为准，仓库专用约定写在规范文末。维护者流程见[发布指南](docs/agent/releasing.md)。贡献采用 [MIT License](LICENSE)，按要求保留第三方版权声明。
+目录、命名与测试以插件编码规范为准，仓库专用约定写在规范文末。维护者流程见[发布指南](docs/agent/zh-CN/releasing.md)。贡献采用 [MIT License](LICENSE)，按要求保留第三方版权声明。

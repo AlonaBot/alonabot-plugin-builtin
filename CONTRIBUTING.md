@@ -6,7 +6,7 @@ English · [简体中文](CONTRIBUTING.zh-CN.md)
 
 Start from the latest `main` in a separate worktree. For larger behavior or data changes, open an issue with the use case and expected result. Explain the need and alternatives before asking the maintainer to approve a new dependency.
 
-See [Development](docs/agent/development.md) for tools and verification, and [Coding standards](docs/agent/coding-standards.md) for code and test conventions. Maintainer docs use Simplified Chinese. Preserve other contributors' work.
+See [Development](docs/agent/en/development.md) for tools and verification, and [Coding standards](docs/agent/en/standards.md) for code and test conventions. Preserve other contributors' work.
 
 ## Submit a PR
 
@@ -24,4 +24,4 @@ Run `git config --local core.hooksPath scripts/hooks` at the repository root to 
 
 Include the plugin version, Core version, OS, and steps to reproduce. Redact logs and configuration. Use [private reporting](https://github.com/AlonaBot/AlonaBot/security/advisories/new) for AlonaBot security issues.
 
-Use the plugin standards for directory, naming and testing conventions; keep repository-specific decisions in that document. See [releasing (Chinese)](docs/agent/releasing.md) for maintainer steps. Contributions are provided under the [MIT License](LICENSE); retain third-party notices where required.
+Use the plugin standards for directory, naming and testing conventions; keep repository-specific decisions in that document. See [releasing](docs/agent/en/releasing.md) for maintainer steps. Contributions are provided under the [MIT License](LICENSE); retain third-party notices where required.

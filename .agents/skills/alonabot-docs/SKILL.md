@@ -20,7 +20,7 @@ description: 修改插件的文档、changelog、AGENTS/CLAUDE 或仓库技能�
 
 ## 保持说明可用
 
-维护文档默认放在 `docs/agent/` 并只写中文；插件已有的双语 README 与 changelog 按仓库约定维护。标识符、命令和报错保留原文。技能的 `name` 与目录一致，`description` 写明触发条件。
+按主题维护 `docs/guide/`、`docs/reference/` 与 `docs/agent/`，正文按 `en/` 和 `zh-CN/` 分组；插件已有的双语 README 与 changelog 按仓库约定维护。标识符、命令和报错保留原文。技能的 `name` 与目录一致，`description` 写明触发条件。
 
 状态来自当前分支与实际证据：不把未合并的实现写成已有，不把模拟端结果写成真实平台验证。
 
