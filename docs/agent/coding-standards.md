@@ -72,4 +72,4 @@
 
 ## 本插件的约定
 
-`internal/handler/root.go` 直接登记三条命令；RPC、Agent 工具、组件商店查询分别在 `internal/rpc`、`internal/tool`、`internal/store`。图片菜单字体按实例懒加载。
+`internal/handler/root.go` 集中登记聊天命令；RPC、Agent 工具、组件商店查询分别在 `internal/rpc`、`internal/tool`、`internal/store`。图片菜单字体按实例懒加载。
