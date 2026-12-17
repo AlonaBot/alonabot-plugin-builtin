@@ -41,4 +41,4 @@ Disable the old help plugin if you're replacing it to avoid duplicate commands.
 
 The Agent can search the component store and list available commands. Listing installed components or installing one requires a Core administrator.
 
-[Usage and configuration (Chinese)](docs/agent/usage.md) · [Development (Chinese)](docs/agent/development.md) · [Releases (Chinese)](docs/agent/releasing.md) · [MIT](LICENSE)
+[Usage and configuration](docs/guide/en/usage.md) · [Development](docs/agent/en/development.md) · [Releases](docs/agent/en/releasing.md) · [MIT](LICENSE)

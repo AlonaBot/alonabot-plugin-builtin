@@ -1,0 +1,27 @@
+# Develop Builtin
+
+Use the Go version in [go.mod](../../../go.mod). To try the console locally:
+
+```sh
+go run ./cmd/alonabot-plugin-builtin
+```
+
+Send `/whoami` or `/help`, then stop with Ctrl-C. Library mode can show text when packaged fonts are unavailable. With a matching SDK CLI, use `alonabot run . --data-dir ./data` to exercise the packaged resources.
+
+## Responsibilities
+
+- [plugin.go](../../../plugin.go) assembles exactly four command handlers, four RPC routes, and four Agent tools.
+- [handler](../../../internal/handler/) owns chat entry points. Help alone holds instance-local font state; identity entry points are functions.
+- [menu](../../../internal/menu/) resolves menu choices and [render](../../../internal/render/) builds images. The command handler owns delivery and fallback.
+- [tool](../../../internal/tool/) owns shared operation contracts and delegates to Core or [store](../../../internal/store/); [rpc](../../../internal/rpc/) binds the same operations without replacing SDK context. Store input checks, mirror cancellation, and filtering stay out of registration code.
+
+## Check changes
+
+```sh
+go vet ./...
+go test -race ./...
+alonabot check .
+alonabot test .
+```
+
+The integration test goes through the public constructor, Core, and a mock adapter. It needs loopback, not a real chat account. CI also checks formatting, comments, lint, and cross-builds with the SDK and matching CLI pinned in `go.mod`; see [CI configuration](../../../.github/workflows/ci.yml). See [standards](standards.md) and [releasing](releasing.md).
