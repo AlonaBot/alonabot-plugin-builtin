@@ -4,6 +4,7 @@ package help
 import (
 	"bytes"
 	"fmt"
+	"log/slog"
 	"strconv"
 	"strings"
 
@@ -142,7 +143,7 @@ func (h *Handler) Show(c *sdk.CommandContext, arguments Arguments) error {
 	if err == nil {
 		return nil
 	}
-	c.Logger().Warn(fmt.Sprintf("Builtin help could not deliver an image; using the text menu: %v", err))
+	slog.Warn(fmt.Sprintf("Builtin help could not deliver an image; using the text menu: %v", err))
 	return c.Reply(text)
 }
 
