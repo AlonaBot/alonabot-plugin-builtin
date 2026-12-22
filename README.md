@@ -25,7 +25,7 @@ Source builds require **component protocol 3.0**. Build the CLI from the SDK pin
 **Preinstalled and enabled in the integrated distribution.** Send `/help` in a connected chat. For a standalone install, find **Builtin** in **Plugins → Store** in WebUI, or run:
 
 ```fish
-alonabot install --source AlonaBot/alonabot-plugin-builtin --yes
+alonabot plugin install --source AlonaBot/alonabot-plugin-builtin --yes
 ```
 
 Disable the old help plugin if you're replacing it to avoid duplicate commands.
