@@ -4,6 +4,7 @@ package rpc
 import (
 	"github.com/AlonaBot/AlonaBot/sdk"
 	permissionapi "github.com/AlonaBot/AlonaBot/sdk/permission"
+	"github.com/AlonaBot/AlonaBot/sdk/permission/caller"
 	sdkrpc "github.com/AlonaBot/AlonaBot/sdk/rpc"
 	"github.com/AlonaBot/alonabot-plugin-builtin/internal/tool"
 )
@@ -13,22 +14,22 @@ import (
 // 参数：
 //   - p：接收 RPC 注册的插件实例。
 func Register(p *sdk.Plugin) {
-	p.RPC(sdkrpc.JSON[tool.SearchRequest, tool.SearchResponse]("/" + tool.StoreSearchName)).Access(sdkrpc.AccessPublic).
+	p.RPC(sdkrpc.JSON[tool.SearchRequest, tool.SearchResponse]("/" + tool.StoreSearchName)).Permission(caller.Any).
 		Handle(func(c *sdk.RPCContext, request tool.SearchRequest) (tool.SearchResponse, error) {
 			return tool.Search(c, c.Config().String(tool.StoreSourceKey), request)
 		})
 
-	p.RPC(sdkrpc.JSON[tool.ListRequest, tool.PackagesResponse]("/" + tool.PackagesListName)).Access(sdkrpc.AccessPublic).Permission(permissionapi.Admin).
+	p.RPC(sdkrpc.JSON[tool.ListRequest, tool.PackagesResponse]("/" + tool.PackagesListName)).Permission(caller.Any.And(permissionapi.Admin)).
 		Handle(func(c *sdk.RPCContext, _ tool.ListRequest) (tool.PackagesResponse, error) {
 			return tool.ListPackages(c)
 		})
 
-	p.RPC(sdkrpc.JSON[tool.InstallRequest, tool.InstallResponse]("/" + tool.PackagesInstallName)).Access(sdkrpc.AccessPublic).Permission(permissionapi.Admin).
+	p.RPC(sdkrpc.JSON[tool.InstallRequest, tool.InstallResponse]("/" + tool.PackagesInstallName)).Permission(caller.Any.And(permissionapi.Admin)).
 		Handle(func(c *sdk.RPCContext, request tool.InstallRequest) (tool.InstallResponse, error) {
 			return tool.InstallPackage(c, request)
 		})
 
-	p.RPC(sdkrpc.JSON[tool.ListRequest, tool.CommandsResponse]("/" + tool.CommandsListName)).Access(sdkrpc.AccessPublic).
+	p.RPC(sdkrpc.JSON[tool.ListRequest, tool.CommandsResponse]("/" + tool.CommandsListName)).Permission(caller.Any).
 		Handle(func(c *sdk.RPCContext, _ tool.ListRequest) (tool.CommandsResponse, error) {
 			return tool.ListCommands(c)
 		})
