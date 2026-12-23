@@ -25,7 +25,7 @@
 **整合版已预装并启用。** 接入聊天后发送 `/help` 即可。单独安装时，在 WebUI「插件 → 商店」中安装 **Builtin**，或执行：
 
 ```fish
-alonabot install --source AlonaBot/alonabot-plugin-builtin --yes
+alonabot plugin install --source AlonaBot/alonabot-plugin-builtin --yes
 ```
 
 如果是替换旧 help 插件，先停用旧插件，避免命令重复。
