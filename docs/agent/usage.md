@@ -10,10 +10,6 @@
 
 [前往新文档](../guide/zh-CN/usage.md)
 
-## 清除长期消息归档
-
-[前往新文档](../guide/zh-CN/usage.md)
-
 ## 配置主题与商店
 
 [前往新文档](../guide/zh-CN/usage.md)

@@ -1,7 +1,5 @@
 {
   "messages": {
-    "clear.success": "已清除当前会话的长期消息归档。",
-    "clear.failed": "清除长期消息归档失败：{error}",
     "help.title": "帮助菜单",
     "help.empty": "当前没有可用命令。",
     "help.index_hint": "发送 /help <序号或名称> 查看插件详情。",
@@ -44,7 +42,6 @@
     "whoami.role.user": "普通用户"
   },
   "commands": {
-    "clear": { "description": "立即清除当前会话的长期消息归档（仅限 Core 管理员）" },
     "help": { "description": "查看图片帮助菜单" },
     "whoami": { "description": "显示你的用户 UID 与权限详情" },
     "sid": { "description": "显示当前会话 SID 与会话详情" }
