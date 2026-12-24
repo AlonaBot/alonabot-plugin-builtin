@@ -12,10 +12,6 @@ Send `/help` in a connected chat. The integrated distribution includes and enabl
 
 `/sid` reports a session, for example `tg1:group:-100123#45`, and its chat SID without the topic suffix. `/whoami` reports a UID in `platform:userID` form and current permissions. Unsupported rich text falls back to text. To start an Agent conversation, use the official Agent's `/new`.
 
-## Clear archived messages
-
-Only Core admins can run `/clear`. Check the current session with `/sid` first; `/clear` immediately deletes this session's archived messages without asking for confirmation.
-
 ## Configure or call Builtin
 
 See the [configuration and tool reference](../../reference/en/builtin.md). Set theme/store options in the WebUI. Use [development instructions](../../agent/en/development.md) to run the console or verify the image menu.
