@@ -3,11 +3,12 @@ module github.com/AlonaBot/alonabot-plugin-builtin
 go 1.27.3
 
 require (
-	github.com/AlonaBot/AlonaBot v0.6.2-0.20261219142233-8c98efbf2c25
+	github.com/AlonaBot/AlonaBot v0.6.2-0.20261224003155-a3a99d36abf3
 	golang.org/x/image v0.48.0
 )
 
 require (
+	github.com/Masterminds/semver/v3 v3.5.0 // indirect
 	github.com/dustin/go-humanize v1.1.0 // indirect
 	github.com/google/jsonschema-go v0.4.3 // indirect
 	github.com/google/uuid v1.6.0 // indirect

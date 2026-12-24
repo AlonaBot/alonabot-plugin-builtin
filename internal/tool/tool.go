@@ -4,6 +4,7 @@ package tool
 import (
 	"github.com/AlonaBot/AlonaBot/sdk"
 	permissionapi "github.com/AlonaBot/AlonaBot/sdk/permission"
+	"github.com/AlonaBot/AlonaBot/sdk/permission/caller"
 	sdktool "github.com/AlonaBot/AlonaBot/sdk/tool"
 )
 
@@ -30,7 +31,7 @@ func Register(p *sdk.Plugin) {
 Use when the user wants to find new plugins or adapters, browse available components, or obtain a GitHub owner/repo for installation.
 q matches repository, ID, name, description and tags case-insensitively and accepts English or Chinese keywords. Omit q to browse; omit role to include all roles.
 Returns matching repositories and component metadata, including IDs, names, versions, roles, descriptions and tags.`).
-		Access(sdktool.AccessPublic).
+		Permission(caller.Any).
 		DefaultPolicy(sdktool.DefaultAllow).
 		Effect(sdktool.ReadOnly).
 		Handle(func(c *sdk.ToolContext, request SearchRequest) (SearchResponse, error) {
@@ -42,10 +43,9 @@ Returns matching repositories and component metadata, including IDs, names, vers
 		Description(`List all installed AlonaBot components with their IDs, names, versions, roles, sources and enabled status.
 Use when the user asks which plugins or other components are installed, or wants to check component versions or whether a component is enabled.
 Takes no parameters. Only Core administrators can use this tool.`).
-		Access(sdktool.AccessPublic).
+		Permission(caller.Any.And(permissionapi.Admin)).
 		DefaultPolicy(sdktool.DefaultAllow).
 		Effect(sdktool.ReadOnly).
-		Permission(permissionapi.Admin).
 		Handle(func(c *sdk.ToolContext, _ ListRequest) (PackagesResponse, error) {
 			return ListPackages(c)
 		})
@@ -56,10 +56,9 @@ Takes no parameters. Only Core administrators can use this tool.`).
 Use when the user asks to install a new plugin, adapter or other component, or update an existing one. First use store_search to find the repository, then pass its owner/repo as source.
 Only Core administrators can use this tool. Core checks source trust and requires replacements to have the same component role.
 Returns the installation result and affected component IDs. An administrator may need to enable the component in WebUI after installation.`).
-		Access(sdktool.AccessPublic).
+		Permission(caller.Any.And(permissionapi.Admin)).
 		DefaultPolicy(sdktool.DefaultAllow).
 		Effect(sdktool.Write).
-		Permission(permissionapi.Admin).
 		Handle(func(c *sdk.ToolContext, request InstallRequest) (InstallResponse, error) {
 			return InstallPackage(c, request)
 		})
@@ -69,7 +68,7 @@ Returns the installation result and affected component IDs. An administrator may
 		Description(`List bot commands available to the current user in this conversation, including aliases, argument usage and localized descriptions.
 Use when the user asks what commands or features the bot offers, or how to use a command.
 Takes no parameters. Returns plugin IDs and display names, command paths, aliases, required/optional/raw-tail parameters and localized descriptions, filtered by Core for the current conversation and user permissions.`).
-		Access(sdktool.AccessPublic).
+		Permission(caller.Any).
 		DefaultPolicy(sdktool.DefaultAllow).
 		Effect(sdktool.ReadOnly).
 		Handle(func(c *sdk.ToolContext, _ ListRequest) (CommandsResponse, error) {
