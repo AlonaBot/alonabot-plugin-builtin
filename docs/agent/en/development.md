@@ -24,4 +24,4 @@ alonabot check .
 alonabot test .
 ```
 
-The integration test goes through the public constructor, Core, and a mock adapter. It needs loopback, not a real chat account. CI also checks formatting, comments, lint, and cross-builds with the SDK and matching CLI pinned in `go.mod`; see [CI configuration](../../../.github/workflows/ci.yml). See [standards](standards.md) and [releasing](releasing.md).
+The integration test goes through the public constructor, Core, and a mock adapter. It needs loopback, not a real chat account. CI also checks formatting, comments, and lint; the release workflow adds race detection and five-target builds. Both use the SDK and matching CLI pinned in `go.mod`; see [CI configuration](../../../.github/workflows/ci.yml). See [standards](standards.md) and [releasing](releasing.md).
