@@ -24,4 +24,4 @@ alonabot check .
 alonabot test .
 ```
 
-集成测试通过公开构造器、Core 和模拟 Adapter，不使用真实账号，但需要 loopback。CI 还检查格式、注释、lint、交叉编译，并使用 `go.mod` 锁定的 SDK 和配套 CLI，见 [CI 配置](../../../.github/workflows/ci.yml)。更多见[编码规范](standards.md)与[发布指南](releasing.md)。
+集成测试通过公开构造器、Core 和模拟 Adapter，不使用真实账号，但需要 loopback。CI 还检查格式、注释与 lint，发布流程另启用 race 并构建五个平台，均使用 `go.mod` 锁定的 SDK 和配套 CLI，见 [CI 配置](../../../.github/workflows/ci.yml)。更多见[编码规范](standards.md)与[发布指南](releasing.md)。
