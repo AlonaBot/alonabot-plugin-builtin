@@ -37,7 +37,9 @@ alonabot plugin install --source AlonaBot/alonabot-plugin-builtin --yes
 | `/help [plugin] [command]` 或 `/菜单` | 查看当前可用命令；图片发送失败时回退到文本。 |
 | `/whoami` | 查看自己的 UID 和权限。 |
 | `/sid` | 查看会话 SID 和聊天详情。 |
+| `/plugin install <owner/repo>` | 从 GitHub 安装组件，仅限 Core 管理员。 |
+| `/plugin update <名称或 ID>` | 将组件更新到最新版本，仅限 Core 管理员。 |
 
-Agent 可以搜索组件商店、查询可用命令。查询已安装组件或安装新组件需要 Core 管理员权限。
+Agent 可以搜索组件商店、查询可用命令。查询、安装和更新组件需要 Core 管理员权限。
 
 [使用与配置](docs/guide/zh-CN/usage.md) · [开发](docs/agent/zh-CN/development.md) · [发布](docs/agent/zh-CN/releasing.md) · [MIT](LICENSE)

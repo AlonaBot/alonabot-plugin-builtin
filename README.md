@@ -37,7 +37,9 @@ Disable the old help plugin if you're replacing it to avoid duplicate commands.
 | `/help [plugin] [command]` or `/菜单` | Show available commands as an image, with a text fallback. |
 | `/whoami` | Show your user UID and permissions. |
 | `/sid` | Show the session SID and chat details. |
+| `/plugin install <owner/repo>` | Install a component from GitHub. Core administrators only. |
+| `/plugin update <name or ID>` | Update a component to its latest version. Core administrators only. |
 
-The Agent can search the component store and list available commands. Listing installed components or installing one requires a Core administrator.
+The Agent can search the component store and list available commands. Listing, installing or updating components requires a Core administrator.
 
 [Usage and configuration](docs/guide/en/usage.md) · [Development](docs/agent/en/development.md) · [Releases](docs/agent/en/releasing.md) · [MIT](LICENSE)
