@@ -35,7 +35,7 @@ func TestCommands(t *testing.T) {
 				if err != nil {
 					return err
 				}
-				return c.Reply(string(result))
+				return c.Reply(string(result.Content))
 			})
 			suite := plugintest.New(t).Plugin(p).Config(p, scenario.config).Admin("admin-user")
 			if scenario.textFallback {
