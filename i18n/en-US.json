@@ -40,5 +40,15 @@
     "whoami.role.admin": "Core admin",
     "whoami.role.chat_admin": "Chat admin",
     "whoami.role.user": "User"
+  },
+  "config": {
+    "dark": {
+      "description": "Dark help menu theme",
+      "hint": "Render /help menu images using the dark theme."
+    },
+    "store_source": {
+      "description": "Store index repository",
+      "hint": "GitHub repository (owner/repo) providing the plugin store index."
+    }
   }
 }
