@@ -10,7 +10,7 @@ go run ./cmd/alonabot-plugin-builtin
 
 ## 源码职责
 
-- [plugin.go](../../../plugin.go) 组装四条命令、四条 RPC 和四个 Agent 工具。
+- [plugin.go](../../../plugin.go) 组装聊天命令、RPC 和 Agent 工具。
 - [handler](../../../internal/handler/) 管理聊天入口。只有帮助处理器保存实例的字体状态，身份命令直接使用函数。
 - [menu](../../../internal/menu/) 负责解析菜单选择，[render](../../../internal/render/) 负责制图。发送与文本回退由命令处理器负责。
 - [tool](../../../internal/tool/) 维护共享操作契约，调用 Core 或 [store](../../../internal/store/)；[rpc](../../../internal/rpc/) 绑定同一组操作且保留原 SDK 上下文。商店校验、镜像取消和匹配不进入注册代码。
