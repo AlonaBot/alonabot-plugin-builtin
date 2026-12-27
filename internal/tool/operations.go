@@ -29,6 +29,12 @@ func InstallPackage(ctx context.Context, request InstallRequest) (InstallRespons
 	return InstallResponse{Package: installed, Affected: affected}, err
 }
 
+// UpdatePackage 将请求指定的组件更新到最新发布，并保留 Core 的部分结果和错误。
+func UpdatePackage(ctx context.Context, request UpdateRequest) (UpdateResponse, error) {
+	updated, affected, err := packages.Update(ctx, request.ID)
+	return UpdateResponse{Package: updated, Affected: affected}, err
+}
+
 // ListCommands 返回 Core 按当前会话和操作者权限筛选的命令。
 func ListCommands(ctx context.Context) (CommandsResponse, error) {
 	commands, err := command.List(ctx)

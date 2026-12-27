@@ -2,11 +2,13 @@
   "dark": {
     "type": "bool",
     "description": "Use the dark help menu theme",
+    "hint": "Render /help menu images using the dark theme.",
     "default": false
   },
   "store_source": {
     "type": "string",
-    "description": "GitHub repository containing the store index",
+    "description": "Store index repository",
+    "hint": "GitHub repository (owner/repo) providing the plugin store index.",
     "default": "AlonaBot/plugin-store"
   }
 }

@@ -10,7 +10,7 @@ Send `/whoami` or `/help`, then stop with Ctrl-C. Library mode can show text whe
 
 ## Responsibilities
 
-- [plugin.go](../../../plugin.go) assembles exactly four command handlers, four RPC routes, and four Agent tools.
+- [plugin.go](../../../plugin.go) assembles the command handlers, RPC routes, and Agent tools.
 - [handler](../../../internal/handler/) owns chat entry points. Help alone holds instance-local font state; identity entry points are functions.
 - [menu](../../../internal/menu/) resolves menu choices and [render](../../../internal/render/) builds images. The command handler owns delivery and fallback.
 - [tool](../../../internal/tool/) owns shared operation contracts and delegates to Core or [store](../../../internal/store/); [rpc](../../../internal/rpc/) binds the same operations without replacing SDK context. Store input checks, mirror cancellation, and filtering stay out of registration code.

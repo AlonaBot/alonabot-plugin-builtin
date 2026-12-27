@@ -35,6 +35,17 @@ type InstallRequest struct {
 	Source string `json:"source"`
 }
 
+// UpdateRequest 指定已安装组件的 ID。
+type UpdateRequest struct {
+	ID string `json:"id"`
+}
+
+// UpdateResponse 返回更新后的安装记录与受影响的组件 ID，供调用方连同业务错误一起交付。
+type UpdateResponse struct {
+	Package  packages.Info `json:"package"`
+	Affected []string      `json:"affected"`
+}
+
 // InstallResponse 返回安装结果与受影响的组件 ID，供调用方连同业务错误一起交付。
 type InstallResponse struct {
 	Package  packages.Info `json:"package"`
