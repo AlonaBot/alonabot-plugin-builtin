@@ -58,5 +58,15 @@
     "sid": { "description": "显示当前会话 SID 与会话详情" },
     "plugin install": { "description": "从 GitHub 仓库安装组件" },
     "plugin update": { "description": "将已安装的组件更新到最新版本" }
+  },
+  "config": {
+    "dark": {
+      "description": "深色帮助菜单主题",
+      "hint": "开启后，/help 渲染的图片帮助菜单使用深色背景。"
+    },
+    "store_source": {
+      "description": "商店索引仓库",
+      "hint": "提供插件商店索引的 GitHub 仓库（owner/repo）。"
+    }
   }
 }
