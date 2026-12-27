@@ -23,10 +23,10 @@ func (b *card) flush() {
 	b.items = nil
 }
 
-// heading 追加三级标题段落。
+// heading 追加粗体小节标题段落。
 func (b *card) heading(title string) {
 	b.flush()
-	b.blocks = append(b.blocks, "### "+reply.Escape(title))
+	b.blocks = append(b.blocks, "**"+reply.Escape(title)+"**")
 }
 
 // field 追加一条带加粗标签的列表字段；copyable 为 true 且 value 非空时使用行内代码包裹。

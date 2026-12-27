@@ -63,7 +63,7 @@ func (h *Handler) Show(c *sdk.CommandContext, arguments Arguments) error {
 			items = append(items, fmt.Sprintf("%d. %s", i+1, helpLine(c, "**"+reply.Escape(p.Name)+"**", reply.Escape(p.Description))))
 		}
 		markdownText = strings.Join([]string{
-			"### " + reply.Escape(data.Title),
+			"**" + reply.Escape(data.Title) + "**",
 			"> " + c.T("help.index_hint_md"),
 			strings.Join(items, "\n"),
 		}, "\n\n")
@@ -99,7 +99,7 @@ func (h *Handler) Show(c *sdk.CommandContext, arguments Arguments) error {
 				}
 				items = append(items, line)
 			}
-			blocks := []string{"### " + reply.Escape(plugin.Name)}
+			blocks := []string{"**" + reply.Escape(plugin.Name) + "**"}
 			if plugin.Description != "" {
 				blocks = append(blocks, reply.Escape(plugin.Description))
 			}
@@ -142,7 +142,7 @@ func (h *Handler) Show(c *sdk.CommandContext, arguments Arguments) error {
 				"- " + c.T("help.field", "label", "**"+reply.Escape(data.DescriptionLabel)+"**", "value", reply.Escape(data.Description)),
 				"- " + c.T("help.field", "label", "**"+reply.Escape(data.PluginLabel)+"**", "value", reply.Escape(plugin.Name)+" ("+reply.InlineCode(plugin.ID)+")"),
 			}
-			markdownText = "### " + reply.InlineCode(data.Title) + "\n\n" + strings.Join(fields, "\n")
+			markdownText = "**" + reply.InlineCode(data.Title) + "**\n\n" + strings.Join(fields, "\n")
 			draw = func(f *render.Fonts, t render.Theme) ([]byte, error) { return render.Command(f, t, data) }
 		}
 	}
