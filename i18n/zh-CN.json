@@ -18,6 +18,17 @@
     "help.plugin_label": "所属插件",
     "help.field": "{label}：{value}",
     "help.whoami.no_actor": "这条消息没有用户身份。",
+    "plugin.installing": "正在安装 {source}…",
+    "plugin.installed": "已安装 {name} {version}。",
+    "plugin.installed_disabled": "已安装 {name} {version}，请在 WebUI 中启用。",
+    "plugin.already_installed": "{source} 已安装，可用 /plugin update 更新。",
+    "plugin.install_failed": "安装 {name} 失败：{reason}",
+    "plugin.updating": "正在更新 {name}…",
+    "plugin.updated": "已将 {name} 从 {from} 更新到 {to}。",
+    "plugin.up_to_date": "{name} 已是最新版本 {version}。",
+    "plugin.update_self": "请在 WebUI 中更新 {name}。",
+    "plugin.update_failed": "更新 {name} 失败：{reason}",
+    "plugin.affected": "受影响的组件：{components}",
     "identity.label.adapter": "Adapter",
     "identity.label.instance": "实例",
     "sid.label.sid": "SID",
@@ -44,6 +55,8 @@
   "commands": {
     "help": { "description": "查看图片帮助菜单" },
     "whoami": { "description": "显示你的用户 UID 与权限详情" },
-    "sid": { "description": "显示当前会话 SID 与会话详情" }
+    "sid": { "description": "显示当前会话 SID 与会话详情" },
+    "plugin install": { "description": "从 GitHub 仓库安装组件" },
+    "plugin update": { "description": "将已安装的组件更新到最新版本" }
   }
 }

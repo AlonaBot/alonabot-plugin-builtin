@@ -16,11 +16,13 @@ const (
 	PackagesListName = "packages_list"
 	// PackagesInstallName 从可信来源安装组件。
 	PackagesInstallName = "packages_install"
+	// PackagesUpdateName 将已安装的组件更新到最新发布。
+	PackagesUpdateName = "packages_update"
 	// CommandsListName 查询当前会话可用命令。
 	CommandsListName = "commands_list"
 )
 
-// Register 登记 Agent 可发现的四个工具；列出与安装组件要求管理员身份。
+// Register 登记 Agent 可发现的五个工具；列出、安装与更新组件要求管理员身份。
 //
 // 参数：
 //   - p：接收工具注册的插件实例。
@@ -52,8 +54,8 @@ Takes no parameters. Only Core administrators can use this tool.`).
 
 	// 3. 登记仅限 Core 管理员的安装入口，声明写入副作用。
 	p.Tool(PackagesInstallName).
-		Description(`Install or update an AlonaBot component from a trusted GitHub owner/repo source.
-Use when the user asks to install a new plugin, adapter or other component, or update an existing one. First use store_search to find the repository, then pass its owner/repo as source.
+		Description(`Install an AlonaBot component from a trusted GitHub owner/repo source.
+Use when the user asks to install a new plugin, adapter or other component. To update an installed component, use packages_update instead. First use store_search to find the repository, then pass its owner/repo as source.
 Only Core administrators can use this tool. Core checks source trust and requires replacements to have the same component role.
 Returns the installation result and affected component IDs. An administrator may need to enable the component in WebUI after installation.`).
 		Permission(caller.Any.And(permissionapi.Admin)).
@@ -63,7 +65,20 @@ Returns the installation result and affected component IDs. An administrator may
 			return InstallPackage(c, request)
 		})
 
-	// 4. 登记按当前会话和用户权限筛选的命令查询入口。
+	// 4. 登记仅限 Core 管理员的更新入口，声明写入副作用。
+	p.Tool(PackagesUpdateName).
+		Description(`Update an installed AlonaBot component to its latest GitHub release.
+Use when the user asks to update a plugin, adapter or other component. First use packages_list to find the component, then pass its id.
+Only Core administrators can use this tool. Core restarts the component after the update. A component that is taking part in this conversation, such as the Agent or Builtin, cannot be updated here; ask the user to update it in WebUI.
+Returns the installed component record and affected component IDs. An unchanged version means the component was already up to date.`).
+		Permission(caller.Any.And(permissionapi.Admin)).
+		DefaultPolicy(sdktool.DefaultAllow).
+		Effect(sdktool.Write).
+		Handle(func(c *sdk.ToolContext, request UpdateRequest) (UpdateResponse, error) {
+			return UpdatePackage(c, request)
+		})
+
+	// 5. 登记按当前会话和用户权限筛选的命令查询入口。
 	p.Tool(CommandsListName).
 		Description(`List bot commands available to the current user in this conversation, including aliases, argument usage and localized descriptions.
 Use when the user asks what commands or features the bot offers, or how to use a command.

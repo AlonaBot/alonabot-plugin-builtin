@@ -12,6 +12,15 @@ Send `/help` in a connected chat. The integrated distribution includes and enabl
 
 `/sid` reports a session, for example `tg1:group:-100123#45`, and its chat SID without the topic suffix. `/whoami` reports a UID in `platform:userID` form and current permissions. Unsupported rich text falls back to text. To start an Agent conversation, use the official Agent's `/new`.
 
+## Install and update components
+
+Core administrators can manage components in chat:
+
+- `/plugin install <owner/repo>` installs a component from a GitHub release. New components are disabled until you enable them in the WebUI.
+- `/plugin update <name or ID>` updates an installed component to its latest version. A component that is already up to date is not restarted. Names match in the same way as in `/help`, and several matches are listed for you to choose from.
+
+Builtin runs these commands, so update Builtin itself in the WebUI.
+
 ## Configure or call Builtin
 
 See the [configuration and tool reference](../../reference/en/builtin.md). Set theme/store options in the WebUI. Use [development instructions](../../agent/en/development.md) to run the console or verify the image menu.
