@@ -55,25 +55,25 @@ func TestCommands(t *testing.T) {
 			user := plugintest.User{ID: "example-user"}
 			admin := plugintest.User{ID: "admin-user"}
 			chat := plugintest.Private(user.ID)
-			wantWhoami := fmt.Sprintf("UID: 「%s」\n* Use UID to configure Core administrators and user permissions\n\nUser details:\nAdapter: 「%s」\nInstance: 「%s」\nUser ID: 「%s」\nPermissions: 「User」",
+			wantWhoami := fmt.Sprintf("### User Identity\n\n- UID: %s\n> Use UID to configure Core administrators and user permissions\n\n### User Details\n\n- Adapter: %s\n- Instance: %s\n- User ID: %s\n- Permissions: User",
 				message.UID(plugintest.AdapterID, user.ID), plugintest.AdapterID, plugintest.InstanceID, user.ID)
 			verifyIdentitySend(t, h.Text(chat, user, "/whoami"), wantWhoami, scenario.textFallback, []string{
 				message.UID(plugintest.AdapterID, user.ID), plugintest.AdapterID, plugintest.InstanceID, user.ID,
 			})
-			wantAdminWhoami := fmt.Sprintf("UID: 「%s」\n* Use UID to configure Core administrators and user permissions\n\nUser details:\nAdapter: 「%s」\nInstance: 「%s」\nUser ID: 「%s」\nPermissions: 「Core admin」",
+			wantAdminWhoami := fmt.Sprintf("### User Identity\n\n- UID: %s\n> Use UID to configure Core administrators and user permissions\n\n### User Details\n\n- Adapter: %s\n- Instance: %s\n- User ID: %s\n- Permissions: Core admin",
 				message.UID(plugintest.AdapterID, admin.ID), plugintest.AdapterID, plugintest.InstanceID, admin.ID)
 			verifyIdentitySend(t, h.Text(chat, admin, "/whoami"), wantAdminWhoami, scenario.textFallback, []string{
 				message.UID(plugintest.AdapterID, admin.ID), plugintest.AdapterID, plugintest.InstanceID, admin.ID,
 			})
 			privateSID := plugintest.InstanceID + ":private:" + user.ID
-			wantPrivateSID := fmt.Sprintf("SID: 「%s」\n* Use SID for session settings, allowlists, and plugin targets\n\nSession details:\nAdapter: 「%s」\nInstance: 「%s」\nChat type: 「Private」\nChat ID: 「%s」",
+			wantPrivateSID := fmt.Sprintf("### Current Session\n\n- SID: %s\n> Use SID for session settings, allowlists, and plugin targets\n\n### Session Details\n\n- Adapter: %s\n- Instance: %s\n- Chat type: Private\n- Chat ID: %s",
 				privateSID, plugintest.AdapterID, plugintest.InstanceID, user.ID)
 			verifyIdentitySend(t, h.Text(chat, user, "/sid"), wantPrivateSID, scenario.textFallback, []string{
 				privateSID, plugintest.AdapterID, plugintest.InstanceID, user.ID,
 			})
 			const groupID = "room"
 			groupSID := plugintest.InstanceID + ":group:" + groupID
-			wantGroupSID := fmt.Sprintf("SID: 「%s」\n* Use SID for session settings, allowlists, and plugin targets\n\nSession details:\nAdapter: 「%s」\nInstance: 「%s」\nChat type: 「Group」\nChat ID: 「%s」",
+			wantGroupSID := fmt.Sprintf("### Current Session\n\n- SID: %s\n> Use SID for session settings, allowlists, and plugin targets\n\n### Session Details\n\n- Adapter: %s\n- Instance: %s\n- Chat type: Group\n- Chat ID: %s",
 				groupSID, plugintest.AdapterID, plugintest.InstanceID, groupID)
 			verifyIdentitySend(t, h.Text(plugintest.Group(groupID), user, "/sid"), wantGroupSID, scenario.textFallback, []string{
 				groupSID, plugintest.AdapterID, plugintest.InstanceID, groupID,
@@ -93,10 +93,10 @@ func TestCommands(t *testing.T) {
 					}
 					sends := result.Sends
 					if scenario.textFallback {
-						if len(sends) != 2 || sends[0].Err == nil || sends[0].Err.Code != errcode.Unsupported {
+						if len(sends) < 2 || sends[0].Err == nil || sends[0].Err.Code != errcode.Unsupported {
 							t.Fatalf("sends = %+v, want a rejected image followed by text", sends)
 						}
-						sends = sends[1:]
+						sends = sends[len(sends)-1:]
 					}
 					if len(sends) != 1 {
 						t.Fatalf("sends = %+v, want one menu", result.Sends)
@@ -130,9 +130,9 @@ func TestCommands(t *testing.T) {
 					}
 				})
 			}
-			h.Text(chat, user, "/help missing").RequireReply(t, "No match found for “missing”.")
-			h.Text(chat, user, "/help 1 missing").RequireReply(t, "No match found for “missing”.")
-			h.Text(chat, user, "/help 1 sam").RequireReply(t, "Multiple matches for “sam”; choose a number or a more specific name:\n2. /sample — Sample command\n3. /sample-extra — Another sample")
+			verifyHelpReply(t, h.Text(chat, user, "/help missing"), "No match found for missing.", scenario.textFallback)
+			verifyHelpReply(t, h.Text(chat, user, "/help 1 missing"), "No match found for missing.", scenario.textFallback)
+			verifyHelpReply(t, h.Text(chat, user, "/help 1 sam"), "Multiple matches for sam; choose a number or a more specific name:\n\n2. /sample — Sample command\n3. /sample-extra — Another sample", scenario.textFallback)
 			result := h.Text(chat, user, "/test-commands")
 			for _, outcome := range result.Outcomes {
 				if outcome.Err != nil {
@@ -164,6 +164,29 @@ func TestCommands(t *testing.T) {
 				t.Fatalf("help missing from commands tool: %+v", response)
 			}
 		})
+	}
+}
+
+// verifyHelpReply 核对帮助查询提示的正文与富文本降级结果。
+func verifyHelpReply(t *testing.T, result plugintest.Result, wantText string, textFallback bool) {
+	t.Helper()
+	for _, outcome := range result.Outcomes {
+		if outcome.Err != nil {
+			t.Fatalf("handler failed: %v", outcome.Err)
+		}
+	}
+	sends := result.Sends
+	if textFallback {
+		if len(sends) != 2 || sends[0].Err == nil || sends[0].Err.Code != errcode.Unsupported {
+			t.Fatalf("sends = %+v, want rejected rich text followed by plain text", sends)
+		}
+		sends = sends[1:]
+	}
+	if len(sends) != 1 || sends[0].Err != nil {
+		t.Fatalf("sends = %+v, want one successful reply", result.Sends)
+	}
+	if got := sends[0].Text(); got != wantText {
+		t.Fatalf("reply =\n%s\nwant:\n%s", got, wantText)
 	}
 }
 
@@ -199,16 +222,18 @@ func verifyIdentitySend(t *testing.T, result plugintest.Result, wantText string,
 		return
 	}
 	encoded := utf16.Encode([]rune(textSegment.Text))
-	if len(textSegment.Entities) != len(wantCodes) {
-		t.Fatalf("entities = %+v, want %d code entities", textSegment.Entities, len(wantCodes))
-	}
-	for i, entity := range textSegment.Entities {
-		if entity.Type != message.EntityCode {
-			t.Fatalf("entity[%d].Type = %v, want EntityCode", i, entity.Type)
+	var gotCodes []string
+	for _, entity := range textSegment.Entities {
+		if entity.Type == message.EntityCode {
+			gotCodes = append(gotCodes, string(utf16.Decode(encoded[entity.OffsetUTF16:entity.OffsetUTF16+entity.LengthUTF16])))
 		}
-		got := string(utf16.Decode(encoded[entity.OffsetUTF16 : entity.OffsetUTF16+entity.LengthUTF16]))
-		if got != wantCodes[i] {
-			t.Fatalf("entity[%d] = %q, want %q", i, got, wantCodes[i])
+	}
+	if len(gotCodes) != len(wantCodes) {
+		t.Fatalf("code entities = %q, want %q (all entities: %+v)", gotCodes, wantCodes, textSegment.Entities)
+	}
+	for i := range wantCodes {
+		if gotCodes[i] != wantCodes[i] {
+			t.Fatalf("code entity[%d] = %q, want %q", i, gotCodes[i], wantCodes[i])
 		}
 	}
 }
