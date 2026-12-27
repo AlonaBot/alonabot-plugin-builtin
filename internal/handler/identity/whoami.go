@@ -7,9 +7,10 @@ import (
 	"github.com/AlonaBot/AlonaBot/sdk"
 	"github.com/AlonaBot/AlonaBot/sdk/message"
 	permissionapi "github.com/AlonaBot/AlonaBot/sdk/permission"
+	"github.com/AlonaBot/alonabot-plugin-builtin/internal/reply"
 )
 
-// Whoami 回复触发者可复制的完整 UID 与用途说明，再列出适配器、实例、外部用户 ID 和权限；没有触发者时只回复提示。
+// Whoami 以标准 Markdown 卡片回复触发者可复制的完整 UID、用途说明与身份明细；没有触发者时只回复提示。
 //
 // 参数：
 //   - c：提供当前触发者、适配器及权限的命令上下文。
@@ -18,28 +19,28 @@ import (
 func Whoami(c *sdk.CommandContext) error {
 	user := c.User()
 	if user == "" {
-		return c.Reply(c.T("help.whoami.no_actor"))
+		return reply.Markdown(c, c.T("help.whoami.no_actor"))
 	}
 	adapterID, externalUserID, parseErr := message.ParseUID(user)
 
-	var out identityBuilder
-	out.writeField(c.T("whoami.label.uid"), user, true)
-	out.writeLine(c.T("whoami.hint"))
+	var out card
+	out.heading(c.T("whoami.title"))
+	out.field(c, c.T("whoami.label.uid"), user, true)
+	out.hint(c.T("whoami.hint"))
 
-	out.writeBlankLine()
-	out.writeLine(c.T("whoami.details"))
+	out.heading(c.T("whoami.details"))
 	if parseErr == nil {
-		out.writeField(c.T("identity.label.adapter"), adapterID, true)
+		out.field(c, c.T("identity.label.adapter"), adapterID, true)
 	}
 	if instance := c.Instance(); instance != "" {
-		out.writeField(c.T("identity.label.instance"), instance, true)
+		out.field(c, c.T("identity.label.instance"), instance, true)
 	}
 	if parseErr == nil {
-		out.writeField(c.T("whoami.label.user_id"), externalUserID, true)
+		out.field(c, c.T("whoami.label.user_id"), externalUserID, true)
 	}
-	out.writeField(c.T("whoami.label.permissions"), actorPermissions(c), false)
+	out.field(c, c.T("whoami.label.permissions"), actorPermissions(c), false)
 
-	return replyIdentity(c, out.segment())
+	return reply.Markdown(c, out.markdown())
 }
 
 // actorPermissions 按管理员、会话管理员、自定义权限的顺序返回权限说明，项间以 " / " 连接。
