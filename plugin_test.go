@@ -133,6 +133,11 @@ func TestCommands(t *testing.T) {
 			h.Text(chat, user, "/help missing").RequireReply(t, "No match found for “missing”.")
 			h.Text(chat, user, "/help 1 missing").RequireReply(t, "No match found for “missing”.")
 			h.Text(chat, user, "/help 1 sam").RequireReply(t, "Multiple matches for “sam”; choose a number or a more specific name:\n2. /sample — Sample command\n3. /sample-extra — Another sample")
+			if result := h.Text(chat, user, "/plugin update builtin"); len(result.Sends) != 0 {
+				t.Fatalf("non-admin update sends = %+v, want none", result.Sends)
+			}
+			h.Text(chat, admin, "/plugin update builtin").RequireReply(t, "Update Builtin in the WebUI.")
+			h.Text(chat, admin, "/plugin update missing").RequireReply(t, "No match found for “missing”.")
 			result := h.Text(chat, user, "/test-commands")
 			for _, outcome := range result.Outcomes {
 				if outcome.Err != nil {
