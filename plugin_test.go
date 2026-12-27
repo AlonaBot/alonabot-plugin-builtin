@@ -55,25 +55,25 @@ func TestCommands(t *testing.T) {
 			user := plugintest.User{ID: "example-user"}
 			admin := plugintest.User{ID: "admin-user"}
 			chat := plugintest.Private(user.ID)
-			wantWhoami := fmt.Sprintf("User Identity\n\n- UID: %s\n> Use UID to configure Core administrators and user permissions\n\nUser Details\n\n- Adapter: %s\n- Instance: %s\n- User ID: %s\n- Permissions: User",
+			wantWhoami := fmt.Sprintf("User Identity\n\n- UID: %s\nUse UID to configure Core administrators and user permissions\n\nUser Details\n\n- Adapter: %s\n- Instance: %s\n- User ID: %s\n- Permissions: User",
 				message.UID(plugintest.AdapterID, user.ID), plugintest.AdapterID, plugintest.InstanceID, user.ID)
 			verifyIdentitySend(t, h.Text(chat, user, "/whoami"), wantWhoami, scenario.textFallback, []string{
 				message.UID(plugintest.AdapterID, user.ID), plugintest.AdapterID, plugintest.InstanceID, user.ID,
 			})
-			wantAdminWhoami := fmt.Sprintf("User Identity\n\n- UID: %s\n> Use UID to configure Core administrators and user permissions\n\nUser Details\n\n- Adapter: %s\n- Instance: %s\n- User ID: %s\n- Permissions: Core admin",
+			wantAdminWhoami := fmt.Sprintf("User Identity\n\n- UID: %s\nUse UID to configure Core administrators and user permissions\n\nUser Details\n\n- Adapter: %s\n- Instance: %s\n- User ID: %s\n- Permissions: Core admin",
 				message.UID(plugintest.AdapterID, admin.ID), plugintest.AdapterID, plugintest.InstanceID, admin.ID)
 			verifyIdentitySend(t, h.Text(chat, admin, "/whoami"), wantAdminWhoami, scenario.textFallback, []string{
 				message.UID(plugintest.AdapterID, admin.ID), plugintest.AdapterID, plugintest.InstanceID, admin.ID,
 			})
 			privateSID := plugintest.InstanceID + ":private:" + user.ID
-			wantPrivateSID := fmt.Sprintf("Current Session\n\n- SID: %s\n> Use SID for session settings, allowlists, and plugin targets\n\nSession Details\n\n- Adapter: %s\n- Instance: %s\n- Chat type: Private\n- Chat ID: %s",
+			wantPrivateSID := fmt.Sprintf("Current Session\n\n- SID: %s\nUse SID for session settings, allowlists, and plugin targets\n\nSession Details\n\n- Adapter: %s\n- Instance: %s\n- Chat type: Private\n- Chat ID: %s",
 				privateSID, plugintest.AdapterID, plugintest.InstanceID, user.ID)
 			verifyIdentitySend(t, h.Text(chat, user, "/sid"), wantPrivateSID, scenario.textFallback, []string{
 				privateSID, plugintest.AdapterID, plugintest.InstanceID, user.ID,
 			})
 			const groupID = "room"
 			groupSID := plugintest.InstanceID + ":group:" + groupID
-			wantGroupSID := fmt.Sprintf("Current Session\n\n- SID: %s\n> Use SID for session settings, allowlists, and plugin targets\n\nSession Details\n\n- Adapter: %s\n- Instance: %s\n- Chat type: Group\n- Chat ID: %s",
+			wantGroupSID := fmt.Sprintf("Current Session\n\n- SID: %s\nUse SID for session settings, allowlists, and plugin targets\n\nSession Details\n\n- Adapter: %s\n- Instance: %s\n- Chat type: Group\n- Chat ID: %s",
 				groupSID, plugintest.AdapterID, plugintest.InstanceID, groupID)
 			verifyIdentitySend(t, h.Text(plugintest.Group(groupID), user, "/sid"), wantGroupSID, scenario.textFallback, []string{
 				groupSID, plugintest.AdapterID, plugintest.InstanceID, groupID,

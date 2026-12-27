@@ -8,7 +8,7 @@ import (
 	"github.com/AlonaBot/alonabot-plugin-builtin/internal/reply"
 )
 
-// card 顺序拼接身份与会话卡片的标题、键值项与提示引用。
+// card 顺序拼接身份与会话卡片的标题、键值项与提示段落。
 type card struct {
 	blocks []string
 	items  []string
@@ -38,10 +38,10 @@ func (b *card) field(c *sdk.CommandContext, label, value string, copyable bool) 
 	b.items = append(b.items, "- "+c.T("help.field", "label", "**"+reply.Escape(label)+"**", "value", formatted))
 }
 
-// quote 追加一条引用提示段落。
-func (b *card) quote(text string) {
+// hint 追加一条独立提示。
+func (b *card) hint(text string) {
 	b.flush()
-	b.blocks = append(b.blocks, "> "+reply.Escape(text))
+	b.blocks = append(b.blocks, reply.Escape(text))
 }
 
 // markdown 输出完整的 CommonMark 卡片正文。

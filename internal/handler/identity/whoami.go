@@ -26,7 +26,7 @@ func Whoami(c *sdk.CommandContext) error {
 	var out card
 	out.heading(c.T("whoami.title"))
 	out.field(c, c.T("whoami.label.uid"), user, true)
-	out.quote(c.T("whoami.hint"))
+	out.hint(c.T("whoami.hint"))
 
 	out.heading(c.T("whoami.details"))
 	if parseErr == nil {

@@ -36,9 +36,9 @@ func SID(c *sdk.CommandContext) error {
 	out.field(c, c.T("sid.label.sid"), session, true)
 	if threadID != "" {
 		out.field(c, c.T("sid.label.chat_sid"), message.SID(instance, chatType, chatID, ""), true)
-		out.quote(c.T("sid.hint.thread"))
+		out.hint(c.T("sid.hint.thread"))
 	} else {
-		out.quote(c.T("sid.hint"))
+		out.hint(c.T("sid.hint"))
 	}
 
 	out.heading(c.T("sid.details"))

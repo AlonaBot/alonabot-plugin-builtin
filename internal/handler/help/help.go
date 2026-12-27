@@ -64,7 +64,7 @@ func (h *Handler) Show(c *sdk.CommandContext, arguments Arguments) error {
 		}
 		markdownText = strings.Join([]string{
 			"**" + reply.Escape(data.Title) + "**",
-			"> " + c.T("help.index_hint_md"),
+			c.T("help.index_hint_md"),
 			strings.Join(items, "\n"),
 		}, "\n\n")
 		draw = func(f *render.Fonts, t render.Theme) ([]byte, error) { return render.Index(f, t, data) }
@@ -103,7 +103,7 @@ func (h *Handler) Show(c *sdk.CommandContext, arguments Arguments) error {
 			if plugin.Description != "" {
 				blocks = append(blocks, reply.Escape(plugin.Description))
 			}
-			blocks = append(blocks, "> "+c.T("help.detail_hint_md", "plugin", indexText), strings.Join(items, "\n"))
+			blocks = append(blocks, c.T("help.detail_hint_md", "plugin", indexText), strings.Join(items, "\n"))
 			markdownText = strings.Join(blocks, "\n\n")
 			draw = func(f *render.Fonts, t render.Theme) ([]byte, error) { return render.Detail(f, t, data) }
 		} else {
