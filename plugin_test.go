@@ -57,25 +57,25 @@ func TestCommands(t *testing.T) {
 			chat := plugintest.Private(user.ID)
 			wantWhoami := fmt.Sprintf("User Identity\n\n- UID: %s\nUse UID to configure Core administrators and user permissions\n\nUser Details\n\n- Adapter: %s\n- Instance: %s\n- User ID: %s\n- Permissions: User",
 				message.UID(plugintest.AdapterID, user.ID), plugintest.AdapterID, plugintest.InstanceID, user.ID)
-			verifyIdentitySend(t, h.Text(chat, user, "/whoami"), wantWhoami, scenario.textFallback, []string{
+			verifyCommandReply(t, h.Text(chat, user, "/whoami"), wantWhoami, scenario.textFallback, []string{
 				message.UID(plugintest.AdapterID, user.ID), plugintest.AdapterID, plugintest.InstanceID, user.ID,
 			})
 			wantAdminWhoami := fmt.Sprintf("User Identity\n\n- UID: %s\nUse UID to configure Core administrators and user permissions\n\nUser Details\n\n- Adapter: %s\n- Instance: %s\n- User ID: %s\n- Permissions: Core admin",
 				message.UID(plugintest.AdapterID, admin.ID), plugintest.AdapterID, plugintest.InstanceID, admin.ID)
-			verifyIdentitySend(t, h.Text(chat, admin, "/whoami"), wantAdminWhoami, scenario.textFallback, []string{
+			verifyCommandReply(t, h.Text(chat, admin, "/whoami"), wantAdminWhoami, scenario.textFallback, []string{
 				message.UID(plugintest.AdapterID, admin.ID), plugintest.AdapterID, plugintest.InstanceID, admin.ID,
 			})
 			privateSID := plugintest.InstanceID + ":private:" + user.ID
 			wantPrivateSID := fmt.Sprintf("Current Session\n\n- SID: %s\nUse SID for session settings, allowlists, and plugin targets\n\nSession Details\n\n- Adapter: %s\n- Instance: %s\n- Chat type: Private\n- Chat ID: %s",
 				privateSID, plugintest.AdapterID, plugintest.InstanceID, user.ID)
-			verifyIdentitySend(t, h.Text(chat, user, "/sid"), wantPrivateSID, scenario.textFallback, []string{
+			verifyCommandReply(t, h.Text(chat, user, "/sid"), wantPrivateSID, scenario.textFallback, []string{
 				privateSID, plugintest.AdapterID, plugintest.InstanceID, user.ID,
 			})
 			const groupID = "room"
 			groupSID := plugintest.InstanceID + ":group:" + groupID
 			wantGroupSID := fmt.Sprintf("Current Session\n\n- SID: %s\nUse SID for session settings, allowlists, and plugin targets\n\nSession Details\n\n- Adapter: %s\n- Instance: %s\n- Chat type: Group\n- Chat ID: %s",
 				groupSID, plugintest.AdapterID, plugintest.InstanceID, groupID)
-			verifyIdentitySend(t, h.Text(plugintest.Group(groupID), user, "/sid"), wantGroupSID, scenario.textFallback, []string{
+			verifyCommandReply(t, h.Text(plugintest.Group(groupID), user, "/sid"), wantGroupSID, scenario.textFallback, []string{
 				groupSID, plugintest.AdapterID, plugintest.InstanceID, groupID,
 			})
 			for _, test := range []struct{ command, contains string }{
@@ -130,9 +130,9 @@ func TestCommands(t *testing.T) {
 					}
 				})
 			}
-			verifyHelpReply(t, h.Text(chat, user, "/help missing"), "No match found for missing.", scenario.textFallback)
-			verifyHelpReply(t, h.Text(chat, user, "/help 1 missing"), "No match found for missing.", scenario.textFallback)
-			verifyHelpReply(t, h.Text(chat, user, "/help 1 sam"), "Multiple matches for sam; choose a number or a more specific name:\n\n2. /sample — Sample command\n3. /sample-extra — Another sample", scenario.textFallback)
+			verifyCommandReply(t, h.Text(chat, user, "/help missing"), "No match found for missing.", scenario.textFallback, []string{"missing"})
+			verifyCommandReply(t, h.Text(chat, user, "/help 1 missing"), "No match found for missing.", scenario.textFallback, []string{"missing"})
+			verifyCommandReply(t, h.Text(chat, user, "/help 1 sam"), "Multiple matches for sam; choose a number or a more specific name:\n\n2. /sample — Sample command\n3. /sample-extra — Another sample", scenario.textFallback, []string{"sam", "/sample", "/sample-extra"})
 			result := h.Text(chat, user, "/test-commands")
 			for _, outcome := range result.Outcomes {
 				if outcome.Err != nil {
@@ -167,31 +167,8 @@ func TestCommands(t *testing.T) {
 	}
 }
 
-// verifyHelpReply 核对帮助查询提示的正文与富文本降级结果。
-func verifyHelpReply(t *testing.T, result plugintest.Result, wantText string, textFallback bool) {
-	t.Helper()
-	for _, outcome := range result.Outcomes {
-		if outcome.Err != nil {
-			t.Fatalf("handler failed: %v", outcome.Err)
-		}
-	}
-	sends := result.Sends
-	if textFallback {
-		if len(sends) != 2 || sends[0].Err == nil || sends[0].Err.Code != errcode.Unsupported {
-			t.Fatalf("sends = %+v, want rejected rich text followed by plain text", sends)
-		}
-		sends = sends[1:]
-	}
-	if len(sends) != 1 || sends[0].Err != nil {
-		t.Fatalf("sends = %+v, want one successful reply", result.Sends)
-	}
-	if got := sends[0].Text(); got != wantText {
-		t.Fatalf("reply =\n%s\nwant:\n%s", got, wantText)
-	}
-}
-
-// verifyIdentitySend 核对身份回复的正文、富文本标记和显式降级结果。
-func verifyIdentitySend(t *testing.T, result plugintest.Result, wantText string, textFallback bool, wantCodes []string) {
+// verifyCommandReply 核对命令正文、行内代码和纯文本回退结果。
+func verifyCommandReply(t *testing.T, result plugintest.Result, wantText string, textFallback bool, wantCodes []string) {
 	t.Helper()
 	for _, outcome := range result.Outcomes {
 		if outcome.Err != nil {
