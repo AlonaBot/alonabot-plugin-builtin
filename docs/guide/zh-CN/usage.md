@@ -23,4 +23,4 @@ Builtin 执行这两条命令，因此要在 WebUI 更新 Builtin 自己。
 
 ## 配置或调用
 
-[配置与工具参考](../../reference/zh-CN/builtin.md)列出主题、商店及调用契约。在 WebUI 设置配置；运行终端实例或验证图片菜单见[开发指南](../../agent/zh-CN/development.md)。
+[配置与工具参考](../../reference/zh-CN/builtin.md)列出主题、商店及调用契约。在 WebUI 设置配置；运行终端实例或验证图片菜单见[开发指南](../../development/zh-CN/README.md)。

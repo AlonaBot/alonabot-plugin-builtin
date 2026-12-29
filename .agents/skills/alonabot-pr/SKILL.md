@@ -5,7 +5,7 @@ description: 准备、创建或更新插件的 PR，或诊断其 GitHub Actions 
 
 # 交付插件的 PR 与检查 CI
 
-在当前插件的工作区根目录定位资料，不按 `SKILL.md` 的位置推算。先读该仓的 `AGENTS.md`，再从 `docs/agent/index.md` 找对应说明；旧仓没有该索引时，仅按 `AGENTS.md` 中存在的路径读取。
+在当前插件的工作区根目录定位资料，不按 `SKILL.md` 的位置推算。先读该仓的 `AGENTS.md`，再从 `docs/README.md` 找对应说明；旧仓没有该索引时，仅按 `AGENTS.md` 中存在的路径读取。
 
 本技能负责 PR 范围与当前提交的证据。阅读目标仓根 `CONTRIBUTING.zh-CN.md`（没有则按 `AGENTS.md` 查找），并核对其 `.github/workflows/`。
 
