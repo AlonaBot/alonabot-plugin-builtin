@@ -5,7 +5,7 @@ description: 新增或修改 AlonaBot 的 Go 代码与注释时使用；按编�
 
 # 编写 AlonaBot 注释
 
-在当前插件的工作区根目录定位资料，不按 `SKILL.md` 的位置推算。先读该仓的 `AGENTS.md`，再从 `docs/agent/index.md` 找对应说明；旧仓没有该索引时，仅按 `AGENTS.md` 中存在的路径读取。
+在当前插件的工作区根目录定位资料，不按 `SKILL.md` 的位置推算。先读该仓的 `AGENTS.md`，再从 `docs/README.md` 找对应说明；旧仓没有该索引时，仅按 `AGENTS.md` 中存在的路径读取。
 
 应用当前插件的编码规范。通用原则来自 `code-commenting`：只写名字和结构表达不出来的东西；两者冲突时以插件编码规范为准。
 

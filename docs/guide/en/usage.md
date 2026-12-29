@@ -23,4 +23,4 @@ Builtin runs these commands, so update Builtin itself in the WebUI.
 
 ## Configure or call Builtin
 
-See the [configuration and tool reference](../../reference/en/builtin.md). Set theme/store options in the WebUI. Use [development instructions](../../agent/en/development.md) to run the console or verify the image menu.
+See the [configuration and tool reference](../../reference/en/builtin.md). Set theme/store options in the WebUI. Use [development instructions](../../development/en/README.md) to run the console or verify the image menu.

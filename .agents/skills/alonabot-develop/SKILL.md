@@ -5,7 +5,7 @@ description: 实现、诊断、重构或设计插件的代码时使用；先确�
 
 # 开发插件
 
-在当前插件的工作区根目录定位资料，不按 `SKILL.md` 的位置推算。先读该仓的 `AGENTS.md`，再从 `docs/agent/index.md` 找对应说明；旧仓没有该索引时，仅按 `AGENTS.md` 中存在的路径读取。
+在当前插件的工作区根目录定位资料，不按 `SKILL.md` 的位置推算。先读该仓的 `AGENTS.md`，再从 `docs/README.md` 找对应说明；旧仓没有该索引时，仅按 `AGENTS.md` 中存在的路径读取。
 
 按当前插件的编码规范、开发指南和贡献流程落实变更。SDK 用法见[组件开发文档](https://alonabot.github.io/)。
 

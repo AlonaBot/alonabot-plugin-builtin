@@ -5,7 +5,7 @@ description: 修改插件的文档、changelog、AGENTS/CLAUDE 或仓库技能�
 
 # 维护插件的文档与技能
 
-在当前插件的工作区根目录定位资料，不按 `SKILL.md` 的位置推算。先读该仓的 `AGENTS.md`，再从 `docs/agent/index.md` 找对应说明；旧仓没有该索引时，仅按 `AGENTS.md` 中存在的路径读取。
+在当前插件的工作区根目录定位资料，不按 `SKILL.md` 的位置推算。先读该仓的 `AGENTS.md`，再从 `docs/README.md` 找对应说明；旧仓没有该索引时，仅按 `AGENTS.md` 中存在的路径读取。
 
 本技能负责文档归属、代理路由和说明准确性。先读受影响的实现或工作流，再修改其现有权威文档。
 
@@ -20,7 +20,7 @@ description: 修改插件的文档、changelog、AGENTS/CLAUDE 或仓库技能�
 
 ## 保持说明可用
 
-按主题维护 `docs/guide/`、`docs/reference/` 与 `docs/agent/`，正文按 `en/` 和 `zh-CN/` 分组；插件已有的双语 README 与 changelog 按仓库约定维护。标识符、命令和报错保留原文。技能的 `name` 与目录一致，`description` 写明触发条件。
+按主题维护 `docs/guide/`、`docs/reference/`、`docs/development/` 与 `docs/standards/`，正文按 `en/` 和 `zh-CN/` 分组；插件已有的双语 README 与 changelog 按仓库约定维护。标识符、命令和报错保留原文。技能的 `name` 与目录一致，`description` 写明触发条件。
 
 状态来自当前分支与实际证据：不把未合并的实现写成已有，不把模拟端结果写成真实平台验证。
 
