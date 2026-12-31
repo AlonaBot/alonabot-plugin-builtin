@@ -3,7 +3,8 @@
 Use the Go version in [go.mod](../../../go.mod). To try the console locally:
 
 ```sh
-go run ./cmd/alonabot-plugin-builtin
+alonabot build ./cmd/alonabot-plugin-builtin --out bin
+./bin/alonabot-plugin-builtin
 ```
 
 Send `/whoami` or `/help`, then stop with Ctrl-C. Library mode can show text when packaged fonts are unavailable. With a matching SDK CLI, use `alonabot run . --data-dir ./data` to exercise the packaged resources.

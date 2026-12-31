@@ -3,7 +3,8 @@
 使用 [go.mod](../../../go.mod) 指定的 Go 工具链。在仓库根目录运行：
 
 ```sh
-go run ./cmd/alonabot-plugin-builtin
+alonabot build ./cmd/alonabot-plugin-builtin --out bin
+./bin/alonabot-plugin-builtin
 ```
 
 发送 `/whoami` 或 `/help`，用 Ctrl-C 停止。库模式缺打包字体时会使用文字菜单。想验证完整资源，用匹配 SDK 的 CLI 执行 `alonabot run . --data-dir ./data`。
